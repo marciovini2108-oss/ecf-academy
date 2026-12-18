@@ -1,0 +1,777 @@
+{
+  "records": {
+    "K001": {
+      "block": "K",
+      "name": "Abertura do Bloco K",
+      "manualPage": 208,
+      "purpose": "O registro K001 abre o bloco K e indica se há ou não há dados informados no bloco.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “K001”. C 004 - “K001” Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "IND_DAD",
+          "description": "Indicador de movimento: 0- Bloco com dados informados; 1- Bloco sem dados informados. N 001 - [0,1] Sim -",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OCORRENCIA_UNITARIA_ARQ",
+          "description": "Verifica  se  o  registro  ocorreu  apenas  uma  vez  por  arquivo, considerando a chave “K001” (REG). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|K001|0| Campo 01 – Tipo de Registro: K001 Campo 02 – Indicador de Movimento: 0 (bloco com dados informados)",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "K030": {
+      "block": "K",
+      "name": "Período da Escrituração Contábil Consolidada",
+      "manualPage": 209,
+      "purpose": "O registro K030 identifica o período da escrituração contábil consolidada.",
+      "hierarchy": "2",
+      "occurrence": "0:1",
+      "keyFields": "[DT_INI_CONS]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “K030”. C 004 - “K030” Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "DT_INI",
+          "description": "Data inicial do período consolidado. N 008 - - Sim -",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DT_FIN",
+          "description": "Data final do período consolidado. N 008 - - Sim [REGRA_DATA_MAIOR_INICIAL _CONS] [REGRA_IGUAL_DT_FIN _REG0000] [REGRA_PERIODO_CONS]",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OBRIGATORIO_K030",
+          "description": "Verifica se o registro está preenchido quando o indicador de escriturações contábeis consolidadas – IND_ESC_CONS (Campo 20) – do registro 0000 for igual a “S” (Sim) e o mês da data final das informações contidas no arquivo – DT_FIN (Campo 04) – do registro 0000 for igual a 12 (dezembro). Caso contrário, o registro K030 não deve existir. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_DATA_MAIOR_INICIAL",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_IGUAL_DT_FIN",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_PERIODO_CONS",
+          "description": "Verifica  se  a  diferença  entre  a  data  final  do  período  consolidado – DT_FIN (Campo 03) – e a data inicial do período consolidado – DT_INI (Campo 02) – é menor ou igual a 1 (um) ano. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_DATA_MAIOR_INICIAL_CONS",
+          "description": "Verifica  se  a  data  final  do  período  consolidado – DT_FIN (Campo 03) – é maior ou igual a data inicial do período consolidado – DT_INI (Campo 02). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_IGUAL_DT_FIN_REG0000",
+          "description": "Verifica se a data final do período consolidado – DT_FIN (Campo 03) – é igual à data final das informações contidas no arquivo – DT_FIN (Campo 04) do registro 0000. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["0000"],
+      "example": "|K030|01012023|31122023| Campo 01 – Tipo de Registro: K030 Campo 02 – Data Inicial do Período Consolidado: 01/01/2023. Campo 03 – Data Final do Período Consolidado: 31/12/2023.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "K100": {
+      "block": "K",
+      "name": "Relação das Empresas Consolidadas",
+      "manualPage": 211,
+      "purpose": "O registro K100 identifica as empresas que fazem parte da escrituração contábil consolidada.",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "[EMP_COD]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “K100”. C 004 - “K100” Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_PAIS",
+          "description": "Código do país da empresa, conforme tabela do Banco Central do Brasil. N 005 - Tabela externa PAIS_SISCOMEX Sim [REGRA_TABELA _PAISES]",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "EMP_COD",
+          "description": "Código de identificação da empresa participante. N 004 - - Sim -",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "CNPJ",
+          "description": "CNPJ (somente os 8 primeiros dígitos). C 008 - - Não [REGRA_OBRIGATORIO_ CNPJ_BRASIL]",
+          "required": false
+        },
+        {
+          "number": 5,
+          "code": "NOME",
+          "description": "Nome empresarial. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "PER_PART",
+          "description": "Percentual de participação total do conglomerado na empresa no final do período consolidado. Observação: Neste campo, deve ser informado o percentual de participação acionária da empresa titular da ECD. N 008 004 - Sim [REGRA_PERC_MENOR _IGUAL_100] [REGRA_MAIOR_IGUAL_ _ZERO]",
+          "required": true
+        },
+        {
+          "number": 7,
+          "code": "EVENTO",
+          "description": "Evento societário ocorrido no período: S - Sim N – Não C 001 - [S;N] Sim -",
+          "required": true
+        },
+        {
+          "number": 8,
+          "code": "PER_CONS",
+          "description": "Percentual de consolidação da empresa no final do período consolidado: Informar o percentual do resultado da empresa que foi para a consolidação. N 008 004 - Sim [REGRA_PERC_MENOR _IGUAL_100] [REGRA_MAIOR_IGUAL _ZERO] 09 DATA_INI_EMP Data inicial do período da escrituração contábil da empresa que foi consolidada. N 008 - - Sim [REGRA_CONSOLIDADA_ INICIO_DIFERENTE] [REGRA_ANO_IGUAL_ _ANTERIOR_K030]",
+          "required": true
+        },
+        {
+          "number": 10,
+          "code": "DATA_FIN_EMP",
+          "description": "Data final do período da escrituração contábil da empresa que foi consolidada N 008 - - Sim [REGRA_DATA_FIN_ MAIOR_IGUAL] [REGRA_CONSOLIDADA_ FINAL_DIFERENTE] [REGRA_PERIODO_CONS] [REGRA_ANO_IGUAL_ _ANTERIOR_K030]",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_REGISTRO_OBRIGATORIO_K110",
+          "description": "Verifica, quando o evento societário ocorrido no período – “EVENTO” (Campo 07) – for igual a “S” (Sim), se existe, pelo menos, um registro K110 preenchido. Verifica, quando o evento societário ocorrido no período – “EVENTO” (Campo 07) – for igual a “N” (Não), se não existe registros K110. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_K100_CNPJ_0000",
+          "description": "Verifica se existe um registro K100 com o campo “CNPJ” (Campo 04) igual ao campo “CNPJ” (Campo 06) do registro 0000. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_TABELA",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_PERC_MENOR",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_MAIOR_IGUAL_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_MAIOR_IGUAL",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CONSOLIDADA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_ANO_IGUAL_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_DATA_FIN_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_PERIODO_CONS",
+          "description": "Verifica se a diferença entre a data final do período da escrituração contábil da empresa que foi consolidada – DT_FIN_EMP (Campo 10) – e a data inicial do período da escrituração contábil da empresa que foi consolidada – DT_INI_EMP (Campo 09) – é menor ou igual a 1 (um) ano. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_TABELA_PAISES",
+          "description": "Verifica se o código do país da empresa – COD_PAIS (Campo 02) – consta na tabela de países. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_CNPJ_BRASIL",
+          "description": "Verifica, quando o campo CNPJ (Campo 04) está preenchido, se o código do país da empresa – COD_PAIS (Campo 02) – está preenchido com o código correspondente a “Brasil”. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_PERC_MENOR_IGUAL_100",
+          "description": "Verifica  se  o  percentual  de  participação  total do  conglomerado na empresa no final do período consolidado – PER_PART (Campo 06) – ou o percentual de consolidação da empresa no final do período consolidado – PER_CONS (Campo 08) – é menor ou igual a 100. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_MAIOR_IGUAL_ZERO",
+          "description": "Verifica se o percentual de participação total do conglomerado na empresa no final do período consolidado – PER_PART (Campo 06) – ou o percentual de consolidação da empresa no final do período consolidado – PER_CONS (Campo 08) – é maior ou igual a zero. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CONSOLIDADA_INICIO_DIFERENTE",
+          "description": "Verifica  se  a  data  inicial  do  período  da  escrituração contábil da empresa que foi consolidada – DATA_INI_EMP (Campo 09) – é igual à data inicial do período consolidado – DT_INI (Campo 02) – do registro K030. Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        },
+        {
+          "code": "REGRA_ANO_IGUAL_ANTERIOR_K030",
+          "description": "Verifica  se  o  ano  da  data  inicial  do  período  da  escrituração contábil da empresa consolidada – DT_INI_EMP (Campo 09) – é igual ao ano da data inicial informada no registro K030 – DT_INI (Campo 02) – ou igual ao ano anterior; e verifica se o ano da data final do período da escrituração contábil da empresa consolidada – DT_FIN_EMP (Campo 10) – é igual ao ano da data final informada no registro K030 – DT_FIN (Campo 03) – ou igual ao ano anterior. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_DATA_FIN_MAIOR_IGUAL",
+          "description": "Verifica se a data final da escrituração contábil da empresa que foi consolidada – “DT_FIN_EMP” (Campo 10) – é maior ou igual à data inicial da escrituração contábil da empresa que foi consolidada – “DT_INI_EMP” (Campo 09). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CONSOLIDADA_FINAL_DIFERENTE",
+          "description": "Verifica  se  a  data  final  da  escrituração  contábil  da empresa que foi consolidada – “DT_FIN_EMP” (Campo 10) – é igual à data final do período consolidado – “DT_FIN” (Campo 03) – do registro K030."
+        }
+      ],
+      "relatedRecordCodes": ["K110", "0000", "K030"],
+      "example": "|K100|105|1234| 11111111|EMPRESA PARTICIPANTE Z|30,00|S|100,00|01012023|31122023| Campo 01 – Tipo de Registro: K100 Campo 02 – Código do País: 105. Campo 03 – Código de Identificação da Empresa: 1234. Campo 04 – CNPJ (Somente os 8 primeiros dígitos): 11.111.111. Campo 05 – Nome Empresarial: Empresa Participante Z. Campo 06 – Percentual de Participação Total do Conglomerado na Empresa no Final do Período Consolidado: 30%.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "K110": {
+      "block": "K",
+      "name": "Relação dos Eventos Societários",
+      "manualPage": 215,
+      "purpose": "O registro K110 demonstra a relação dos eventos societários das empresas consolidadas.",
+      "hierarchy": "4",
+      "occurrence": "0:N",
+      "keyFields": "",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “K110”. C 004 - “K110” Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "EVENTO",
+          "description": "Evento societário ocorrido no período: 1 – Aquisição 2 – Alienação 3 – Fusão 4 – Cisão Parcial 5 – Cisão Total 6 – Incorporação 7 – Extinção 8 – Constituição N 001 - [1;2;3;4;5;6;7;8] Sim -",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DT_EVENTO",
+          "description": "Data do evento societário. N 008 - - Sim [REGRA_ANO_IGUAL_ ANTERIOR_POSTERIOR_ K030]",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_REGISTRO_OBRIGATORIO_K115",
+          "description": "Verifica se existe, pelo menos, um registro K115, quando o campo EVENTO estiver preenchido com “1” (Aquisição), “2” (Alienação), “3” (Fusão), “4” (Cisão Parcial), “5” (Cisão Total) ou “6” (Incorporação). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_REGISTRO_NAO_DEVE_EXISTIR_K115",
+          "description": "Verifica se não existe registro K115, quando o campo EVENTO estiver preenchido com “7” (Extinção) ou “8” (Constituição). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_SOMATORIO_PER_EVT_K115",
+          "description": "Verifica  se  o  somatório  de  todos  os  percentuais  das  empresas participantes envolvidas na operação – PER_EVT (Campo 04) – dos registros K115 é menor ou igual a 100. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_ANO_IGUAL_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_ANO_IGUAL_ANTERIOR_POSTERIOR_K030",
+          "description": "Verifica  se ano a  data  do  evento  societário – DT_EVENTO (Campo 03) – é igual ao ano da data final do período consolidado – DT_FIN (Campo 03) – do registro K030, ou o ano anterior ou o ano posterior. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["K115", "K030"],
+      "example": "|K110|1|30032023| Campo 01 – Tipo de Registro: K110 Campo 02 – Evento Societário Ocorrido no Período: 1 – Aquisição. Campo 03 – Data do Evento Societário: 30/03/2023.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "K115": {
+      "block": "K",
+      "name": "Empresas Participantes do Evento Societário",
+      "manualPage": 217,
+      "purpose": "O registro K115 demonstra a relação das empresas participantes dos eventos societários informados no registro K110.",
+      "hierarchy": "5",
+      "occurrence": "0:N",
+      "keyFields": "",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “K115”. C 004 - “K115” Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "EMP_COD_PART",
+          "description": "Código da empresa envolvida na operação N 004 - - Sim [REGRA_EXISTE_EMP_COD_ K100]",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COND_PART",
+          "description": "Condição da empresa relacionada à operação: 1 – Sucessora; 2 – Adquirente; 3 – Alienante. N 001 - [1;2;3] Sim [REGRA_CONDICAO_COMPA TIVEL]",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "PER_EVT",
+          "description": "Percentual da empresa participante envolvida na operação N 008 004 - Sim [REGRA_PERC_MENOR_IGUA L_100]",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_EXISTE_EMP_COD_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CONDICAO_COMPA",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_PERC_MENOR_IGUA",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_EXISTE_EMP_COD_K100",
+          "description": "Verifica   se   o   código   da   empresa   envolvida   na   operação – EMP_COD_PART (Campo 02) – foi informado no registro K100, no campo código de identificação da empresa participante – EMP_COD (Campo 03). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CONDICAO_COMPATIVEL",
+          "description": "Verifica:"
+        },
+        {
+          "code": "REGRA_PERC_MENOR_IGUAL_100",
+          "description": "Verifica  se  o  percentual  da  empresa  participante  envolvida  na operação – PER_EVT (Campo 04) – é menor ou igual a 100. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["K100", "K110"],
+      "example": "|K115|1234|1|50,00| Campo 01 – Tipo de Registro: K115 Campo 02 – Código da Empresa Envolvida na Operação: 1234. Campo 03 – Condição da Empresa Relacionada à Operação: 1 – Sucessora. Campo 04 – Percentual da Empresa Participante Envolvido na Operação: 50,00%",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "K200": {
+      "block": "K",
+      "name": "Plano de Contas Consolidado",
+      "manualPage": 219,
+      "purpose": "O registro K200 apresenta o plano de contas utilizado nas escriturações contábeis consolidadas.",
+      "hierarchy": "3",
+      "occurrence": "1:N",
+      "keyFields": "[COD_CTA]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “K200”. C 004 - “K200” Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_NAT",
+          "description": "Código da natureza da conta/grupo de contas, conforme tabela publicada pelo Sped. C 002 - - Sim [REGRA_TABELA_NATUREZ A] 03 IND_CTA Indicador do tipo de conta: S - Sintética (grupo de contas); A - Analítica (conta). C 001 - [S;A] Sim -",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "NIVEL",
+          "description": "Nível da conta N - - - Sim [REGRA_MAIOR_QUE_UM] [REGRA_ANALITICA_NIVEL_ 2]",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "COD_CTA",
+          "description": "Código da conta C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "COD_CTA_SUP",
+          "description": "Código da conta superior C - - - Não [REGRA_COD_CTA_ SUP_OBRIGATORIO] [REGRA_CONTA_SUPERIOR_ NAO_SE_APLICA] [REGRA_CTA_CONSOLIDAD A_ DE_NIVEL_SUPERIOR_INVA LIDA]",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "CTA",
+          "description": "Nome da conta C - - - Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_TABELA_NATUREZ",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_MAIOR_QUE_UM",
+          "description": "Verifica se o nível da conta – NIVEL (Campo 04) – é maior ou igual a 1. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_ANALITICA_NIVEL_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_COD_CTA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CONTA_SUPERIOR_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CTA_CONSOLIDAD",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_TABELA_NATUREZA",
+          "description": "Verifica  se  o  código da  natureza  da  conta/grupo  de contas – COD_NAT (Campo 03) – existe na Tabela de Naturezas das Contas/Grupo de Contas. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_ANALITICA_NIVEL_2",
+          "description": "Verifica, quando o indicador do tipo de conta – IND_CTA (Campo 03) – é igual a “A” (Analítica) e o código da natureza da conta/grupo de contas – COD_NAT (Campo 02) – é igual a “01” (Ativo), “02” (Passivo), “03” (Patrimônio Líquido) ou “04” (Contas de Resultado), se o nível da conta – “NIVEL” (Campo 04) – é maior que 2. Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        },
+        {
+          "code": "REGRA_COD_CTA_SUP_OBRIGATORIO",
+          "description": "Verifica se o nível da conta – NIVEL (Campo 04) – é maior que 1. Se afirmativo executa a REGRA_CAMPO_OBRIGATORIO. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CAMPO_OBRIGATORIO",
+          "description": "Verifica se o campo foi preenchido com algum valor diferente de vazio e do caractere “espaço”. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CONTA_SUPERIOR_NAO_SE_APLICA",
+          "description": "Verifica, caso o nível da conta – NIVEL (Campo 04) – seja igual “1”, se o código da conta superior – COD_CTA_SUP (Campo 06) – não foi informado. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CTA_CONSOLIDADA_DE_NIVEL_SUPERIOR_INVALIDA",
+          "description": "Verifica  se  o  nível  da  conta – NÍVEL (Campo 04) – é maior que 1. Se afirmativo verifica as seguintes regras:"
+        },
+        {
+          "code": "REGRA_CODIGO_CONTA_NIVEL_SUPERIOR_INVALIDO",
+          "description": "Verifica  se  o  código  da  conta superior – COD_CTA_SUP (Campo 06) – existe no plano de contas (registro K200)."
+        },
+        {
+          "code": "REGRA_CONTA_NIVEL_SUPERIOR_NAO_SINTETICA",
+          "description": "Localiza o registro em que o código da conta – COD_CTA (Campo 05) – tenha o mesmo valor do código da conta superior – COD_CTA_SUP (Campo 06). Neste registro, o indicador do tipo de conta – IND_CTA (Campo 03) – deve ser igual a \"S\" (Sintética)."
+        },
+        {
+          "code": "REGRA_NIVEL_DE_CONTA_NIVEL_SUPERIOR_INVALIDO",
+          "description": "Localiza  o  registro  em  que  o COD_CTA (Campo 05) tenha o mesmo valor do COD_CTA_SUP (Campo 06). Neste registro, o nível da conta – NIVEL (Campo 04) – deve ser menor que o nível atual."
+        },
+        {
+          "code": "REGRA_NATUREZA_CONTA",
+          "description": "Verifica se a conta de nível superior tem a mesma natureza da conta/grupo de contas – COD_NAT (Campo 03) – da conta de nível inferior."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|K200|01|S|1|1||ATIVO| Campo 01 – Tipo de Registro: K200 Campo 02 – Código da Natureza da Conta: 01 – Ativo. Campo 03 – Indicador do Tipo de Conta: S – Sintética. Campo 04 – Nível da Conta: 1. Campo 05 – Código da Conta: 1. Campo 06 – Código da Conta de Nível Superior: não há. Campo 07 – Nome da Conta: Ativo.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "K210": {
+      "block": "K",
+      "name": "Mapeamento para Planos de Contas das Empresas Consolidadas",
+      "manualPage": 222,
+      "purpose": "O registro K210 apresenta o mapeamento das contas analíticas do plano de contas consolidado informado no registro K200 para as contas dos planos de contas das empresas consolidadas.",
+      "hierarchy": "4",
+      "occurrence": "1:N",
+      "keyFields": "[COD_EMP] + [COD_CTA_EMP]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “K210”. C 004 - “K210” Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_EMP",
+          "description": "Código de identificação da empresa participante N 004 - - Sim [REGRA_EXISTE_EMP_COD_K100]",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_CTA_EMP",
+          "description": "Código da conta da empresa participante C - - - Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_CONTA_CONSOLIDADA_ANALITICA",
+          "description": "Verifica  se  a  conta  consolidada é  analítica  no registro K200 (indicador do tipo de contas – IND_CTA – Campo 03 – do registro K200 igual a “A” – Analítica). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_EXISTE_EMP_COD_K100",
+          "description": "Verifica  se  o  código  de  identificação  da  empresa  participante – COD_EMP (Campo 02) – foi informado no registro K100, no campo código de identificação da empresa participante – EMP_COD (Campo 03). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["K200", "K100"],
+      "example": "|K210|1234|1.01.01.01| Campo 01 – Tipo de Registro: K210 Campo 02 – Código de Identificação da Empresa Participante: 1234. Campo 03 – Código da Conta da Empresa Participante: 1.01.01.01.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "K300": {
+      "block": "K",
+      "name": "Saldos das Contas Consolidadas",
+      "manualPage": 223,
+      "purpose": "O registro K300 apresenta os saldos das contas consolidadas.",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "[COD_CTA]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “K300”. C 004 - “K300” Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_CTA",
+          "description": "Código da conta consolidada C - - - Sim [REGRA_EXISTE_K200_ANALITICA]",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "VAL_AG",
+          "description": "Valor absoluto aglutinado N 019 02 - Sim - 04 IND_VAL_AG Indicador da situação do valor aglutinado: D – Devedor C – Credor C 001 - [D;C] Sim -",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "VAL_EL",
+          "description": "Valor absoluto das eliminações N 019 02 - Sim [REGRA_SOMATORIO_ VALOR_ELIMINACOES]",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "IND_VAL_EL",
+          "description": "Indicador da situação do valor eliminado: D – Devedor C – Credor C 001 - [D;C] Sim -",
+          "required": true
+        },
+        {
+          "number": 7,
+          "code": "VAL_CS",
+          "description": "Valor absoluto consolidado: VAL_CS = VAL_AG – VAL_EL N 019 02 - Sim [REGRA_CALCULO_ VALOR_CONSOLIDADO] 08 IND_VAL_CS Indicador da situação do valor consolidado: D – Devedor C – Credor C 001 - [D;C] Sim -",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OBRIGATORIEDADE_K310",
+          "description": "Verifica  se  existe,  pelo  menos,  um  registro  K310,  quando  o valor absoluto das eliminações – VAL_EL (Campo 05) – for maior que zero. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_EXISTE_K200_ANALITICA",
+          "description": "Verifica se o código da conta consolidada – COD_CTA (Campo 02) – existe no registro K200 e se a conta é analítica. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_SOMATORIO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CALCULO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_SOMATORIO_VALOR_ELIMINACOES",
+          "description": "Verifica   se   o   valor   absoluto   das   eliminações – VAL_EL (Campo 05) – é igual ao somatório das parcelas do valor eliminado total – VALOR (Campo 03) – do registro K310, considerando o indicador da situação do saldo (devedor ou credor). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CALCULO_VALOR_CONSOLIDADO",
+          "description": "Verifica  se  o  valor  absoluto  consolidado – VAL_CS (Campo 08) – é igual ao resultado da diferença entre o valor absoluto aglutinado – VAL_AG (Campo 03) – e o valor absoluto das eliminações – VAL_EL (Campo 05) –, considerando os indicadores da situação do saldo (devedor ou credor). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["K310", "K200"],
+      "example": "|K300|1.01.01.01.01|1000,00|D|300,00|D|700,00|D| Campo 01 – Tipo de Registro: K300. Campo 02 – Código da Conta Consolidada: 1.01.01.01.01. Campo 03 – Valor Absoluto do Aglutinado: R$ 1.000,00. Campo 04 – Indicador da Situação do Valor Aglutinado: D. Campo 05 – Valor Absoluto das Eliminações: R$ 300,00. Campo 06 – Indicador da Situação do Valor Eliminado: D. Campo 07 – Valor Absoluto Consolidado: R$ 700,00 (R$ 1.000,00 – R$ 300,00).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "K310": {
+      "block": "K",
+      "name": "Empresas Detentoras das Parcelas do Valor Eliminado Total",
+      "manualPage": 225,
+      "purpose": "O registro K310 apresenta as empresas detentoras das parcelas do valor eliminado total, com os respectivos valores eliminados.",
+      "hierarchy": "4",
+      "occurrence": "0:N",
+      "keyFields": "[EMP_COD_PARTE]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “K310”. C 004 - “K310” Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "EMP_COD_PARTE",
+          "description": "Código da empresa detentora do valor aglutinado que foi eliminado N 004 - - Sim [REGRA_EXISTE_EMP_COD_ K100] 03 VALOR Parcela do valor eliminado total N 019 02 - Sim [REGRA_SOMATORIO_ VALOR_CONTRAPARTIDA] 04 IND_VALOR Indicador da situação do valor eliminado: D – Devedor C – Credor C 001 - [D;C] Sim -",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_EXISTE_EMP_COD_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_SOMATORIO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_EXISTE_EMP_COD_K100",
+          "description": "Verifica se o código da empresa detentora do valor aglutinado que foi eliminado – EMP_COD_PART (Campo 02) – foi informado no registro K100, no campo código de identificação da empresa participante – EMP_COD (Campo 03). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_SOMATORIO_VALOR_CONTRAPARTIDA",
+          "description": "Verifica se o somatório do valor eliminado total – VALOR (Campo 03) do registro K310 com a contrapartida do valor total eliminado – VALOR (Campo 04) – do registro K315 é igual a zero, considerando os indicadores de situação do valor eliminado (D – Devedor ou C – Credor). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["K100", "K315"],
+      "example": "|K310|1234|100,00|D| Campo 01 – Tipo de Registro: K310. Campo 02 – Código da Empresa Detentora do Valor Aglutinado que Foi Eliminado: 1234. Campo 03 – Parcela do Valor Eliminado Total: R$ 100,00. Campo 04 – Indicador da Situação do Valor Eliminado: D.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "K315": {
+      "block": "K",
+      "name": "Empresas Contrapartes das Parcelas do Valor Eliminado Total",
+      "manualPage": 235,
+      "purpose": "O registro K315 apresenta as empresas contrapartes das parcelas do valor eliminado total, com os respectivos valores eliminados.",
+      "hierarchy": "5",
+      "occurrence": "0:N",
+      "keyFields": "[EMP_COD_CONTRA] + [COD_CONTRA]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “K315”. C 004 - “K315” Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "EMP_COD_CONTRA",
+          "description": "Código da empresa da contrapartida N 004 - - Sim [REGRA_EXISTE_EMP_ COD_K100] [REGRA_EMP_COD_CONTRA_ DIFERENTE_EMP_COD_PARTE]",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_CONTRA",
+          "description": "Código da conta consolidada da contrapartida C - - - Sim [REGRA_COD_CTA_DIFERENTE_ COD_CONTRA] [REGRA_EXISTE_COD _CTA_K300]",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "VALOR",
+          "description": "Parcela da contrapartida do valor eliminado total N 019 02 - Sim [REGRA_MAIOR_QUE_ZERO] [REGRA_SOMATORIO_ VALOR_CONTRAPARTIDA]",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "IND_VALOR",
+          "description": "Indicador da situação do valor eliminado: D – Devedor C – Credor C 001 - [D;C] Sim -",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_EXISTE_EMP_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_EMP_COD_CONTRA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_COD_CTA_DIFERENTE_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_EXISTE_COD",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_MAIOR_QUE_ZERO",
+          "description": "Verifica  se  a  parcela  da  contrapartida  do  valor  eliminado  total – VALOR (Campo 04) – é maior que zero. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_SOMATORIO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_EXISTE_EMP_COD_K100",
+          "description": "Verifica    se    o    código    da    empresa    da    contrapartida – EMP_COD_CONTRA (Campo 02) – foi informado no registro K100, no campo código de identificação da empresa participante – EMP_COD (Campo 03). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_EMP_COD_CONTRA_DIFERENTE_EMP_COD_PARTE",
+          "description": "Verifica se o código da empresa da contrapartida – EMP_COD_CONTRA (Campo 02) – é diferente do código da empresa detentora do valor aglutinado que foi eliminado – EMP_COD_PARTE (Campo 02) – informado no registro K310. Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        },
+        {
+          "code": "REGRA_COD_CTA_DIFERENTE_COD_CONTRA",
+          "description": "Verifica   se   o   código   da   conta   consolidada   da contrapartida – COD_CONTRA (Campo 03) – é diferente do código da conta consolidada – COD_CTA (Campo 02) – informado no registro K300. Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        },
+        {
+          "code": "REGRA_EXISTE_COD_CTA_K300",
+          "description": "Verifica   se   o   código   da   conta   consolidada   da   contrapartida – COD_CONTRA (Campo 03) – existe em algum dos registros K300 existentes, no campo código da conta consolidada – COD_CAT (Campo 02). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_SOMATORIO_VALOR_CONTRAPARTIDA",
+          "description": "Verifica se o somatório do valor eliminado total – VALOR (Campo 03) do registro K310 com a contrapartida do valor total eliminado – VALOR (Campo 04) – do registro K315 é igual a zero, considerando os indicadores de situação do valor eliminado (D – Devedor ou C – Credor). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["K100", "K310", "K300"],
+      "example": "|K315|5678|2.01.02.01.02|100,00|D| Campo 01 – Tipo de Registro: K310. Campo 02 – Código da Empresa da Contrapartida: 5678. Campo 03 – Código da Conta Consolidada da Contrapartida: 2.01.02.01.02. Campo 04 – Parcela da Contrapartida do Valor Eliminado Total: R$ 100,00. Campo 05 – Indicador da Situação do Valor Eliminado: D.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "K990": {
+      "block": "K",
+      "name": "Encerramento do Bloco K",
+      "manualPage": 229,
+      "purpose": "O registro K990 encerra o bloco K e indica o total de linhas do bloco K. O registro K990 também deve ser considerado no total de linhas do bloco K.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “K990”. C 004 - \"K990\" Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "QTD_LIN_K",
+          "description": "Quantidade total de linhas do Bloco K. N - - - Sim [REGRA_QRD_LIN_ BLOCOK]",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OCORRENCIA_UNITARIA_ARQ",
+          "description": "Verifica  se  o  registro  ocorreu  apenas  uma  vez  por  arquivo, considerando a chave “K990” (REG). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_QRD_LIN_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_QTD_LIN_BLOCOK",
+          "description": "Verifica  se  número  de  linhas  do  bloco  K  é  igual  à  quantidade  de  linha  do bloco K informada no campo – QTD_LIN (Campo 02)."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|K990|1000| Campo 01 – Tipo de Registro: K990 Campo 02 – Quantidade Total de Linhas do Bloco K: 1000 (O bloco K tem um total de 1000 linhas)",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    }
+  }
+}

@@ -1,0 +1,696 @@
+{
+  "records": {
+    "N001": {
+      "block": "N",
+      "name": "Abertura do Bloco N",
+      "manualPage": 275,
+      "purpose": "O Manual do Leiaute 12 identifica este registro como “Abertura do Bloco N” no Bloco N; a ocorrência, os campos e as validações abaixo reproduzem a seção oficial do registro.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (N001). C 4 - [N001] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "IND_DAD",
+          "description": "Indicador de movimento: 0 – Bloco com dados informados. 1 – Bloco sem dados informados. N 1 - [0;1] Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OCORRENCIA_UNITARIA_ARQ",
+          "description": "Verifica se registro ocorreu apenas uma vez por arquivo, considerando a chave “N001” (REG). Se a regra não for cumprida, a ECF gera um erro."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|N001|0| |N001|: Identificação do tipo do registro. |0|: Indica que o bloco possui dados informados.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "N030": {
+      "block": "N",
+      "name": "Identificação dos Períodos e Formas de Apuração do IRPJ e da CSLL das Empresas Tributadas pelo Lucro Real",
+      "manualPage": 276,
+      "purpose": "Registro de identificação dos períodos da escrituração necessários conforme definições de parâmetros do Bloco 0.",
+      "hierarchy": "2",
+      "occurrence": "0:13",
+      "keyFields": "PER_APUR",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (N030). C 4 - [N030] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "DT_INI",
+          "description": "Data do Início do Período N 8 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DT_FIN",
+          "description": "Data do Fim do período N 8 - - Sim  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "PER_APUR",
+          "description": "Período de apuração [para 0010.FORMA_APUR = “A”]: A00 – Receita Bruta/ Balanço de Suspensão e Redução Anual A01 – Balanço de Suspensão e Redução até Janeiro A02 – Balanço de Suspensão e Redução até Fevereiro A03 – Balanço de Suspensão e Redução até Março A04 – Balanço de Suspensão e Redução até Abril A05 – Balanço de Suspensão e Redução até Maio A06 – Balanço de Suspensão e Redução até Junho A07 – Balanço de Suspensão e Redução até Julho A08 – Balanço de Suspensão e Redução até Agosto A09 – Bala",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_PERIODO_DESPREZADO",
+          "description": "Verifica se a linha deste período existe no arquivo de importação, mas não deve ser importado, pois as datas não compatíveis com o período da ECF. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ALTERADA",
+          "description": "Verifica se a linha deste período existe no arquivo de importação, mas deve ser alterada, pois as datas não compatíveis com o período da ECF. Se a regra não for cumprida, a ECF gera um aviso."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|N030|01012024|31032024|T01| |N030|: Identificação do tipo do registro. |01012024|: Data de início do período (01/01/2024). |31032024|: Data de fim do período (31/03/2024). |T01|: Período de apuração (T01 = 1 o Trimestre).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "N500": {
+      "block": "N",
+      "name": "Base de Cálculo do IRPJ Sobre o Lucro Real Após as Compensações de Prejuízos",
+      "manualPage": 279,
+      "purpose": "Apresenta a base de cálculo do IRPJ após as compensações de prejuízos.",
+      "hierarchy": "3",
+      "occurrence": "1:13",
+      "keyFields": "REG",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (N500). C 4 - [N500] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CODIGO",
+          "description": "Código, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VALOR",
+          "description": "Valor C - - - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_TIPO_DIFERENTE_R",
+          "description": "Verifica se o campo está preenchido quando o tipo da linha é diferente de “R”. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|N500|1|Valor da base de cálculo do IRPJ|100000,00| |N500|: Identificação do tipo do registro. |1|: Código da linha. |Valor da Base de Cálculo do IRPJ|: Descrição da linha. |100000,00|: Valor da linha (R$ 100.000,00).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "N600": {
+      "block": "N",
+      "name": "Demonstração do Lucro da Exploração",
+      "manualPage": 281,
+      "purpose": "Devem preencher este registro as pessoas jurídicas submetidas à apuração trimestral ou anual do imposto sobre a renda com base no lucro real que gozem de benefícios fiscais calculados com base no lucro da exploração, tais como (PN CST nº 49, de 1979):",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "CODIGO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (N600). C 4 - [N600] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CODIGO",
+          "description": "Código, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VALOR",
+          "description": "Valor C - - - Não  ",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_TIPO_DIFERENTE_R",
+          "description": "Verifica se o campo está preenchido quando o tipo da linha é diferente de “R”. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|N600|66|Parcela Correspondente às Demais Atividades|10000,00| |N600|: Identificação do tipo do registro. |66|: Código da linha. |Parcela Correspondente às Demais Atividades|: Descrição da linha. |10000,00|: Valor da linha (R$ 10.000,00).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "N605": {
+      "block": "N",
+      "name": "Contas Contábeis Utilizadas na Apuração do Lucro da Exploração",
+      "manualPage": 284,
+      "purpose": "Caso a linha N600(48.05) - Tipo de Apuração do Lucro da Exploração seja igual a 2 (Contabilidade), as contas contábeis que formaram o valor da linha N600(48) deverão ser informadas neste registro.",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "COD_CTA + COD_CCUS",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (N605). C 4 - [N605] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_CTA",
+          "description": "Código da conta contábil. Observação: código da conta informado deve constar no registro K355. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_CCUS",
+          "description": "Código do centro de custos. Observação: código do centro de custos informado deve constar no registro K355, para o código de conta informado no campo N605.COD_CTA. C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VALOR",
+          "description": "Saldo utilizado. N 019 002 - Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "IND_VALOR",
+          "description": "Indicador do saldo utilizado: D – Devedor C – Credor C - - [D;C] Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_SOMATORIO_N605_K355",
+          "description": "Quando K355.COD_CTA/COD_CCUS for igual a N605.COD_CTA/COD_CCUS, o somatório do saldo da conta de resultado/centro de custos do registro K355 deve ser igual ao utilizado no somatório do registro N605, considerando o mesmo período de apuração e o mesmo indicador de saldo. Se a regra não for cumprida, a ECF gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["K355"],
+      "example": "|N605|11111|||10000,00|D| |N605|: Identificação do tipo do registro. |11111|: Código da conta (11111). | |: Centro de custos (não há). |10000,00|: Saldo utilizado (R$ 10.000,00). |D|: Indicador de saldo utilizado (D).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "N610": {
+      "block": "N",
+      "name": "Cálculo da Isenção e Redução do Imposto Sobre o Lucro Real",
+      "manualPage": 286,
+      "purpose": "Este registro deve ser preenchido pelas pessoas jurídicas sujeitas à apuração do imposto de renda trimestral ou anual, que gozem dos benefícios fiscais de redução ou isenção desse imposto com base no lucro da exploração.",
+      "hierarchy": "3",
+      "occurrence": "1:N",
+      "keyFields": "CODIGO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (N610). C 4 - [N610] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CODIGO",
+          "description": "Código, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VALOR",
+          "description": "Valor C - - - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_TIPO_DIFERENTE_R",
+          "description": "Verifica se o campo está preenchido quando o tipo da linha é diferente de “R”. Erro"
+        }
+      ],
+      "relatedRecordCodes": ["N615"],
+      "example": "a) Lucro Real menor que o Lucro da Exploração:",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "N615": {
+      "block": "N",
+      "name": "Informações da Base de Cálculo dos Incentivos Fiscais",
+      "manualPage": 290,
+      "purpose": "Este registro deve ser preenchido pelas pessoas jurídicas ou grupos de empresas coligadas de que trata o art. 9º da Lei nº 8.167, de 1991, alterado pela Medida Provisória nº 2.199-14, de 24 de agosto de 2001, titulares de empreendimento de setor da economia considerado, em ato do Poder Executivo, prioritário para o desenvolvimento regional, aprovado ou protocolizado até 2 de maio de 2001 nas áreas da Sudam e da Sudene (MP nº 2.199-14, de 2001, art. 4º e MP nº 2.145, de 2 de maio de 2001, art. 50, inciso XX, atuais MP nº 2.156-5, de 2001, art. 32, inciso XVIII, e nº 2.157-5, de 2001, art. 32, inciso IV), e MP nº 634, de 2013, arts. 1º e 2º.",
+      "hierarchy": "3",
+      "occurrence": "1:1",
+      "keyFields": "REG",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (N615). C 4 - [N615] Sim  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 2,
+          "code": "BASE_CALC",
+          "description": "Base de Cálculo: Base de cálculo dos incentivos fiscais: Para fins de determinação da base de cálculo dos incentivos, deve-se observar a forma de apuração do imposto de renda da pessoa jurídica, as deduções permitidas. a) Regra Geral: O valor desta linha, quando a apuração do imposto de renda for com base no lucro real trimestral e no lucro real apurado em 31 de dezembro do ano-calendário (ajuste anual) será calculado pela seguinte fórmula: BASE_CALC = A - (B + C + D + E + F + G + H + I + J + L",
+          "required": true
+        },
+        {
+          "number": 7,
+          "code": "VL_TOTAL",
+          "description": "Total dos Incentivos. NS 19 2 - Sim  ",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_BASE_CALC_ZERO",
+          "description": "Verifica  se N615.BASE_CALC é  igual  a  zero  e N615.PER_INCEN_FINOR + N615.PER_INCEN_FINAM  + N615.PER_INCEN_FUNRES é igual a zero."
+        },
+        {
+          "code": "REGRA_BASE_CAL_IGUAL",
+          "description": "Verifica se N615.BASE_CALC é igual: N630(3) – (N630(6) + N630(7) + N630(8) + N630(9) + N630(10) + N630(11) + N630(12) + N630(13) + N630(14) + N630(15) + N630(16) + 3,33 x N630(18) + N630(19) + N630(27))"
+        },
+        {
+          "code": "REGRA_BASE_CAL_IGUAL_ISENCAO_REDUCAO",
+          "description": "Verifica, quando 0020.IND_LUC_EXP igual a “S”, se N615.BASE_CALC é igual: N630(3) – (N610(7) + N610(12) + N610(17) + (N610(47) x 75%) + (N610(52) x 70%) + (N610(57) x 50%) + (N610(62) x 33,33%) + (N610(67) x 25%) + (N610(72) x 12,50%) + N630(6) + N630(7) + N630(8) + N630(9) + N630(10) + N630(11) + N630(12) + N630(13) + N630(14) + N630(15) + N630(16) + 3,33 x N630(18) + N630(19) + N630(27)) Aviso"
+        },
+        {
+          "code": "REGRA_PERCENTUAL_MAIOR_6",
+          "description": "Verifica se N615.PER_INCEN_FINOR é menor ou igual a “6”."
+        },
+        {
+          "code": "REGRA_PERCENTUAL",
+          "description": "Verifica se o valor informado no campo N615.PER_INCEN_FINOR está entre “0” e “100”. Aviso"
+        },
+        {
+          "code": "REGRA_FINOR_LIQUIDO_DIFERENTE",
+          "description": "Verifica  se  o  valor  informado  em N615.VL_LIQ_INCEN_  FINOR é  igual  ao  resultado  da multiplicação de N615.PER_INCEN_FINOR por N615.BASE_CALC. Erro 5 PER_INCEN_ FINAM"
+        },
+        {
+          "code": "REGRA_PERCENTUAL_MAIOR_6_GERAL",
+          "description": "Verifica se N615.PER_INCEN_FINOR somado ao N615.PER_INCEN_FINAM é menor ou igual a “6”."
+        },
+        {
+          "code": "REGRA_FINAM_LIQUIDO_DIFERENTE",
+          "description": "Verifica  se  o  valor  informado  em N615.VL_LIQ_INCEN_  FINAM é  igual  ao  resultado  da multiplicação de N615.PER_INCEN_FINAM por N615.BASE_CALC. Erro 7 VL_TOTAL"
+        },
+        {
+          "code": "REGRA_TOTAL_DIFERENTE",
+          "description": "Verifica  se N615.VL_LIQ_INCEN_  FINOR somado  ao N615.VL_LIQ_INCEN_  FINAM é  igual  ao  valor informado no campo N615.VL_TOTAL. Erro"
+        }
+      ],
+      "relatedRecordCodes": ["N610"],
+      "example": "01 - BASE DE CÁLCULO DOS INCENTIVOS FISCAIS 2.000,00",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "N620": {
+      "block": "N",
+      "name": "Apuração do IRPJ Mensal por Estimativa",
+      "manualPage": 295,
+      "purpose": "Apresenta o cálculo do IRPJ mensal por estimativa.",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "CODIGO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (N620). C 4 - [N620] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CODIGO",
+          "description": "Código, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VALOR",
+          "description": "Valor C - - - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_TIPO_DIFERENTE_R",
+          "description": "Verifica se o campo está preenchido quando o tipo da linha é diferente de “R”. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|N620|7|(-) Operações de Caráter Cultural e Artístico|10000,00| |N620|: Identificação do tipo do registro. |7|: Código da linha. |(-) Operações de Caráter Cultural e Artístico|: Descrição da linha. |10000,00|: Valor da linha (R$ 10.000,00).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "N630": {
+      "block": "N",
+      "name": "Apuração do IRPJ Com Base no Lucro Real",
+      "manualPage": 297,
+      "purpose": "Apresenta o cálculo do IRPJ com base no lucro real.",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "CODIGO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (N630). C 4 - [N630] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CODIGO",
+          "description": "Código, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VALOR",
+          "description": "Valor C - - - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_TIPO_DIFERENTE_R",
+          "description": "Verifica se o campo está preenchido quando o tipo da linha é diferente de “R”. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|N630|21|(-) Imposto de Renda Mensal Pago por Estimativa|10000,00| |N630|: Identificação do tipo do registro. |21|: Código da linha. |(-) Imposto de Renda Mensal Pago por Estimativa|: Descrição da linha. |10000,00|: Valor da linha (R$ 10.000,00).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "N650": {
+      "block": "N",
+      "name": "Base de Cálculo da CSLL Após as Compensações da Base de Cálculo Negativa",
+      "manualPage": 300,
+      "purpose": "Apresenta a base de cálculo da CSLL, após as compensações da base de cálculo negativa.",
+      "hierarchy": "3",
+      "occurrence": "1:13",
+      "keyFields": "REG",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (N650). C 4 - [N650] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CODIGO",
+          "description": "Código, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VALOR",
+          "description": "Valor NS 19 2 - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_TIPO_DIFERENTE_R",
+          "description": "Verifica se o campo está preenchido quando o tipo da linha é diferente de “R”. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|N650|1|Valor da base de cálculo da CSLL|100000,00| |N650|: Identificação do tipo do registro. |1|: Código da linha. |Valor da Base de Cálculo da CSLL|: Descrição da linha. |100000,00|: Valor da linha (R$ 100.000,00).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "N660": {
+      "block": "N",
+      "name": "Apuração da CSLL Mensal por Estimativa",
+      "manualPage": 302,
+      "purpose": "Este registro é habilitado para a pessoa jurídica que apurou o imposto de renda com base no lucro real anual que optou por apurar a CSLL por estimativa mensal.",
+      "hierarchy": "3",
+      "occurrence": "1:N",
+      "keyFields": "CODIGO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (N660). C 4 - [N660] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CODIGO",
+          "description": "Código, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VALOR",
+          "description": "Valor NS 19 2 - Não  ",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_TIPO_DIFERENTE_R",
+          "description": "Verifica se o campo está preenchido quando o tipo da linha é diferente de “R”. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|N660|19|CSLL A PAGAR|10000,00| |N660|: Identificação do tipo do registro. |19|: Código da linha. |CSLL A PAGAR|: Descrição da linha. |10000,00|: Valor da linha (R$ 10.000,00).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "N670": {
+      "block": "N",
+      "name": "Apuração da CSLL Com Base no Lucro Real",
+      "manualPage": 306,
+      "purpose": "Este registro apresenta o cálculo da CSLL com base no lucro real.",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "CODIGO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (N670). C 4 - [N670] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CODIGO",
+          "description": "Código, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VALOR",
+          "description": "Valor NS 19 2 - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_TIPO_DIFERENTE_R",
+          "description": "Verifica se o campo está preenchido quando o tipo da linha é diferente de “R”. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|N670|23|CSLL POSTERGADA DE PERÍODOS DE APURAÇÃO ANTERIORES|10000,00| |N670|: Identificação do tipo do registro. |23|: Código da linha. |CSLL POSTERGADA DE PERÍODOS DE APURAÇÃO ANTERIORES|: Descrição da linha. |10000,00|: Valor da linha (R$ 10.000,00).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "N990": {
+      "block": "N",
+      "name": "Encerramento do Bloco N",
+      "manualPage": 308,
+      "purpose": "O Manual do Leiaute 12 identifica este registro como “Encerramento do Bloco N” no Bloco N; a ocorrência, os campos e as validações abaixo reproduzem a seção oficial do registro.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (N990). C 4 - [N990] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "QTD_LIN",
+          "description": "Quantidade total de registros do Bloco N. N - - - Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": [],
+      "example": "|N990|2000| |N990|: Identificação do tipo do registro. |2000|: A quantidade total de registros do Bloco N é 2.000 (dois mil registros).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    }
+  }
+}

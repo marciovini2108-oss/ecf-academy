@@ -1,0 +1,421 @@
+{
+  "records": {
+    "L001": {
+      "block": "L",
+      "name": "Abertura do Bloco L",
+      "manualPage": 219,
+      "purpose": "O Manual do Leiaute 12 identifica este registro como “Abertura do Bloco L” no Bloco L; a ocorrência, os campos e as validações abaixo reproduzem a seção oficial do registro.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (L001). C 4 - [L001] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "IND_DAD",
+          "description": "Indicador de movimento: 0 – Bloco com dados informados. 1 – Bloco sem dados informados. N 1 - [0;1] Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OCORRENCIA_UNITARIA_ARQ",
+          "description": "Verifica se registro ocorreu apenas uma vez por arquivo, considerando a chave “L001” (REG). Se a regra não for cumprida, a ECF gera um erro."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|L001|0| |L001|: Identificação do tipo do registro. |0|: Indica que o bloco possui dados informados.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "L030": {
+      "block": "L",
+      "name": "Identificação dos Períodos e Formas de Apuração do IRPJ e da CSLL no Ano-Calendário",
+      "manualPage": 220,
+      "purpose": "Registro de identificação dos períodos da escrituração necessários conforme definições de parâmetros do Bloco 0.",
+      "hierarchy": "2",
+      "occurrence": "0:13",
+      "keyFields": "PER_APUR",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (L030). C 4 - [L030] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "DT_INI",
+          "description": "Data do Início do Período N 8 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DT_FIN",
+          "description": "Data do Fim do período N 8 - - Sim  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "PER_APUR",
+          "description": "Período de apuração [para 0010.FORMA_APUR = “A”]: A00 – Receita Bruta/ Balanço de Suspensão e Redução Anual A01 – Balanço de Suspensão e Redução até Janeiro A02 – Balanço de Suspensão e Redução até Fevereiro A03 – Balanço de Suspensão e Redução até Março A04 – Balanço de Suspensão e Redução até Abril A05 – Balanço de Suspensão e Redução até Maio A06 – Balanço de Suspensão e Redução até Junho A07 – Balanço de Suspensão e Redução até Julho A08 – Balanço de Suspensão e Redução até Agosto A09 – Bala",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_PERIODO_DESPREZADO",
+          "description": "Verifica se a linha deste período existe no arquivo de importação, mas não deve ser importado, pois as datas não compatíveis com o período da ECF. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ALTERADA",
+          "description": "Verifica se a linha deste período existe no arquivo de importação, mas deve ser alterada, pois as datas não compatíveis com o período da ECF. Se a regra não for cumprida, a ECF gera um aviso."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|L030|01012025|31032025|T01| |L030|: Identificação do tipo do registro. |01012025|: Data de início do período (01/01/2025). |31032025|: Data de fim do período (31/03/2025). |T01|: Período de apuração (T01 = 1 o Trimestre).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "L100": {
+      "block": "L",
+      "name": "Balanço Patrimonial",
+      "manualPage": 223,
+      "purpose": "Apresenta o balanço patrimonial com base nas contas referenciais para o período de apuração. O saldo inicial pode ser replicado do registro E010/E015 ou preenchido. O saldo final será recuperado do registro K155/K156. Os saldos finais do registro L100 não são editáveis.",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "CODIGO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (L100). C 4 - [L100] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CODIGO",
+          "description": "Código da Conta Referencial (Analíticas e Sintéticas), conforme tabela dinâmica do Sped (Disponibilizada no item II deste registro e no programa da ECF, no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C 50 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição da Conta Referencial. C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "TIPO",
+          "description": "Indicador do Tipo de Conta: S – Sintética A – Analítica C 1 - [S; A] Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "NIVEL",
+          "description": "Nível da Conta. N 3 - - Não",
+          "required": false
+        },
+        {
+          "number": 6,
+          "code": "COD_NAT",
+          "description": "Natureza da Conta, conforme tabela do Sped (Disponibilizada no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C 2 - - Não",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "COD_CTA_SUP",
+          "description": "Código da Conta Sintética de Nível Imediatamente Superior. C - - - Não",
+          "required": false
+        },
+        {
+          "number": 8,
+          "code": "VAL_CTA_REF_INI",
+          "description": "Saldo Inicial da Conta Referencial. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 9,
+          "code": "IND_VAL_CTA_REF_INI",
+          "description": "Indicador da Situação do Saldo Inicial: D – Devedor C – Credor C 1 - [D; C] Sim",
+          "required": true
+        },
+        {
+          "number": 10,
+          "code": "VAL_CTA_REF_DEB",
+          "description": "Valor Total dos Débitos: Somatório dos valores mapeados. N 19 2 - Sim  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 11,
+          "code": "VAL_CTA_REF_CRED",
+          "description": "Valor Total dos Créditos: Somatório dos valores mapeados. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 12,
+          "code": "VAL_CTA_REF_FIN",
+          "description": "Saldo Final da Conta Referencial C 19 2 - Sim 13 IND_ VAL_CTA_REF_FIN Indicador da Situação do Saldo Final: D – Devedor C – Credor C 1 - [D; C] Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_COMPARA_CONT_REF_SI",
+          "description": "Verifica se L100.VAL_CTA_REF_INI é igual ao somatório dos saldos iniciais dos registros K155 “pai” da mesma conta referencial, multiplicado pelo saldo final do registro K156 dividido pelo saldo final do registro K155 “pai”. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_COMPARA_CONT_REF_SF",
+          "description": "Verifica, para cada período da escrturação, se o somatório do saldo final do registro K156 é igual a  L100.VAL_CTA_REF_INI, para a mesma conta referencial. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_COMPATIBILIDADE_L100_E010",
+          "description": "Verifica, se os campos do registro L100, com algum valor maior que zero, são referenciados no registro E010. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_BALANCO_SALDO_FINAL",
+          "description": "Verifica se o saldo final do ativo é igual ao saldo final do passivo. Gera um erro, caso L030.PER_APUR = “A00” ou “A12” ou “T04”."
+        },
+        {
+          "code": "REGRA_BALANCO_SALDO_INICIAL",
+          "description": "Verifica se o saldo inicial do ativo é igual ao saldo inicial do passivo. Gera um erro, caso L030.PER_APUR = “A00” ou “A01” ou “A02” ou “A03” ou “A04” ou “A05” ou “A06” ou “A07” ou “A08” ou “A09” ou “A10”ou “A11” ou “A12” ou “A00” ou “T01”."
+        },
+        {
+          "code": "REGRA_BAL_SI_IGUAL_ANT",
+          "description": "Verifica,  no  caso  de  forma  de  apuração  trimestral – 0010.FORMA_APUR = “T” – se o  valor  do  saldo  inicial – L100.VAL_CTA_REF_INI – do período atual é igual ao valor do saldo final – L100.VAL_CTA_REF_FIN – do período anterior. Erro"
+        },
+        {
+          "code": "REGRA_COMPARA_CONT_REF_DEB",
+          "description": "Verifica  se  o  valor  total  dos  débitos – L100.VAL_CTA_REF_DEB – é  igual  ao  somatório  dos  débitos informados no registro K156 – K156.VL_DEB. Erro 11 VAL_CTA_REF_CRED"
+        },
+        {
+          "code": "REGRA_COMPARA_CONT_REF_CRED",
+          "description": "Verifica se o valor total dos créditos – L100.VAL_CTA_REF_CRED – é igual ao somatório dos créditos informados no registro K156 – K156.VL_CRED. Erro 12 VAL_CTA_REF_FIN"
+        },
+        {
+          "code": "REGRA_VALIDACAO_SALDO_FINAL_BAL",
+          "description": "Verifica se o valor do saldo final – L100.VAL_CTA_REF_FIN – é igual ao valor do saldo inicial – L100.VAL_CTA_REF_INI – somado ao valor total dos débitos – L100.VAL_CTA_REF_DEB – e subtraído do valor total dos créditos – L100.VAL_CTA_REF_CRED. Erro"
+        }
+      ],
+      "relatedRecordCodes": ["E010", "K155", "K156"],
+      "example": "|L100|2.03.04.01.99|Contas de Patrimônio Líquido Não Classificadas|A|5|03|2.03.04.01|10000,00|C|5000,00|15000,00|20000,00|C| |L100|: Identificação do tipo do registro. |2.03.04.01.99|: Código da linha. |Contas de Patrimônio Líquido Não Classificadas|: Descrição da linha. |A|: Tipo da conta (A = Analítica). |5|: Nível da conta. |03|: Natureza da conta (03 = Contas do Patrimônio Líquido). |2.03.04.01|: Código da conta superior.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "L200": {
+      "block": "L",
+      "name": "Método de Avaliação do Estoque Final",
+      "manualPage": 228,
+      "purpose": "Apresenta o método de avaliação de estoques",
+      "hierarchy": "3",
+      "occurrence": "0:13",
+      "keyFields": "",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (L200). C 4 - [L200] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "IND_AVAL_ESTOQ",
+          "description": "Método de Avaliação do Estoque Final: 1 – Custo Médio Ponderado 2 – PEPS (Primeiro que entra, primeiro que sai) 3 – Arbitramento - art. 308, Inc. I e II, do RIR/2018 4 – Custo Específico 5 – Valor Realizável Líquido 6 – Inventário Periódico 7 – Outros",
+          "required": null
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": [],
+      "example": "C 1 - [1; 2; 3; 4; 5; 6; 7; 8] Sim",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "L210": {
+      "block": "L",
+      "name": "Informativo da Composição de Custos",
+      "manualPage": 229,
+      "purpose": "Apresenta a composição dos custos dos produtos fabricação própria vendidos e custos dos serviços prestados no período para as empresas que utilizam o inventário permanente.",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "CODIGO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (L210). C 4 - [L210] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CODIGO",
+          "description": "Código da Conta de Custos (Analítica), conforme tabela dinâmica do Sped. C - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição da Conta de Custos. C - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VALOR",
+          "description": "Saldo Final da Conta de Custos Antes do Encerramento. C - - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_TIPO_DIFERENTE_R",
+          "description": "Verifica se o campo está preenchido quando o tipo da linha é diferente de “R”. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|L210|92|Constituição de Provisões|1000,00| |L210|: Identificação do tipo do registro. |92|: Código da linha. |Constituição de Provisões|: Descrição da linha. |1000,00|: Valor da linha (R$ 1.000,00).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "L300": {
+      "block": "L",
+      "name": "Demonstração do Resultado Líquido no Período Fiscal",
+      "manualPage": 231,
+      "purpose": "Apresenta o demonstrativo do resultado do exercício para o período de apuração. Os saldos finais do registro L300 não são editáveis.",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "CODIGO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (L300). C 4 - [L300] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CODIGO",
+          "description": "Código da Conta Referencial (Analíticas e Sintéticas), conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF, no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C 50 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição da Conta Referencial. C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "TIPO",
+          "description": "Indicador do Tipo de Conta: S – Sintética A – Analítica C 1 - [S; A] Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "NIVEL",
+          "description": "Nível da Conta. N 3 - - Não",
+          "required": false
+        },
+        {
+          "number": 6,
+          "code": "COD_NAT",
+          "description": "Natureza da Conta: 04 – Contas de Resultado C 2 - [04] Não",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "COD_CTA_SUP",
+          "description": "Código da Conta Sintética de Nível Imediatamente Superior. C - - - Não",
+          "required": false
+        },
+        {
+          "number": 8,
+          "code": "VALOR",
+          "description": "Saldo Final da Conta Referencial. N 19 2 - Sim 9 IND_ VALOR Indicador do Sinal do Saldo Final: C – Credor D – Devedor C 1 - [D; C] Sim  ",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_TIPO_DIFERENTE_R",
+          "description": "Verifica se o campo está preenchido quando o tipo da linha é diferente de “R”. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|L300|3.11.05.01.03.03|Outras Participações|A|6|04|3.11.05.01.03|10000,00|D| |L300|: Identificação do tipo do registro. |3.11.05.01.03.03|: Código da linha. |Outras Participações|: Descrição da linha. |A|: Tipo da conta (A = Analítica). |6|: Nível da conta. |04|: Natureza da conta (04 = Contas de Resultado). |3.11.05.01.03|: Código da conta superior.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "L990": {
+      "block": "L",
+      "name": "Encerramento do Bloco L",
+      "manualPage": 234,
+      "purpose": "O Manual do Leiaute 12 identifica este registro como “Encerramento do Bloco L” no Bloco L; a ocorrência, os campos e as validações abaixo reproduzem a seção oficial do registro.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (L990). C 4 - [L990] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "QTD_LIN",
+          "description": "Quantidade total de registros do Bloco L. N - - - Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": [],
+      "example": "|L990|2000| |L990|: Identificação do tipo do registro. |2000|: A quantidade total de registros do Bloco L é 2.000 (dois mil registros).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ecf-academy-2.vercel.app/sitemap.xml

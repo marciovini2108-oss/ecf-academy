@@ -1,0 +1,800 @@
+{
+  "records": {
+    "0000": {
+      "block": "0",
+      "name": "Abertura do Arquivo Digital e Identificação do Empresário ou da Sociedade Empresária.",
+      "manualPage": 64,
+      "purpose": "O registro 0000 abre o arquivo da ECD, informa o período correspondente à escrituração e identifica a pessoa jurídica.",
+      "hierarchy": "0",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “0000”. C 004 - “0000” Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "LECD",
+          "description": "Texto fixo contendo “LECD”. C 004 - “LECD” Sim -",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DT_INI",
+          "description": "Data inicial das informações contidas no arquivo. N 008 - - Sim [REGRA_DATA_INI_ MAIOR] [REGRA_INICIO_ PERIODO]",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "DT_FIN",
+          "description": "Data final das informações contidas no arquivo. N 008 - - Sim [REGRA_FIM_ PERIODO]",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "NOME",
+          "description": "Nome empresarial da pessoa jurídica. C - - - Sim -",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "CNPJ",
+          "description": "Número de inscrição da pessoa jurídica no CNPJ. Observação: Esse CNPJ é sempre da Sócia Ostensiva, no caso do arquivo da SCP. C 014 - - Sim [REGRA_VALIDA_ CNPJ]",
+          "required": true
+        },
+        {
+          "number": 7,
+          "code": "UF",
+          "description": "Sigla da unidade da federação da pessoa jurídica. C 002 - - Sim [REGRA_TABELA_UF]",
+          "required": true
+        },
+        {
+          "number": 8,
+          "code": "IE",
+          "description": "Inscrição Estadual da pessoa jurídica. C - - - Não [REGRA_CAMPO_ CARACTERE_ INVALIDO]",
+          "required": false
+        },
+        {
+          "number": 9,
+          "code": "COD_MUN",
+          "description": "Código do município do domicílio fiscal da pessoa jurídica, conforme tabela do IBGE – Instituto Brasileiro de Geografia e Estatística. N 007 - - Não [REGRA_TABELA_ MUNICIPIO] [REGRA_COD_ MUN_INV_UF]  Valores Válidos Campo",
+          "required": false
+        },
+        {
+          "number": 10,
+          "code": "IM",
+          "description": "Inscrição Municipal da pessoa jurídica. C - - - Não [REGRA_CAMPO_ CARACTERE_ INVALIDO]",
+          "required": false
+        },
+        {
+          "number": 11,
+          "code": "IND_SIT_ESP",
+          "description": "Indicador de situação especial (conforme tabela publicada pelo Sped). N 1 - - Não [REGRA_TABELA_ SITUACAO]",
+          "required": false
+        },
+        {
+          "number": 12,
+          "code": "IND_SIT_INI",
+          "description": "_PER Indicador de situação no início do período (conforme tabela publicada pelo Sped). N 1 - - Sim [REGRA_TABELA_ SIT_INICIO_PER]",
+          "required": true
+        },
+        {
+          "number": 13,
+          "code": "IND_NIRE",
+          "description": "Indicador de existência de NIRE: 0 – Empresa não possui registro na Junta Comercial (não possui NIRE) 1 – Empresa possui registro na Junta Comercial (possui NIRE) N 1 - [0,1] Sim -",
+          "required": true
+        },
+        {
+          "number": 14,
+          "code": "IND_FIN_ESC",
+          "description": "Indicador de finalidade da escrituração: 0 - Original 1 – Substituta N 1 - [0,1] Sim",
+          "required": true
+        },
+        {
+          "number": 15,
+          "code": "COD_HASH_",
+          "description": "SUB Hash da escrituração substituída. C 40 - - Não [REGRA_HASH_ SUBSTITUIDA] [REGRA_VALIDA_ HEXADECIMAL]",
+          "required": false
+        },
+        {
+          "number": 16,
+          "code": "IND_GRANDE_PORTE",
+          "description": "Indicador de entidade sujeita a auditoria independente: 0 – Empresa não é entidade sujeita a auditoria independente. 1 – Empresa é entidade sujeita a auditoria independente – Ativo Total superior a R$ 240.000.000,00 ou Receita Bruta Anual superior R$300.000.000,00. N 001 - [0; 1] Sim -",
+          "required": true
+        },
+        {
+          "number": 17,
+          "code": "TIP_ECD",
+          "description": "Indicador do tipo de ECD: 0 – ECD de empresa não participante de SCP como sócio ostensivo. 1 – ECD de empresa participante de SCP como sócio ostensivo. 2 – ECD da SCP. N 001 - [0; 1; 2] Sim  Valores Válidos Campo",
+          "required": false
+        },
+        {
+          "number": 18,
+          "code": "COD_SCP",
+          "description": "CNPJ da SCP (Anexo I, XVIII, da IN RFB nº 2.119, de 06 de dezembro de 2022). Observação: Só deve ser preenchido pela própria SCP com o CNPJ da SCP (Não é preenchido pelo sócio ostensivo). C 014 - Não [REGRA_SCP_ OBRIGATORIO] [REGRA_SCP_NAO_ PREENCHER] [REGRA_CNPJ_ DIFERENTE_ SCP] [REGRA_VALIDA_ CNPJ]",
+          "required": false
+        },
+        {
+          "number": 19,
+          "code": "IDENT_MF",
+          "description": "Identificação de moeda funcional: Indica que a escrituração abrange valores com base na moeda funcional (art. 287 da Instrução Normativa RFB nº 1.700, de 14 de março de 2017). Observação: Deverá ser utilizado o registro I020 para informação de campos adicionais, conforme instruções do item 1.24. C 001 - [S; N] Sim -",
+          "required": true
+        },
+        {
+          "number": 20,
+          "code": "IND_ESC_CONS",
+          "description": "Escriturações Contábeis Consolidadas: (Deve ser preenchido pela empresa controladora obrigada a informar demonstrações contábeis consolidadas, nos termos da Lei nº 6.404/76 e/ou do Pronunciamento Técnico CPC 36 – Demonstrações Consolidadas) S – Sim N – Não C 001 - [S; N] Sim [REGRA_CONGLOME RADO_MES_12]",
+          "required": true
+        },
+        {
+          "number": 21,
+          "code": "IND_CENTRALIZADA",
+          "description": "Indicador da modalidade de escrituração centralizada ou descentralizada: 0 – Escrituração Centralizada 1 – Escrituração Descentralizada N 001 - [0;1] Sim -  Valores Válidos Campo",
+          "required": false
+        },
+        {
+          "number": 22,
+          "code": "IND_MUDANC_PC",
+          "description": "Indicador de mudança de plano de contas: 0 – Não houve mudança no plano de contas. 1 – Houve mudança no plano de contas. N 001 - [0;1] Sim -",
+          "required": true
+        },
+        {
+          "number": 23,
+          "code": "COD_PLAN_REF",
+          "description": "Código do Plano de Contas Referencial que será utilizado para o mapeamento de todas as contas analíticas: 1 – PJ em Geral – Lucro Real 2 – PJ em Geral – Lucro Presumido 3 – Financeiras – Lucro Real 4 – Seguradoras – Lucro Real 5 – Imunes e Isentas em Geral 6 – Imunes e Isentas – Financeiras 7 – Imunes e Isentas – Seguradoras 8 – Entidades Fechadas de Previdência Complementar 9 – Partidos Políticos 10 – Financeiras – Lucro Presumido Observação: Caso a pessoa jurídica não realize o mapeamento para",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_PERIODO_MINIMO_ESCRITURACAO",
+          "description": "Verifica, caso o campo indicador de situação especial – IND_SIT_ESP (Campo 11) – não tenha sido informado, se os campos data inicial das informações contidas no arquivo – DT_INI (Campo 03) – e data final das informações contidas no arquivo – DT_FIN (Campo 04) – abrange, no mínimo, um mês, ou seja, caso não exista situação especial, devem ser informados sempre meses completos (a DT_INI é o primeiro dia de um mês e a DT_FIN é o último dia do mês). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_TAMANHO_ARQUIVO",
+          "description": "Verifica se o tamanho do arquivo é menor que um gigabyte (5 GB). Se for maior, verifica se o período da escrituração (campos DT_INI e DT_FIN) se refere a apenas um mês. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_OCORRENCIA_UNITARIA_ARQ",
+          "description": "Verifica  se  registro  ocorreu  apenas  uma  vez  por  arquivo, considerando a chave “0000” (REG). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_ERRO_ENTIDADE",
+          "description": "Verifique se o plano referencial informado no campo 0000.COD_PLAN_REF (Campo 23) é compatível com a entidade referencial informada no registro 0007, no campo 0007.COD_ENT_REF, no caso do TSE (Se 0007.COD_ENT_REF = “05” (TSE), então 0000.COD_PLAN_REF deve ser igual a “9” – Partidos Políticos. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_DATA_INI_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_INICIO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_FIM_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_TABELA_UF",
+          "description": "Verifica  se  o  código  informado  da  Unidade  da  Federação - UF  (Campo  07)  existe na Tabela de Unidades da Federação. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CAMPO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_TABELA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_COD_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_HASH_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_SCP_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_SCP_NAO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CNPJ_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CONGLOME",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_PERIODO_MAXIMO_ESCRITURACAO",
+          "description": "Verifica  se  os  campos  data  inicial  das  informações contidas no arquivo – DT_INI (Campo 03) – e data final das informações contidas no arquivo – DT_FIN (Campo 04) – estão contidos no mesmo ano. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_DATA_INI_MAIOR",
+          "description": "Verifica se o campo DT_INI (Campo 03) foi preenchido com a data igual ou anterior à data do DT_FIN (Campo 04). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_INICIO_PERIODO",
+          "description": "Verifica se o dia informado no campo data inicial das informações contidas no arquivo – DT_INI (Campo 03) – corresponde ao primeiro dia do mês e se o campo indicador de situação no início do período – IND_SIT_INI_PER (Campo 12) – foi informado com valor igual a zero. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_FIM_PERIODO",
+          "description": "Verifica se o campo indicador de situação especial – IND_SIT_ESP (Campo 11) – não foi informado e se o dia informado no campo data final das informações contidas no arquivo – DT_FIN (Campo 04) – corresponde ao último dia do mês. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_CNPJ",
+          "description": "Verifica se a regra de formação do CNPJ (Campo 06) é válida. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CAMPO_CARACTERE_INVALIDO",
+          "description": "Verifica se os campos “Inscrição Estadual – IE” (Campo 08) e “Inscrição Municipal – IM” (Campo 10) foram preenchidos somente com letras e números. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_TABELA_MUNICIPIO",
+          "description": "Verifica  se  o  código  do  município  informado  no  campo  código  do município do domicílio fiscal da pessoa jurídica – COD_MUN (Campo 09) – existe na tabela do IBGE. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_COD_MUN_INV_UF",
+          "description": "Verifica se o código do município informado no campo código do município do domicílio fiscal da pessoa jurídica – COD_MUN (Campo 09) – é compatível com o código informado da Unidade da Federação – UF (Campo 07), ou seja, verifica se o município informado pertence à Unidade da Federação informada. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_TABELA_SITUACAO",
+          "description": "Verifica se o código informado no campo indicador de situação especial – IND_SIT_ESP (Campo 11) – existe na Tabela de Indicador de Situação Especial. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_TABELA_SIT_INICIO_PER",
+          "description": "Verifica se o código informado no campo indicador de situação no início do período – IND_SIT_INI_PER (Campo 12) – existe na tabela de situação no início do período. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_HASH_SUBSTITUIDA",
+          "description": "Verifica se o campo Hash da escrituração substituída – COD_HASH_SUB (Campo 15) – foi preenchido quando o campo indicador de finalidade da escrituração – IND_FIN_ESC (Campo 14) – for igual a “1” (Substituta). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_HEXADECIMAL",
+          "description": "Verifica   se   o   campo Hash da   escrituração   substituída – a COD_HASH_SUB (Campo 15) – só contém algarismos (de 0 a 9) e os caracteres de A até F (em maiúsculas). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_SCP_OBRIGATORIO",
+          "description": "Verifica, quando o campo indicador do tipo de ECD – TIP_ECD (Campo 17) – é igual a “2” (ECD da SCP), se o campo identificação da SCP – COD_SCP (Campo 18) – foi informado. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_SCP_NAO_PREENCHER",
+          "description": "Verifica, quando o  campo  indicador  do  tipo  de  ECD – TIP_ECD (Campo 17) – é igual a “0” (ECD de empresa não participante de SCP como sócio ostensivo) ou “1” (ECD de empresa participante de SCP como sócio ostensivo), se o campo identificação da SCP – COD_SCP (Campo 18) – não foi preenchido. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CNPJ_DIFERENTE_SCP",
+          "description": "Verifica se o campo identificação da SCP – COD_SCP (Campo 18) – é diferente do campo CNPJ (Campo 06). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CONGLOMERADO_MES_12",
+          "description": "Verifica se as informações consolidadas, quando IND_ESC_CONS (Campo 20) for igual a “S” (Sim), nas escriturações normais – quando IND_SIT_ESP (campo 11) não estiver preenchido (vazio), foram informadas no mês de dezembro. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["I020", "0007"],
+      "example": "|0000|LECD|01012023|31122023|EMPRESA TESTE|11111111000199|AM||3434401|99999||0|1|0||0|0||N|N|0|0|1| Campo 01 – Tipo de Registro: 0000 Campo 02 – Identificação do Arquivo: LECD Campo 03 – Data Inicial: 01012023 (Corresponde a 01/01/2023) Campo 04 – Data Final: 31012023 (Corresponde a 31/12/2023) Campo 05 – Nome Empresarial: EMPRESA TESTE Campo 06 – CNPJ: 111111111000199 (Corresponde a 11.111.111/0001-99) Campo 07 – UF: AM",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "0001": {
+      "block": "0",
+      "name": "Abertura do Bloco 0",
+      "manualPage": 75,
+      "purpose": "O registro 0001 abre o bloco 0 e indica se há ou não há dados informados no bloco.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “0001”. C 004 - “0001” Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "IND_DAD",
+          "description": "Indicador de movimento: 0- Bloco com dados informados; 1- Bloco sem dados informados. N 001 - [0,1] Sim -",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OCORRENCIA_UNITARIA_ARQ",
+          "description": "Verifica  se  o  registro  ocorreu  apenas  uma  vez  por  arquivo, considerando a chave “0001” (REG). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|0001|0| Campo 01 – Tipo de Registro: 0001 Campo 02 – Indicador de Movimento: 0 (bloco com dados informados)",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "0007": {
+      "block": "0",
+      "name": "Outras Inscrições Cadastrais da Pessoa Jurídica",
+      "manualPage": 76,
+      "purpose": "Neste registro, devem ser incluídas as inscrições cadastrais da pessoa jurídica que, legalmente, tenha direito de acesso ao livro contábil digital. O código da empresa no Banco Central corresponde ao “ID_Bacen”, conforme registrado no Unicad (Informações sobre Entidades de Interesse do Banco Central), composto por 8 dígitos e iniciados com a letra \"Z\".",
+      "hierarchy": null,
+      "occurrence": null,
+      "keyFields": "",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “0007”. C 004 - “0007” Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_ENT",
+          "description": "_REF Código da instituição responsável pela administração do cadastro (conforme tabela publicada pelo Sped). C - - - Sim [REGRA_TABELA_ INSTITUICOES_CADASTRO]",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_INSCR",
+          "description": "Código cadastral da pessoa jurídica na instituição identificada no campo 02. C - - - Não [REGRA_VALIDA_ INSCRICAO]",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_TABELA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_TABELA_INSTITUICOES_CADASTRO",
+          "description": "Verifica  se  o  código  informado  no  campo  código  da instituição responsável pela administração do cadastro – COD_ENT_REF (Campo 02) – existe na Tabela de Instituições Responsáveis pela Administração do Cadastro das Entidades. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_INSCRICAO",
+          "description": "Verifica qual é a regra de formação do campo código cadastral da pessoa jurídica – COD_INSCR (Campo 03) – que deve ser aplicada, a partir do preenchimento do campo código da instituição responsável pela administração do cadastro – COD_ENT_REF (Campo 02)."
+        },
+        {
+          "code": "REGRA_VALIDA_ID_BACEN",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDA_ID_SUSEP",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDA_ID_CVM",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|0007|01|Z1234567| Campo 01 – Tipo de Registro: 0007 Campo 02 – Código da Instituição Responsável pela Administração do Cadastro: 01 (Bacen) Campo 03 – Código Cadastral: Z1234567",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "0020": {
+      "block": "0",
+      "name": "Escrituração Contábil Descentralizada",
+      "manualPage": 78,
+      "purpose": "Este registro deve ser preenchido somente quando a pessoa jurídica utilizar escrituração descentralizada (0000.IND_CENTRALIZADA = “1”). Quando o arquivo se referir à escrituração da matriz (Campo 02 igual a “0”), os campos de 03 a 08 devem ser preenchidos com os dados da(s) filial(is). Por outro lado, quando o arquivo se referir à escrituração da filial (Campo 02 igual a “1”), os campos de 03 a 08 devem ser preenchidos com os dados da matriz.",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "[IND_DEC]+[CNPJ]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “0020”. C 004 - \"0020\" Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "IND_DEC",
+          "description": "Indicador de descentralização: 0 – Escrituração da matriz. 1 – Escrituração da filial. N 001 - [0,1] Sim [REGRA_CONGLOMERA DO_NA_MATRIZ]",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "CNPJ",
+          "description": "Número de inscrição da pessoa jurídica no CNPJ da matriz ou da filial. C 014 - - Sim [REGRA_VALIDA_CNPJ] [REGRA_VERIFICA_CNPJ_ REG_0000_REG_0020] [REGRA_REGISTRO_ DUPLICADO] [REGRA_DUPLICIDADE_ CNPJ_REG_0000_REG_ 0020]",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "UF",
+          "description": "Sigla da unidade da federação da matriz ou da filial. C 002 - - Sim [REGRA_TABELA_UF]",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "IE",
+          "description": "Inscrição estadual da matriz ou da filial. C - - - Não [REGRA_CAMPO_ CARACTERE_INVALIDO]",
+          "required": false
+        },
+        {
+          "number": 6,
+          "code": "COD_MUN",
+          "description": "Código do município do domicílio da matriz ou da filial. N 007 - - Não [REGRA_TABELA_ MUNICIPIO]",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "IM",
+          "description": "Número de Inscrição Municipal da matriz ou da filial. C - - - Não [REGRA_CAMPO_ CARACTERE_INVALIDO]",
+          "required": false
+        },
+        {
+          "number": 8,
+          "code": "NIRE",
+          "description": "Número de Identificação do Registro de Empresas N 11 - - Não [REGRA_VALIDA_NIRE]  Valores Válidos Campo da matriz ou da filial na Junta Comercial.",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OCORRENCIA_0020_ARQ",
+          "description": "Verifica  se  o  campo  indicador  de  descentralização – IND_DEC (Campo 02) – é igual a “1” – “Escrituração da filial” - e se o registro 0020 ocorreu apenas uma vez no arquivo. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CONGLOMERA",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDA_CNPJ",
+          "description": "Verifica se a regra de formação do CNPJ (Campo 03) é válida. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VERIFICA_CNPJ_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_REGISTRO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_DUPLICIDADE_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_TABELA_UF",
+          "description": "Verifica  se  o  código  informado  da  Unidade  da  Federação - UF  (Campo  04)  existe na Tabela de Unidades da Federação. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CAMPO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_TABELA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDA_NIRE",
+          "description": "Verifica  se  a  regra  de  formação  do  campo  NIRE  é  válida. Se  a  regra  não  for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CONGLOMERADO_NA_MATRIZ",
+          "description": "Verifica,  quando  campo  indicador  de  descentralização – IND_DEC (Campo 02) – é igual a “1” – Escrituração da filial, se o campo indicador de escriturações contábeis consolidadas – IND_ESC_CONS (Campo 20) – do registro 0000 é diferente de “S”. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VERIFICA_CNPJ_REG_0000_REG_0020",
+          "description": "Verifica se os oito primeiros dígitos do campo CNPJ (Campo 06) do registro 0000 são iguais aos oito primeiros dígitos do CNPJ (Campo 03) do registro 0020. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_REGISTRO_DUPLICADO",
+          "description": "Verifica se o registro não é duplicado, considerando os campos chave (CNPJ e IND_DEC). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_DUPLICIDADE_CNPJ_REG_0000_REG_0020",
+          "description": "Verifica  se  o  campo  CNPJ  (Campo  06)  do registro 0000 é diferente do campo CNPJ (Campo 03) do registro 0020. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CAMPO_CARACTERE_INVALIDO",
+          "description": "Verifica se os campos “Inscrição Estadual – IE” (Campo 05) e “Inscrição Municipal – IM” (Campo 7) foram preenchidos somente com letras e números. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_TABELA_MUNICIPIO",
+          "description": "Verifica  se  o  código  do  município  informado  no  campo  código  do município do domicílio da matriz ou da filial – COD_MUN (Campo 06) – existe na tabela do IBGE. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["0000"],
+      "example": "|0020|1|11111111000191|DF|123456|3434401||11111111| Campo 01 – Tipo de Registro: 0020 Campo 02 – Indicador de Descentralização: 1 (escrituração da filial – como indica que é a escrituração da filial, os campos 03 a 08 serão dados referentes a matriz) Campo 03 – CNPJ: 111111111000199 (Corresponde a 11.111.111/0001-99) Campo 04 – UF: DF Campo 05 – Inscrição Estadual: 123456 Campo 06 – Código do Município: 3434401",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "0035": {
+      "block": "0",
+      "name": "Identificação das SCP",
+      "manualPage": 81,
+      "purpose": "O registro só deve ser utilizado nas ECD das pessoas jurídicas sócias ostensivas que possuem SCP, para identificação das SCP da pessoa jurídica no período da escrituração.",
+      "hierarchy": null,
+      "occurrence": null,
+      "keyFields": "[COD_SCP]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “0035”. C 004 - [0035] Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_SCP",
+          "description": "CNPJ da SCP (Aenxo I, XVIII, da Instrução Normativa RFB nº 2.119, de 06 de dezembro de 2022). C 014 - - Sim [REGRA_CNPJ_ DIFERENTE_SCP]",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "NOME_SCP",
+          "description": "Nome da SCP C - - - Não -",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_CNPJ_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CNPJ_DIFERENTE_SCP",
+          "description": "Verifica se o campo identificação da SCP – COD_SCP (Campo 02) – é diferente do campo CNPJ (Campo 06) do registro 0000. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["0000"],
+      "example": "|0035|11111111000291|SCP TESTE 1| Campo 01 – Tipo de Registro: 0035 Campo 02 – CNPJ da SCP (11.111.111/0001-91). Campo 03 – Nome da SCP: SCP TESTE 1.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "0150": {
+      "block": "0",
+      "name": "Tabela de Cadastro do Participante",
+      "manualPage": 82,
+      "purpose": "Representa um conjunto de informações para identificar as pessoas físicas e jurídicas com as quais a empresa tem algum tipo de relacionamento específico. Somente devem ser informados os participantes com os quais a empresa tenha um dos relacionamentos constantes em tabela específica do Sped. A grande maioria dos clientes e fornecedores das empresas não preenche os requisitos para ser incluída nos registros 0150.",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "[COD_PART]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “0150”. C 004 - \"0150\" Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_PART",
+          "description": "Código de identificação do participante no arquivo criado pela própria pessoa jurídica. C - - - Sim [REGRA_REGISTRO_ DUPLICADO]",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "NOME",
+          "description": "Nome pessoal ou empresarial do participante. C - - - Sim -",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "COD_PAIS",
+          "description": "Código do país do participante, conforme a tabela do Banco Central do Brasil. N 005 - - Sim [REGRA_TABELA_PAIS]",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "CNPJ",
+          "description": "CNPJ do participante. C 014 - - Não [REGRA_VALIDA_CNPJ]",
+          "required": false
+        },
+        {
+          "number": 6,
+          "code": "CPF",
+          "description": "CPF do participante. N 011 - - Não [REGRA_VALIDA_CPF]",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "NIT",
+          "description": "Número de Identificação do Trabalhador, Pis, Pasep, SUS. N 011 - - Não -",
+          "required": false
+        },
+        {
+          "number": 8,
+          "code": "UF",
+          "description": "Sigla da unidade da federação do participante. C 002 - - Não [REGRA_TABELA_UF] [REGRA_CAMPO_NAO_ OBRIGATORIO_PAIS_ BRASIL]",
+          "required": false
+        },
+        {
+          "number": 9,
+          "code": "IE",
+          "description": "Inscrição Estadual do participante. C - - - Não [REGRA_CAMPO_ CARACTERE_INVALIDO]",
+          "required": false
+        },
+        {
+          "number": 10,
+          "code": "IE_ST",
+          "description": "Inscrição Estadual do participante na unidade da federação do destinatário, na condição de contribuinte substituto. C - - - Não [REGRA_CAMPO_ CARACTERE_INVALIDO]",
+          "required": false
+        },
+        {
+          "number": 11,
+          "code": "COD_MUN",
+          "description": "Código do município, conforme a tabela do IBGE. N 007 - - Não [REGRA_TABELA_ MUNICIPIO] [REGRA_CAMPO_NAO_ OBRIGATORIO_PAIS_ BRASIL]",
+          "required": false
+        },
+        {
+          "number": 12,
+          "code": "IM",
+          "description": "Inscrição Municipal do participante. C - - - Não [REGRA_CAMPO_ CARACTERE_INVALIDO]  ",
+          "required": false
+        },
+        {
+          "number": 13,
+          "code": "SUFRAMA",
+          "description": "Número de inscrição do participante na Suframa. C 009 - - Não [REGRA_CAMPO_ CARACTERE_INVALIDO]",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_REGISTRO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_TABELA_PAIS",
+          "description": "Verifica se o código do país informado (Campo 04) existe na Tabela de Código do País Participante. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_CNPJ",
+          "description": "Verifica se a regra de formação do CNPJ (Campo 05) é válida. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_CPF",
+          "description": "Verifica  se  a  regra  de  formação  do  CPF  (Campo  06)  é  válida.  Se  a  regra  não  for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_TABELA_UF",
+          "description": "Verifica  se  o  código  informado  da  Unidade  da  Federação - UF  (Campo  08)  existe na Tabela de Unidades da Federação. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CAMPO_NAO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CAMPO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_TABELA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_REGISTRO_DUPLICADO",
+          "description": "Verifica se o registro não é duplicado, considerando o campo código de identificação do participante – COD_PART (Campo 02) – especificado para o registro. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CAMPO_NAO_OBRIGATORIO_PAIS_BRASIL",
+          "description": "Verifica   se   a   UF   (Campo   08)   não   foi preenchida, no caso de países diferentes do Brasil. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CAMPO_CARACTERE_INVALIDO",
+          "description": "Verifica se o campo “Inscrição Estadual – IE” (Campo 09) foi preenchido somente com letras e números. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_TABELA_MUNICIPIO",
+          "description": "Verifica  se  o  código  do  município  informado  no  campo  COD_MUN (Campo 11) existe na tabela do IBGE. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|0150|03|COLIGADA TESTE S.A.|01058|99999999000191|||35|999999||3550508||| Campo 01 – Tipo de Registro: 0150 Campo 02 – Código de Identificação do Participante: 03 (Coligada, inclusive equiparada) Campo 03 – Nome Pessoal ou Empresarial do Participante (Coligada Teste S.A.) Campo 04 – Código do País do Participante: 01058 (Brasil) Campo 05 – CNPJ: 99999999000191 (CNPJ: 99.999.999/0001-91) Campo 06 – CPF: não há Campo 07 – NIT: não há",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "0180": {
+      "block": "0",
+      "name": "Identificação do Relacionamento com o Participante",
+      "manualPage": 85,
+      "purpose": "Neste registro devem ser informados os códigos de relacionamento dos participantes, conforme tabela do Sped, a data início de do relacionamento e a data de término do relacionamento, caso exista.",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “0180”. C 004 - \"0180\" Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_REL",
+          "description": "Código do relacionamento conforme tabela publicada pelo Sped. N 002 - - Sim [REGRA_TABELA_ RELACIONAMENTO]",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DT_INI_REL",
+          "description": "Data do início do relacionamento. N 008 - - Sim [REGRA_DT_INI_MAIOR_ DT_FIN_REL]",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "DT_FIN_REL",
+          "description": "Data do término do relacionamento. N 008 - - Não -",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_TABELA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_DT_INI_MAIOR_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_TABELA_RELACIONAMENTO",
+          "description": "Verifica   se   o   código   informado   no   campo   código   do relacionamento – COD_REL (Campo 02) – está de acordo com a Tabela de Códigos de Participação do Participante. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_DT_INI_MAIOR_DT_FIN_REL",
+          "description": "Verifica   se   o   campo   data  do   início  do   relacionamento – DT_INI_REL (Campo 03) – é menor ou igual ao campo data do término do relacionamento – DT_FIN_REL (Campo 04). Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        }
+      ],
+      "relatedRecordCodes": ["0150"],
+      "example": "|0180|03|23032019|| Campo 01 – Tipo de Registro: 0150 Campo 02 – Código de Identificação do Participante: 03 (Coligada, inclusive equiparada) Campo 03 – Data do Início do Relacionamento: 23032019 (23/03/2019) Campo 04 – Data do Término do Relacionamento: não há",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "0990": {
+      "block": "0",
+      "name": "Encerramento do Bloco 0",
+      "manualPage": 88,
+      "purpose": "O registro 0990 encerra o bloco 0 e indica o total de linhas do bloco 0. O registro 0990 também deve ser considerado no total de linhas do bloco 0.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “0990”. C 004 - \"0990\" Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "QTD_LIN_0",
+          "description": "Quantidade total de linhas do Bloco 0. N - - - Sim [REGRA_QTD_LIN_ BLOCO_0]",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OCORRENCIA_UNITARIA_ARQ",
+          "description": "Verifica  se  o  registro  ocorreu  apenas  uma  vez  por  arquivo, considerando a chave “0990” (REG). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_QTD_LIN_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_QTD_LIN_BLOCO0",
+          "description": "Verifica se o número de linhas do bloco 0 é igual ao valor informado no campo quantidade total de linhas do Bloco 0 – QTD_LIN_0 (Campo 02)."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|0990|100| Campo 01 – Tipo de Registro: 0990 Campo 02 – Quantidade Total de Linhas do Bloco 0: 100 (O bloco 0 tem um total de 100 linhas)",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    }
+  }
+}

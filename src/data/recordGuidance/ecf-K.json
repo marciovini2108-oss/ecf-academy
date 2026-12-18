@@ -1,0 +1,648 @@
+{
+  "records": {
+    "K001": {
+      "block": "K",
+      "name": "Abertura do Bloco K",
+      "manualPage": 141,
+      "purpose": "O Manual do Leiaute 12 identifica este registro como “Abertura do Bloco K” no Bloco K; a ocorrência, os campos e as validações abaixo reproduzem a seção oficial do registro.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (K001). C 4 - [K001] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "IND_DAD",
+          "description": "Indicador de movimento: 0 – Bloco com dados informados. 1 – Bloco sem dados informados. N 1 - [0;1] Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OCORRENCIA_UNITARIA_ARQ",
+          "description": "Verifica se registro ocorreu apenas uma vez por arquivo, considerando a chave “K001” (REG). Se a regra não for cumprida, a ECF gera um erro."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|K001|0| |K001|: Identificação do tipo do registro. |0|: Indica que o bloco possui dados informados.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "K030": {
+      "block": "K",
+      "name": "Identificação dos Períodos e Formas de Apuração do IRPJ e da CSLL no Ano-Calendário",
+      "manualPage": 142,
+      "purpose": "Registro de identificação dos períodos da escrituração necessários conforme definições de parâmetros do Bloco 0.",
+      "hierarchy": "2",
+      "occurrence": "0:13",
+      "keyFields": "PER_APUR",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (K030). C 4 - [K030] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "DT_INI",
+          "description": "Data do Início do Período N 8 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DT_FIN",
+          "description": "Data do Fim do período N 8 - - Sim  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "PER_APUR",
+          "description": "Período de Apuração [para 0010.FORMA_APUR = “A” ou (0010.FORMA_APUR_I = “A” OU 0010.APUR_CSLL = “A” E 0010.TIP_ESC_PRE = “C”)]: A00 – Anual A01 – Rec. Bruta de janeiro /Balanço suspensão redução até janeiro A02 – Rec. Bruta de fevereiro /Balanço suspensão redução até fevereiro A03 – Rec. Bruta de março /Balanço suspensão redução até março A04 – Rec. Bruta de abril /Balanço suspensão redução até abril A05 – Rec. Bruta de maio /Balanço suspensão redução até maio A06 – Rec. Bruta de junho /Balanço",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_PERIODO_DESPREZADO",
+          "description": "Verifica se a linha deste período existe no arquivo de importação, mas não deve ser importado, pois as datas não compatíveis com o período da ECF. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ALTERADA",
+          "description": "Verifica se a linha deste período existe no arquivo de importação, mas deve ser alterada, pois as datas não compatíveis com o período da ECF. Se a regra não for cumprida, a ECF gera um aviso."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|K030|01012025|31032025|T01| |K030|: Identificação do tipo do registro. |01012025|: Data de início do período (01/01/2025). |31032025|: Data de fim do período (31/03/2025). |T01|: Período de apuração (T01 = 1 o Trimestre).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "K155": {
+      "block": "K",
+      "name": "Detalhes dos Saldos Contábeis (Depois do Encerramento do Resultado do Período)",
+      "manualPage": 145,
+      "purpose": "Registro onde devem ser informados os saldos iniciais, os saldos finais, os totais de débitos e os totais de créditos de todas as contas patrimoniais da escrituração societária da pessoa jurídica (Ativo, Passivo e Patrimonio Liquido), no período de apuração. Poderá ser preenchido das seguintes formas:",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "COD_CTA + COD_CCUS",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (K155). C 4 - [K155] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_CTA",
+          "description": "Código da Conta Analítica Patrimonial. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_CCUS",
+          "description": "Código do Centro de Custos. C - - - Não  ",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VL_SLD_INI",
+          "description": "Valor do Saldo Inicial do Período. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "IND_VL_SLD_INI",
+          "description": "Indicador da Situação do Saldo Inicial: D – Devedor C – Credor C 1 - [D; C] Sim",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "VL_DEB",
+          "description": "Valor Total dos Débitos no Período. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 7,
+          "code": "VL_CRED",
+          "description": "Valor Total dos Créditos no Período. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 8,
+          "code": "VL_SLD_FIN",
+          "description": "Valor do Saldo Final do Período. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 9,
+          "code": "IND_VL_SLD_FIN",
+          "description": "Indicador da Situação do Saldo Final: D – Devedor C – Credor C 1 - [D; C] Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_NATUREZA_PERMITIDA_PATRIMONIAL",
+          "description": "Verifica se a conta informada no registro K155 possui J050.COD_NAT igual a “01” (Contas do Ativo), “2” (Contas do Passivo) ou “3” (Contas do Patrimônio Líquido). Se a regra não for cumprida, o sistema gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDACAO_SOMA_SALDO_INICIAL",
+          "description": "Verifica se soma de K155.VL_SLD_INI é igual a zero para cada período informado no registro K030 (considerando os indicadores de saldo devedor e credor). Se a regra não for cumprida e 0010.FORMA_TRIB_PER for igual a “R” (Lucro Real), o sistema gera um erro. Caso contrário, o sistema gera um aviso."
+        },
+        {
+          "code": "REGRA_VALIDACAO_SOMA_SALDO_FINAL",
+          "description": "Verifica se soma de K155.VL_SLD_FIN é igual a zero para cada período informado no registro K030 (considerando os indicadores de saldo devedor e credor). Se a regra não for cumprida e 0010.FORMA_TRIB_PER for igual a “R” (Lucro Real), o sistema gera um erro. Caso contrário, o sistema gera um aviso."
+        },
+        {
+          "code": "REGRA_VALIDACAO_DEB_DIF_CRED",
+          "description": "Verifica  se  a  soma  de K155.VL_DEB é  igual  à  soma  de K155.VL_CRED para  cada  período  informado  no  registro  K030  (considerando  os indicadores de saldo devedor e credor). Se a regra não for cumprida e 0010.FORMA_TRIB_PER for igual a “R” (Lucro Real), o sistema gera um erro. Caso contrário, o sistema gera um aviso."
+        },
+        {
+          "code": "REGRA_BATIMENTO_K155",
+          "description": "Verifica se todos os saldos finais dos códigos de conta e centro de custos constantes no registro K155 do período anterior são iguais aos saldos iniciais dos códigos de conta e centro de custos constantes no registro K155 do período atual. Se a regra não for cumprida, o sistema gera um erro."
+        },
+        {
+          "code": "REGRA_CONTA_ANALITICA",
+          "description": "Verifica se a conta e o centro de custos estão no plano de contas (J050) como conta analítica. Se a regra não for cumprida, o sistema gera um erro."
+        },
+        {
+          "code": "REGRA_COMPATIBILIDADE_K155_E155",
+          "description": "Verifica se os valores utilizados no registro K155 são iguais aos valores calculados do registro E155. Se a regra não for cumprida, o sistema gera um aviso."
+        },
+        {
+          "code": "REGRA_COMPATIBILIDADE_E155_K155",
+          "description": "Verifica se os campos do registro E155 com algum valor maior que zero, são referenciados no registro K155 para o mesmo período de apuração. Se a regra não for cumprida, o sistema gera um aviso."
+        },
+        {
+          "code": "REGRA_EXISTENCIA_E015_K155",
+          "description": "Verifica se os saldos recuperados existem no registro K155 atual. O erro ocorre se (0010.FORMA_TRIB = “1”, “2”, “3” ou “4”) ou (0010.FORMA_TRIB = “5”, “7”, “8” ou “9” e 0010.TIP_ESC_PRE = “C”) e se existir ECF anterior recuperada (0000.HASH_ECF_ANTERIOR é diferente de vazio) e, para cada conta e centro de custo existente no registro E015 com valor maior que zero, não existir pelo menos um registro K155, considerando para cada período K030.DT_INI = 0000.DT_INI (períodos de apuração iniciais) e: E015.COD_CTA = K155.COD_CTA; e E010.COD_CCUS = K155.COD_CCUS. e se não existir um registro C157 para a mesma conta e centro de custo subordinado a um C"
+        },
+        {
+          "code": "REGRA_SALDO_CONTABIL_MENOR",
+          "description": "Verifica, para o mesmo período de apuração: - Se K155.IND_VL_CTA = M310.IND_VL_SLD_FIN e K155.VL_SLD_FIN é menor que o somatório de M310.VL_CTA. - Se K155.IND_VL_CTA = M360.IND_VL_SLD_FIN e K155.VL_SLD_FIN é menor que o somatório de M360.VL_CTA. Se a regra não for cumprida, o sistema gera um erro."
+        },
+        {
+          "code": "REGRA_MAPEAMENTO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDACAO_SALDO_FINAL",
+          "description": "Verifica se o valor de K155.VL_SLD_FIN é igual ao valor de K155.VL_SLD_INI somado aos valores dos campos K155.VL_DEB e K155.VL_CRED, considerando os indicadores de saldo devedor e credor do saldo inicial e do saldo final. Se a regra não for cumprida, o sistema gera um erro. Erro"
+        }
+      ],
+      "relatedRecordCodes": ["J050", "K030", "E155", "E015", "C157"],
+      "example": "|K155|2328.2.0001||0,00|D|7500,00|5000,00|2500,00|D| |K155|: Identificação do tipo do registro. |2328.2.0001|: Código da conta analítica. ||: Código do centro de custos (Não há). |0,00|: Valor do saldo inicial (R$ 0,00). |D|: Indicador da situação do saldo inicial (D = Devedor). |7500,00|: Valor total de débitos (R$ 7.500,00). |5000,00|: Valor total de créditos (R$ 5.000,00).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "K156": {
+      "block": "K",
+      "name": "Mapeamento Referencial do Saldo",
+      "manualPage": 148,
+      "purpose": "Registro utilizado para mapeamento, por conta referencial, dos saldos de todas as contas patrimoniais da escrituração societária da pessoa jurídica (Ativo, Passivo e Patrimônio Líquido), nos respectivos períodos de apuração. Poderá ser preenchido das seguintes formas:",
+      "hierarchy": "4",
+      "occurrence": "1:N",
+      "keyFields": "COD_CTA_REF",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (K156). C 4 - [K156] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_CTA_REF",
+          "description": "Código da Conta no Plano de Contas Referencial, conforme tabela do Sped. (Disponibilizada no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "VL_SLD_INI",
+          "description": "Valor do Saldo Inicial do Período. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "IND_VL_SLD_INI",
+          "description": "Indicador da Situação do Saldo Inicial: D – Devedor C – Credor C 1 - [D; C] Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "VL_DEB",
+          "description": "Valor Total dos Débitos no Período. N 19 2 - Sim  ",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "VL_CRED",
+          "description": "Valor Total dos Créditos no Período. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 7,
+          "code": "VL_SLD_FIN",
+          "description": "Valor do Saldo Final do Período. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 8,
+          "code": "IND_VL_SLD_FIN",
+          "description": "Indicador da Situação do Saldo Final: D – Devedor C – Credor C 1 - [D; C] Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_CTA_REF_MAPEADA_J051",
+          "description": "Verifica se o K156.COD_CTA_REF informado, foi utilizado no registro J051."
+        },
+        {
+          "code": "REGRA_VALIDA_SALDO_INICIAL",
+          "description": "Verifica  se  o K156.VL_SLD_INI informado e  igual  ao  saldo  final do  período  imediatamente  anterior.  No primeiro período da ECF, verifica se K156.VL_SLD_INI é igual ao E010.VAL_CTA_REF (saldo final da conta referencial recuperado da ECF anterior). Erro"
+        }
+      ],
+      "relatedRecordCodes": ["J051"],
+      "example": "|K156|1.01.01.01.01|0,00|D|7500,00|5000,00|2500,00|D| |K156|: Identificação do tipo do registro. |1.01.01.01.01|: Código da conta referencial (1.01.01.01 = Caixa Matriz). |0,00|: Valor do saldo inicial (R$ 0,00). |D|: Indicador da situação do saldo inicial (D = Devedor). |7500,00|: Valor total de débitos (R$ 7.500,00). |5000,00|: Valor total de créditos (R$ 5.000,00). |2500,00|: Valor do saldo final (R$ 2.500,00 = R$ 7.500,00 – R$ 5.000,00).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "K355": {
+      "block": "K",
+      "name": "Saldos Finais das Contas Contábeis de Resultado Antes do Encerramento",
+      "manualPage": 150,
+      "purpose": "Registro onde devem ser informados os saldos finais de todas as contas de resultado da escrituração societária da pessoa jurídica antes do encerramento. Poderá ser preenchido das seguintes formas:",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "COD_CTA + COD_CCUS",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (K355). C 4 - [K355] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_CTA",
+          "description": "Código da Conta Analítica de Resultado. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_CCUS",
+          "description": "Código do Centro de Custos. C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VL_SLD_FIN",
+          "description": "Valor do Saldo Final Antes do Lançamento de Encerramento. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "IND_VL_SLD_FIN",
+          "description": "Indicador da Situação do Saldo Final: D – Devedor. C – Credor. C 1 - [D; C] Sim  ",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_CONTA_ANALITICA",
+          "description": "Verifica se a conta e o centro de custos estão no plano de contas (J050) como conta analítica. Se a regra não for cumprida, o sistema gera um erro."
+        },
+        {
+          "code": "REGRA_COMPATIBILIDADE_K355_E355",
+          "description": "Verifica se os valores utilizados no registro K355 são iguais aos valores calculados do registro E355. Se a regra não for cumprida, o sistema gera um aviso."
+        },
+        {
+          "code": "REGRA_COMPATIBILIDADE_E355_K355",
+          "description": "Verifica se os campos do registro E355 com algum valor maior que zero, são referenciados no registro K355 para o mesmo período de apuração. Se a regra não for cumprida, o sistema gera um aviso."
+        },
+        {
+          "code": "REGRA_NATUREZA_PERMITIDA_4",
+          "description": "Verifica se a conta informada no registro K355 possui J050.COD_NAT igual a “04” (Contas de Resultado)."
+        },
+        {
+          "code": "REGRA_MAPEAMENTO",
+          "description": "Verifica se o somatório de K356.VAL_CTA_REF_FIN é igual ao K355.VL_SLD_FIN."
+        }
+      ],
+      "relatedRecordCodes": ["E355"],
+      "example": "|K355|3.01.1234||5000,00|C| |K355|: Identificação do tipo do registro. |3.01.1234|: Código da conta analítica de resultado. ||: Código do centro de custos (Não há). |5000,00|: Valor do saldo final da conta de resultado antes do encerramento (R$ 5.000,00). |C|: Indicador de situação do saldo final (C = Credor).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "K356": {
+      "block": "K",
+      "name": "Mapeamento Referencial dos Saldos Finais das Contas Contábeis de Resultado Antes do Encerramento",
+      "manualPage": 152,
+      "purpose": "Registro onde devem ser mapeados, por conta referencial, os saldo finais de todas as contas de resultado da escrituração societária da pessoa jurídica nos respectivos períodos de apuração. Poderá ser preenchido das seguintes formas:",
+      "hierarchy": "4",
+      "occurrence": "1:N",
+      "keyFields": "COD_CTA_REF",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (K356). C 4 - [K356] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_CTA_REF",
+          "description": "Código da Conta no Plano de Contas Referencial, conforme tabela do Sped. (Disponibilizada no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "VL_SLD_FIN",
+          "description": "Valor do Saldo Final Antes do Lançamento de Encerramento. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "IND_VL_SLD_FIN",
+          "description": "Indicador da Situação do Saldo Final: D – Devedor C – Credor C 1 - - Sim  ",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_CTA_REF_MAPEADA_J051",
+          "description": "Verifica se o K356.COD_CTA_REF informado, foi utilizado no registro J051."
+        }
+      ],
+      "relatedRecordCodes": ["J051"],
+      "example": "|K356|3.01.01.01.01.01|5000,00|C| |K356|: Identificação do tipo do registro. |3.01.01.01.01.01|: Código da conta referencial (3.01.01.01.01.01 = Receita de Exportação Direta de Mercadorias e Produtos). |5000,00|: Valor do final mapeado (R$ 5.000,00). |C|: Indicador da situação do saldo final (C = Credor).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "K915": {
+      "block": "K",
+      "name": "Justificativa para Divergência de Saldos Contábeis das Contas Patrimoniais Recuperados da ECD",
+      "manualPage": 154,
+      "purpose": "Registro onde deve ser apresentada a justificativa do erro ocorrido no K155 (contas patrimoniais), quando do descumprimento as suas regras: REGRA_COMPATIBILIDADE_K155_E155 ou REGRA_COMPATIBILIDADE_E155_K155.",
+      "hierarchy": "2",
+      "occurrence": "1:N",
+      "keyFields": "COD_CTA, COD_CCUS, ID_REGRA",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (K915). C 4 - [K915] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "PER_APUR",
+          "description": "Período de Apuração [para 0010.FORMA_APUR = “A” ou (0010.FORMA_APUR_I = “A” OU 0010.APUR_CSLL = “A” E 0010.TIP_ESC_PRE = “C”)]: A00 – Anual A01 – Rec. Bruta de janeiro /Balanço suspensão redução até janeiro A02 – Rec. Bruta de fevereiro /Balanço suspensão redução até fevereiro A03 – Rec. Bruta de março /Balanço suspensão redução até março A04 – Rec. Bruta de abril /Balanço suspensão redução até abril A05 – Rec. Bruta de maio /Balanço suspensão redução até maio A06 – Rec. Bruta de junho /Balanço",
+          "required": false
+        },
+        {
+          "number": 3,
+          "code": "COD_CTA",
+          "description": "Código da conta contábil. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "COD_CCUS",
+          "description": "Código do centro de custos. C - - - Não",
+          "required": false
+        },
+        {
+          "number": 5,
+          "code": "ID_REGRA",
+          "description": "Identificação da regra que foi descumprida. O sistema deverá preencher com as seguintes regras: REGRA_COMPATIBILIDADE_K155_E155: (Verifica se os valores utilizados no registro K155 são iguais aos valores calculados do registro E155.) ou REGRA_COMPATIBILIDADE_E155_K155: Verifica se os campos do registro E155 com algum valor maior que zero, são referenciados no registro K155 para o mesmo período de apuração. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "VL_SLD_INI_ESP",
+          "description": "Valor do saldo inicial recuperado da ECD para o período fiscal. Este campo será calculado automaticamente pelo PGE da ECF durante a validação do arquivo da ECF. N 19 2 - N",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "IND_VL_SLD_INI_ESP",
+          "description": "Indicador de situação do saldo inicial esperado: D – Devedor; e C – Credor. Este campo será calculado automaticamente pelo PGE da ECF durante a validação do arquivo da ECF. C 1 - [“D”; “C”] N",
+          "required": false
+        },
+        {
+          "number": 8,
+          "code": "VL_DEB_ESP",
+          "description": "Valor total de débitos recuperado da ECD para o período fiscal. Este campo será calculado automaticamente pelo PGE da ECF durante a validação do arquivo da ECF. N 19 2 - N  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 9,
+          "code": "VL_CRED_ESP",
+          "description": "Valor total de créditos recuperado da ECD para o período fiscal. Este campo será calculado automaticamente pelo PGE da ECF durante a validação do arquivo da ECF. N 19 2 - N",
+          "required": false
+        },
+        {
+          "number": 10,
+          "code": "VL_SLD_FIN_ESP",
+          "description": "Valor do saldo final recuperado da ECD para o período fiscal. Este campo será calculado automaticamente pelo PGE da ECF durante a validação do arquivo da ECF. N 19 2 - N",
+          "required": false
+        },
+        {
+          "number": 11,
+          "code": "IND_VL_SLD_FIN_ESP",
+          "description": "Indicador de situação do saldo final esperado: D – Devedor; e C – Credor. Este campo será calculado automaticamente pelo PGE da ECF durante a validação do arquivo da ECF. C 1 - [“D”; “C”] N",
+          "required": false
+        },
+        {
+          "number": 12,
+          "code": "SLD_INI_PRE",
+          "description": "Saldo inicial preenchido no registro K155. N 19 2 - N",
+          "required": false
+        },
+        {
+          "number": 13,
+          "code": "IND_SLD_INI_PRE",
+          "description": "Indicador de situação do saldo inicial preenchido no registro K155: D – Devedor; e C – Credor. C 1 - [“D”; “C”] N",
+          "required": false
+        },
+        {
+          "number": 14,
+          "code": "VL_DEB_PRE",
+          "description": "Valor total dos débitos preenchido no registro K155. N 19 2 - N",
+          "required": false
+        },
+        {
+          "number": 15,
+          "code": "VL_CRED_PRE",
+          "description": "Valor total dos créditos preenchido no registro K155. N 19 2 - N",
+          "required": false
+        },
+        {
+          "number": 16,
+          "code": "SLD_FIN_PRE",
+          "description": "Saldo final preenchido no registro K155. N 19 2 - N",
+          "required": false
+        },
+        {
+          "number": 17,
+          "code": "IND_SLD_FIN_PRE",
+          "description": "Indicador de situação do saldo final preenchido no registro K155: D – Devedor; e C – Credor. C 1 - [“D”; “C”] N",
+          "required": false
+        },
+        {
+          "number": 18,
+          "code": "JUSTIFICATIVA",
+          "description": "Justificativa da divergência entre o(s) valor(es) calculado(s) pelo PGE da ECF e o(s) valor(es) preenchido(s). C 500 - - S  ",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_COMPATIBILIDADE_K155_E155",
+          "description": "(Verifica  se  os  valores  utilizados  no registro K155 são iguais aos valores calculados do registro E155.) ou"
+        },
+        {
+          "code": "REGRA_COMPATIBILIDADE_E155_K155",
+          "description": "Verifica  se  os  campos  do  registro E155 com algum valor maior que zero, são referenciados no registro K155 para o mesmo período de apuração. C - - - Sim 6 VL_SLD_INI_ESP Valor do saldo inicial recuperado da ECD para o período fiscal."
+        },
+        {
+          "code": "REGRA_K915_JUSTIFICATIVA",
+          "description": "Verifica se o campo K915.JUSTIFICATIVA está preenchido com 20 ou mais caracteres."
+        }
+      ],
+      "relatedRecordCodes": ["K155", "E155"],
+      "example": "|K915|A00|1.1.1.1||REGRA_COMPATIBILIDADE_K155_E155|10|D|20|0|30|D|20|D|20|0|40|D|Alteração do saldo inicial da conta em virtude de correção do cálculo do ajuste a valor presente, conforme detalhe do cálculo: XXXXXXXXXXXXXXXXXXXXX| |K915|: Identificação do tipo do registro. |A00|: Período de apuração: A00 – Anual. |1.1.1.1|: Código da conta contábil: 1.1.1.1. ||: Código do centro de custos: não há. |REGRA_COMPATIBILIDADE_K155_E155|: Identificação da regra. |10|: Valor do saldo inicial esperado: 10,00.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "K935": {
+      "block": "K",
+      "name": "Justificativa para Divergência de Saldos Contábeis das Contas de Resultado Recuperados da ECD",
+      "manualPage": 158,
+      "purpose": "Registro onde deve ser apresentada a justificativa do erro ocorrido no K355 (contas de resultado), quando do descumprimento as suas regras: REGRA_COMPATIBILIDADE_K355_E355 ou REGRA_COMPATIBILIDADE_E355_K355.",
+      "hierarchy": "2",
+      "occurrence": "1:N",
+      "keyFields": "COD_CTA, COD_CCUS, ID_REGRA",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (K935). C 4 - [K935] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "PER_APUR",
+          "description": "Período de Apuração [para 0010.FORMA_APUR = “A” ou (0010.FORMA_APUR_I = “A” OU 0010.APUR_CSLL = “A” E 0010.TIP_ESC_PRE = “C”)]: A00 – Anual A01 – Rec. Bruta de janeiro /Balanço suspensão redução até janeiro A02 – Rec. Bruta de fevereiro /Balanço suspensão redução até fevereiro A03 – Rec. Bruta de março /Balanço suspensão redução até março A04 – Rec. Bruta de abril /Balanço suspensão redução até abril A05 – Rec. Bruta de maio /Balanço suspensão redução até maio A06 – Rec. Bruta de junho /Balanço",
+          "required": false
+        },
+        {
+          "number": 3,
+          "code": "COD_CTA",
+          "description": "Código da conta contábil. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "COD_CCUS",
+          "description": "Código do centro de custos. C - - - Não",
+          "required": false
+        },
+        {
+          "number": 5,
+          "code": "ID_REGRA",
+          "description": "Identificação da regra que foi descumprida. O sistema deverá preencher com as seguintes regras: REGRA_COMPATIBILIDADE_K355_E355: Verifica se os valores utilizados no registro K355 são iguais aos valores calculados do registro E355. ou REGRA_COMPATIBILIDADE_E355_K355: Verifica se os campos do registro E355 com algum valor maior que zero, são referenciados no registro K355 para o mesmo período de apuração. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "VL_SLD_FIN_ESP",
+          "description": "Valor do saldo final recuperado da ECD para o período fiscal. Este campo será calculado automaticamente pelo PGE da ECF durante a validação do arquivo da ECF. N 19 2 - N",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "IND_VL_SLD_FIN_ESP",
+          "description": "Indicador de situação do saldo final esperado: D – Devedor; e C – Credor. Este campo será calculado automaticamente pelo PGE da ECF durante a validação do arquivo da ECF. C 1 - [“D”; “C”] N  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 8,
+          "code": "SLD_FIN_PRE",
+          "description": "Saldo final preenchido no registro K355. N 19 2 - N",
+          "required": false
+        },
+        {
+          "number": 9,
+          "code": "IND_SLD_FIN_PRE",
+          "description": "Indicador de situação do saldo final preenchido no registro K355: D – Devedor; e C – Credor. C 1 - [“D”; “C”] N",
+          "required": false
+        },
+        {
+          "number": 10,
+          "code": "JUSTIFICATIVA",
+          "description": "Justificativa da divergência entre o(s) valor(es) calculado(s) pelo PGE da ECF e o(s) valor(es) preenchido(s). C 500 - - S",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_COMPATIBILIDADE_K355_E355",
+          "description": "Verifica  se  os  valores  utilizados  no registro K355 são iguais aos valores calculados do registro E355. ou"
+        },
+        {
+          "code": "REGRA_COMPATIBILIDADE_E355_K355",
+          "description": "Verifica  se  os  campos  do  registro E355 com algum valor maior que zero, são referenciados no registro K355 para o mesmo período de apuração. C - - - Sim 6 VL_SLD_FIN_ESP Valor do saldo final recuperado da ECD para o período fiscal."
+        },
+        {
+          "code": "REGRA_K935_JUSTIFICATIVA",
+          "description": "Verifica se o campo K935.JUSTIFICATIVA está preenchido com 20 ou mais caracteres."
+        }
+      ],
+      "relatedRecordCodes": ["K355", "E355"],
+      "example": "|K935|A00|3.1.1||REGRA_COMPATIBILIDADE_K355_E355|30|D|40|D|Alteração do saldo final da conta em virtude alteração da metodologia de cálculo conforme descrito a seguir: XXXXXXXXXXXXXXXXXXXXX| |K915|: Identificação do tipo do registro. |A00|: Período de apuração: A00 – Anual. |3.1.1|: Código da conta contábil: 3.1.1. ||: Código do centro de custos: não há. |REGRA_COMPATIBILIDADE_K355_E355|: Identificação da regra. |30|: Valor do saldo final esperado: 30,00.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "K990": {
+      "block": "K",
+      "name": "Encerramento do Bloco K",
+      "manualPage": 161,
+      "purpose": "O Manual do Leiaute 12 identifica este registro como “Encerramento do Bloco K” no Bloco K; a ocorrência, os campos e as validações abaixo reproduzem a seção oficial do registro.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (K990). C 4 - [K990] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "QTD_LIN",
+          "description": "Quantidade total de registros do Bloco K. N - - - Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": [],
+      "example": "|K990|2000| |K990|: Identificação do tipo do registro. |2000|: A quantidade total de registros do Bloco K é 2.000 (dois mil registros).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    }
+  }
+}

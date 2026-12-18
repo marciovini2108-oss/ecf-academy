@@ -1,0 +1,1409 @@
+{
+  "records": {
+    "Y001": {
+      "block": "Y",
+      "name": "Abertura do Bloco Y",
+      "manualPage": 559,
+      "purpose": "O Manual do Leiaute 12 identifica este registro como “Abertura do Bloco Y” no Bloco Y; a ocorrência, os campos e as validações abaixo reproduzem a seção oficial do registro.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (Y001). C 4 - [Y001] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "IND_DAD",
+          "description": "Indicador de movimento: 0 – Bloco com dados informados. 1 – Bloco sem dados informados. N 1 - [0;1] Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OCORRENCIA_UNITARIA_ARQ",
+          "description": "Verifica se registro ocorreu apenas uma vez por arquivo, considerando a chave “Y001” (REG). Se a regra não for cumprida, a ECF gera um erro."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|Y001|0| |Y001|: Identificação do tipo do registro. |0|: Indica que o bloco possui dados informados.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "Y520": {
+      "block": "Y",
+      "name": "Pagamentos/Recebimentos do Exterior ou de Não Residentes",
+      "manualPage": 560,
+      "purpose": "Este registro será habilitado somente para as pessoas jurídicas que receberam (0020.IND_REC_EXT = \"S\") ou pagaram, creditaram, entregaram, empregaram ou remeteram (0020.IND_PGTO_EXT = \"S\"), durante o ano-calendário, de pessoas físicas ou jurídicas, residentes ou domiciliadas no exterior ou de não-residentes:",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "TIP_EXT + PAIS + FORMA + NAT_OPER",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (Y520) C 4 - [Y520] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "TIP_EXT",
+          "description": "Tipo: R - Rendimentos Recebidos P – Pagamentos C 1 - [R; P] Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "PAIS",
+          "description": "País: País em que está situada a pessoa física ou jurídica que efetuou o pagamento ou beneficiária do pagamento. Código do País, conforme tabela do Sped (Disponibilizada no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). N 3 - - Sim",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "FORMA",
+          "description": "Forma de Recebimento/Pagamento: “1” – Operação de Câmbio “2” – Transferência Internacional em Reais “3” – Cartão de Crédito “4” – Depósito em Conta do Exterior (só válido para TIP_EXT=\"R\") “5” – Utilização de Recursos Mantidos no Exterior (só válido para TIP_EXT=\"P\") “6” – Em Moeda Nacional ou Estrangeira N 1 - [1; 2; 3; 4; 5; 6] Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "NAT_OPER",
+          "description": "Natureza da Operação: Código da natureza-fato específico correspondente à motivação do recebimento/pagamento, conforme § 1 o do artigo 23 da Lei n o 4.131, de 03 de setembro de 1962, e que consta na Circular n o 3.690, de 16 de dezembro de 2013, do Banco Central do Brasil. Atenção: As operações que não se enquadrem em nenhuma das classificações disponíveis serão identificadas pelo código que indique a melhor aproximação possível da natureza da transação. Natureza da operação, conforme tabela do",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "VL_PERIODO",
+          "description": "Valor: Total dos valores recebidos ou pagos, provenientes do exterior ou destinados ao exterior, de acordo com o código indicativo da natureza da operação. N 19 2 - Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_Y520_OBRIGATORIO_R",
+          "description": "Verifica, quando 0020.IND_REC_EXT igual a “S”, se existe Y520.TIP_EXT igual a “R” e não existe Y520.TIP_EXT igual a “P”. Se a regra não for cumprida, o sistema gera um erro."
+        },
+        {
+          "code": "REGRA_Y520_OBRIGATORIO_P",
+          "description": "Verifica, quando 0020.IND_PGTO_EXT igual a “S”, se não existe Y520.TIP_EXT igual a “R” e existe Y520.TIP_EXT igual a “P”. Se a regra não for cumprida, o sistema gera um erro."
+        },
+        {
+          "code": "REGRA_TIP_EXT_PERMITIDO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_FORMA_PAGTO_INVALIDA",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|Y520|R|1|1|10500|100000,00| |Y520|: Identificação do tipo do registro. |R|: Rendimentos recebidos do exterior. |1|: País (1 = Canadá). |1|: Forma de recebimento (1 = Operação de Câmbio). |10500|: Natureza da operação (10500 = Câmbio Simplificado Simultâneo |100000,00: Valor recebido (R$ 100.000,00).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "Y570": {
+      "block": "Y",
+      "name": "Demonstrativo do Imposto de Renda e CSLL Retidos na Fonte",
+      "manualPage": 563,
+      "purpose": "Neste registro devem ser prestadas informações sobre todo o imposto de renda (IRRF) e contribuição social sobre o lucro líquido (CSLL) retidos na fonte durante o período abrangido pela ECF, incidentes sobre as receitas que compõem a base de cálculo do tributo devido.",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "CNPJ_FON + COD_REC",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (Y570). C 4 - [Y570] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CNPJ_FON",
+          "description": "CNPJ: CNPJ da fonte pagadora C 14 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "NOM_EMP",
+          "description": "Nome Empresarial: Nome da pessoa jurídica responsável pela retenção e recolhimento da fonte que estiver sendo compensado. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "IND_ORG_PUB",
+          "description": "Indicador de Órgão Público: S - Sim N – Não Selecione “Sim” ou “Não” em relação à pessoa jurídica responsável pela retenção e recolhimento da fonte que estiver sendo compensado. Ao selecionar \"Sim\" serão disponibilizados os códigos de recolhimento utilizados pelos Órgãos Públicos Federais ou Entidades da Administração Pública Federal, ao selecionar \"Não\", serão disponibilizados os demais códigos. C 1 - [S; N] Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "COD_REC",
+          "description": "Código de Receita Utilizado Para Recolhimento na Fonte, conforme tabela do Sped (Disponibilizada no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). N 4 - - Sim",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "VL_REND",
+          "description": "Rendimento Bruto: Valor bruto do rendimento que originou a retenção. N 19 2 - Sim  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "IR_RET",
+          "description": "IR Retido na Fonte: Valor de todo o imposto de renda retido na fonte durante o período abrangido pela declaração, incidente sobre as receitas que compõem a base de cálculo do tributo devido, independentemente de a empresa ter apurado prejuízo fiscal ou imposto de renda devido menor que o retido na fonte durante o período. N 19 2 - Não",
+          "required": false
+        },
+        {
+          "number": 8,
+          "code": "CSLL_RET",
+          "description": "CSLL Retida na Fonte: Valor de toda a contribuição social sobre o lucro líquido retida na fonte durante o período abrangido pela declaração, incidente sobre as receitas que compõem a base de cálculo do tributo devido, independentemente de a empresa ter apurado base de cálculo negativa ou CSLL devida menor que a retida na fonte durante o período. N 19 2 - Não Tabela de Códigos de Retenção na Fonte Códigos Nome da Receita Órgão Público IRRF CSLL 4085 RET CONTRIB PAGT EST/DF/MUNIC - BENS/SERVIÇOS -",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_COD_REC_ORP_PUB",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_COD_REC_ORP_PUB_NAO",
+          "description": "Verifica, quando Y570.IND_ORG_PUB igual a “Não”, se Y570.COD_REC é igual a 0916 ou 0924 ou 1708 ou 1895 ou 3277 ou 3280 ou 3426 ou 5204 ou 5232 ou 5273 ou 5557 ou 5706 ou 5928 ou 5936 ou 5944 ou 5952 ou 5987 ou 6800 ou 6813 ou 8045 ou 8468 ou 9385 ou 9998 ou 9999. Erro"
+        },
+        {
+          "code": "REGRA_COD_REC_IR_RET",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_EXISTE_IR_RET",
+          "description": "Verifica, quando (N620 (21) ou N620 (23) ou N620 (24) forem maiores que zero); ou (0010.COD_QUALIF_PJ = “1” e (N630 (20) ou N630 (21) ou N630 (22) forem maiores que zero); ou (0010.COD_QUALIF_PJ ≠ “1” e (N630 (17) ou N630 (18) ou N630 (19)) forem maiores que zero); ou (P300 (10) ou P300 (12) ou P300 (13) forem maiores que zero); ou (T150 (11) ou T150 (13) ou T150 (14) forem maiores que zero); se Y570.IR_RET está preenchido. Erro"
+        },
+        {
+          "code": "REGRA_COD_REC_CSLL_RET",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_EXISTE_CSLL_RET",
+          "description": "Verifica, quando (N660 (14) ou N660 (15) ou N660 (16) ou N660 (17) forem maiores que zero); ou ((N670 (15) ou N670 (16) ou N670 (17) ou N670 (18)) forem maiores que zero); ou (P500 (9) ou P500 (10) ou P500 (11) ou P500 (12) forem maiores que zero); ou (T181 (11) ou T181 (12) ou T181 (13) ou T181 (14) forem maiores que zero); se Y570.CSLL_RET está preenchido. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|Y570|11111111000191|FONTE PAGADORA|S|5928|100000,00|1500,00|500,00| |Y570|: Identificação do tipo do registro. |CNPJ|: CNPJ da fonte pagadora (CNPJ: 11.111.111/0001-91). |FONTE PAGADORA|: Nome empresarial da fonte pagadora. |S|: Indicador de órgão público (Órgão Público = Sim). |5928|: Código da receita (5928 = Rendimentos decorrentes de decisão da Justiça Federal). |100000,00|: Rendimento bruto (R$ 100.000,00). |1000,00|: IR Retido na Fonte (R$ 1.500,00).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "Y590": {
+      "block": "Y",
+      "name": "Ativos no Exterior",
+      "manualPage": 567,
+      "purpose": "Este registro deve ser preenchido por todas as pessoas jurídicas que possuem ativos no exterior (bens e direitos), salvo quando o valor contábil total dos ativos no exterior a declarar, convertido para reais (R$) no final do período abrangido pela ECF, for inferior a R$ 100.000,00 (cem mil reais). O valor do ativo no exterior é convertido em reais (R$) tomando-se por base a taxa de câmbio da moeda do país de origem, fixada para venda, pelo Banco Central do Brasil, correspondente à data de seu efetivo pagamento. Caso a moeda do país de origem não tenha cotação no Brasil, o seu valor é convertido em dólares dos Estados Unidos da América e, em seguida, em reais (R$).",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "TIP_ATIVO + DISCRIMINACAO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (Y590). C 4 - [Y590] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "TIP_ATIVO",
+          "description": "Tipo do Ativo que Possui no Exterior, conforme tabela do Sped (Disponibilizada no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C 14 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "PAIS",
+          "description": "Código do País: País onde se localiza o ativo no exterior, conforme tabela do Sped (Disponibilizada no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). N 3 - - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "DISCRIMINACAO",
+          "description": "Discriminação: Detalhar, neste campo, as informações correspondentes aos ativos, tais como: tipo, localização, data de aquisição e de venda, de quem foi adquirido, a quem foi alienado, instituição que intermediou a operação, valor de aquisição e/ou de venda em moeda estrangeira, instituição financeira e agência, tratando-se de aplicação financeira ou depósito e, na hipótese de participações societárias, espécie de participação e empresa investida. C - - - Sim",
+          "required": false
+        },
+        {
+          "number": 5,
+          "code": "VL_ANT",
+          "description": "Valor Anterior: Informar o valor contábil do ativo no exterior no final do período anterior. Atenção:",
+          "required": null
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_IND_PART_EXT_Y590",
+          "description": "Verifica, quando 0020.IND_PART_EXT é igual a “S” (Sim) e 0020.IND_ATIV_EXT é igual a “N” (Não), se o registro Y590 foi preenchido. Se a regra não for cumprida, a ECF gera um aviso."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "atividades ou ocorrência de situação especial no ano-calendário, deve ser informado o valor em reais (R$) do ativo no exterior na data de início do período abrangido pela ECF. 2) Caso o ativo tenha sido adquirido no curso do período abrangido pela ECF, deve ser informado, neste campo, o valor \"zero\" e no campo “Discriminação” a data e o valor da aquisição. N 19 2 - Sim 6 VL_ATUAL Valor Atual: Valor contábil do ativo no final do período atual.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "Y600": {
+      "block": "Y",
+      "name": "Identificação e Remuneração de Sócios, Titulares, Dirigentes e Conselheiros",
+      "manualPage": 569,
+      "purpose": "Este registro deve ser preenchido pela pessoa jurídica com os dados dos até 999 (novecentos e noventa e nove) sócios, dirigentes e conselheiros ou dos titulares que tenham recebido maiores remunerações no período da ECF, inclusive os titulares, sócios, dirigentes e conselheiros que tenham se retirado da pessoa jurídica no período da ECF e não fazem parte do quadro societário na data final.",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (Y600). C 4 - [Y600] Sim  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 2,
+          "code": "DT_ALT_SOC",
+          "description": "Data da Alteração no Quadro Societário. Pode ser uma data anterior ao ano da escrituração, inclusive da criação da Pessoa Jurídica. Atenção: No caso de preenchimento de Y600.DT_FIM_SOC, informar neste campo a data da última alteração da participação do sócio, antes da data da saída do quadro societário. Observação: No caso de administradores, diretores, dirigentes, presidentes ou conselheiros, adotar a data em que efetivamente começou a executar essas funções na entidade. N 8 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DT_FIM_SOC",
+          "description": "Data da Saída do Quadro Societário. Deve ser preenchida somente se a saída do quadro societário ocorreu no ano da escrituração. N 8 - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "PAIS",
+          "description": "País de Residência ou Domicílio da Pessoa Física ou Jurídica. Código do país, conforme tabela do Sped (Disponibilizada no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). N 3 - - Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "IND_QUALIF",
+          "description": "Indicador de Qualificação do Sócio, Titular, Dirigente ou Conselheiro: PF - Pessoa Física PJ - Pessoa Jurídica FI – Fundo de Investimento C 2 - [PF; PJ; FI] Sim",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "CPF_CNPJ",
+          "description": "CPF ou CNPJ do Sócio, Titular, Dirigente ou Conselheiro. Caso contrário, pode ser preenchido com branco(s). Se IND_QUALIF_SOCIO =” PF” preencher com CPF. Senão, preencher com CNPJ. C 14 - - Não",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "NOM_EMP",
+          "description": "Nome/Nome empresarial do Sócio, Titular, Dirigente ou Conselheiro. C - - - Sim  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 8,
+          "code": "QUALIF",
+          "description": "Qualificação do Sócio, Titular, Dirigente ou Conselheiro. Se PAIS = “105” (Brasil) E IND_QUALIF_SOCIO = “PF”: 01 – Acionista Pessoa Física Domiciliado no Brasil 02 – Sócio Pessoa Física Domiciliado no Brasil 09 – Titular 10 – Administrador sem Vínculo Empregatício 11 – Diretor sem Vínculo Empregatício 12 – Presidente sem Vínculo Empregatício 13 – Administrador com Vínculo Empregatício 14 – Conselheiro de Administração ou Fiscal 15 – Diretor com Vínculo Empregatício 16 – Fundador 17 – Presidente",
+          "required": true
+        },
+        {
+          "number": 9,
+          "code": "PERC_CAP_TOT",
+          "description": "Percentual Relativo à Participação da Pessoa Física ou Jurídica, Sócio, Titular, Conselheiro ou Dirigente, no Capital Total. Observação: Caso o valor seja 100,00%, informe somente “100”. N 8 4 - Sim  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 10,
+          "code": "PERC_CAP_VOT",
+          "description": "Percentual Relativo à Participação da Pessoa Física ou Jurídica, Sócio, Titular, Conselheiro ou Dirigente, no Capital Votante. Observação: Caso o valor seja 100,00%, informe somente “100”. N 8 4 - Sim",
+          "required": true
+        },
+        {
+          "number": 11,
+          "code": "CPF_REP_LEG",
+          "description": "CPF do Representante Legal: No caso de residente ou domiciliado no exterior ou de pessoa física residente no Brasil legalmente representada. N 11 - - Não",
+          "required": false
+        },
+        {
+          "number": 12,
+          "code": "QUALIF_REP_LEG",
+          "description": "Qualificação do Representante Legal: Se IND_QUALIF_SOCIO = “PF” 01 - Procurador 02 - Curador 03 - Mãe 04 - Pai 05 - Tutor 06 – Outro Se IND_QUALIF_SOCIO = “PJ” 01 - Procurador 06 – Outro N 2 - [01; 02; 03; 04; 05; 06] Não",
+          "required": false
+        },
+        {
+          "number": 13,
+          "code": "VL_REM_TRAB",
+          "description": "Remuneração do Trabalho: Valor, antes da dedução do imposto de renda retido na fonte, dos rendimentos pagos e escriturados, nos livros da escrituração contábil ou no livro Caixa, a título de remuneração a sócios, dirigentes e conselheiros pela prestação de serviços, ou quaisquer outros pagamentos, tais como: pró-labore e aluguéis. N 19 2 - Não",
+          "required": false
+        },
+        {
+          "number": 14,
+          "code": "VL_LUC_DIV",
+          "description": "Lucros/Dividendos: Valor dos lucros e dividendos efetivamente pagos no ano-calendário a sócios ou a titular de empresa individual. N 19 2 - Não",
+          "required": false
+        },
+        {
+          "number": 15,
+          "code": "VL_JUR_CAP",
+          "description": "Juros Sobre o Capital Próprio: Valor dos juros pagos ou creditados a titular, ou a sócios ou acionistas, a título de remuneração do capital próprio, antes de deduzido o imposto de renda na fonte, em conformidade com o disposto no art. 9 o da Lei no 9.249, de 1995. N 19 2 - Não",
+          "required": false
+        },
+        {
+          "number": 16,
+          "code": "VL_DEM_REND",
+          "description": "Demais Rendimentos: Valor, antes da dedução do imposto de renda retido na fonte, dos demais rendimentos pagos ou creditados a sócios, a acionistas, a titular de empresa individual, a dirigentes ou a conselheiros, inclusive os lucros e dividendos não apurados em balanço e distribuídos. N 19 2 - Não",
+          "required": false
+        },
+        {
+          "number": 17,
+          "code": "VL_IR_RET",
+          "description": "IR Retido na Fonte: Valor do imposto de renda retido na fonte por ocasião do pagamento de lucros ou dividendos não abrangidos pela isenção, e sobre os demais rendimentos pagos a sócios, a acionistas, a titular de empresa individual, a dirigentes ou a conselheiros. N 19 2 - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DATA_FIM_SOC",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_BRASIL",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDA_CPF_CNPJ",
+          "description": "Quando tamanho do campo igual 11, aplica a REGRA_VALIDA_CPF e quando o tamanho do campo igual a 14, aplica a REGRA_VALIDA_CNPJ."
+        },
+        {
+          "code": "REGRA_VALIDA_CPF",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDA_CNPJ",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CPF_IND_QUALIF_PJ_FI",
+          "description": "Verifica se Y600.IND_QUALIF for PJ ou FI e informar um CPF (11 dígitos)."
+        },
+        {
+          "code": "REGRA_CPF_IND_QUALIF_PF",
+          "description": "Verifica se Y600.IND_QUALIF for PF e informar um CNPJ (14 dígitos). Erro"
+        },
+        {
+          "code": "REGRA_Y600_QUALIF",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_QUALIF_REP_LEG_OBRIGATORIO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "1- Alteração intermediária da porcentagem de participação no capital social da Pessoa Jurídica no curso do período de apuração. 2- Aquisição e alienação de participação no capital social da Pessoa Jurídica no curso do período de apuração. Os dois eventos devem estar registrados. 3- Alterações das porcentagens de free float e ações em tesouraria. 4- Emissões ou cancelamentos de quotas/ ações, mesmo derivadas da conversão de outros valores mobiliários. 5- Split ou inplit de ações.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "Y612": {
+      "block": "Y",
+      "name": "Identificação e Rendimentos de Dirigentes e Conselheiros – Imunes ou Isentas",
+      "manualPage": 575,
+      "purpose": "Este registro deve ser preenchido pelas imunes ou isentas com dados dos 999 (novecentos e noventa e nove) maiores dirigentes e conselheiros, no período de apuração, inclusive os dirigentes e conselheiros que tenham saído das imunes ou isentas no período de apuração e não fazem parte das imunes ou isentas na data final do período de apuração. Os dirigentes e conselheiros devem ser informados, ainda não tenham recebido rendimento no período (nessa situação, o valor a ser informado será zero).",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "CPF + QUALIF",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (Y612). C 4 - [Y612] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CPF",
+          "description": "CPF: CPF do dirigente ou conselheiro beneficiário dos rendimentos. N 11 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "NOME",
+          "description": "Nome: Nome do dirigente ou conselheiro beneficiário dos rendimentos. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "QUALIF",
+          "description": "Qualificação: Qualificação do dirigente ou conselheiro beneficiário dos rendimentos: 10 - Administrador sem Vínculo Empregatício 11 - Diretor sem Vínculo Empregatício 12 – Presidente sem Vínculo Empregatício 13 - Administrador com Vínculo Empregatício 14 - Conselheiro de Administração ou Fiscal 15 - Diretor com Vínculo Empregatício 16 - Fundador 17 - Presidente com Vínculo Empregatício N 2 - [10; 11; 12; 13; 14; 15; 16; 17] Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "VL_REM_TRAB",
+          "description": "Rendimentos do Trabalho: Valor dos rendimentos pagos e escriturados, nos livros da escrituração contábil ou no livro Caixa, a título de remuneração a dirigentes ou conselheiros pela prestação de serviços, ou quaisquer outros pagamentos, tais como: pró- labore e aluguéis. Esses valores sujeitam-se à incidência do imposto de renda na fonte e na declaração de rendimentos dos beneficiários. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "VL_DEM_REND",
+          "description": "Demais Rendimentos: Valor de outros rendimentos não classificados como rendimento do trabalho, escriturados nos livros da escrituração contábil ou no livro Caixa, pagos aos dirigentes ou conselheiros. Esses valores sujeitam-se à incidência do imposto de renda na fonte e na declaração de rendimentos dos beneficiários. N 19 2 - Sim",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "VL_IR_RET",
+          "description": "IR Retido na Fonte: Valor do imposto de renda retido na fonte por ocasião do pagamento dos rendimentos a dirigentes ou conselheiros da pessoa jurídica imune ou isenta de IRPJ. N 19 2 - Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_Y612_QUALIF",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|Y612|00000000000|FULANO DIRIGENTE|12|50000,00|10000,00|8000,00| |Y612|: Identificação do tipo do registro. |00000000000|: CPF do dirigente ou conselheiro (000.000.000-00). |FULANO DIRIGENTE|: Nome do dirigente ou conselheiro. |12|: Qualificação do dirigente ou conselheiro (12 = Presidente sem vínculo empregatício). |50000,00|: Rendimentos do trabalho do dirigente ou conselheiro pagos e escriturados (R$ 50.000,00). |10000,00|: Demais rendimento do dirigente ou conselheiro pagos e escriturados (R$ 10.000,00). |8000,00|: Imposto de renda retido na fonte em função do pagamento de rendimentos a dirigentes ou conselheiros (R$ 8.000,00).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "Y620": {
+      "block": "Y",
+      "name": "Participações Avaliadas Pelo Método de Equivalência Patrimonial",
+      "manualPage": 577,
+      "purpose": "Este registro deve ser preenchido pela pessoa jurídica domiciliada no Brasil que teve participações avaliadas pelo método de equivalência patrimonial, no período de apuração, em capital de pessoa jurídica domiciliada no Brasil ou no exterior.",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (Y620). C 4 - [Y620] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "DT_EVENTO",
+          "description": "Data do Evento: Data do evento societário que deu causa à classificação conforme o indicador do tipo de relacionamento (Y620.IND_RELAC) no formato DDMMYYYY. N 8 - - Sim  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 3,
+          "code": "IND_RELAC",
+          "description": "Indicador do Tipo de Relacionamento: 1 - Controle 2 - Controle Conjunto 3 - Influência Significativa 4 - Outras causas para aplicar MEP (mesmo grupo ou controle comum) 5 - Exclusão do MEP N 1 - - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "PAIS",
+          "description": "País: País onde a coligada ou controlada está domiciliada., conforme tabela do Sped (Disponibilizada no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). N 3 - - Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "CNPJ",
+          "description": "CNPJ: CNPJ da coligada ou controlada. Caso contrário, o campo deve ser nulo C 14 - - Não",
+          "required": false
+        },
+        {
+          "number": 6,
+          "code": "NOM_EMP",
+          "description": "Nome Empresarial: Nome empresarial da coligada ou controlada. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 7,
+          "code": "VALOR_REAIS",
+          "description": "Valor Total da Participação em Reais (Cotação da data do evento). NS 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 8,
+          "code": "VALOR_ESTR",
+          "description": "Valor Total da Participação em Moeda Original do País da Empresa Investida. NS 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 9,
+          "code": "PERC_CAP_TOT",
+          "description": "Percentual de Participação no Capital Total da Coligada ou Controlada. N 8 4 - Sim",
+          "required": true
+        },
+        {
+          "number": 10,
+          "code": "PERC_CAP_VOT",
+          "description": "Percentual de Participação no Capital Votante da Coligada ou Controlada. N 8 4 - Sim",
+          "required": true
+        },
+        {
+          "number": 11,
+          "code": "RES_EQ_PAT",
+          "description": "Resultado de Equivalência Patrimonial NS 19 2 - Não",
+          "required": false
+        },
+        {
+          "number": 12,
+          "code": "DATA_AQUIS",
+          "description": "Data da Primeira Aquisição da Participação Societária Observação: Poderá ser igual a Y600.DT_EVENTO se a primeira aquisição foi causa do MEP. C 8 - - Sim",
+          "required": true
+        },
+        {
+          "number": 13,
+          "code": "IND_PROC_CART",
+          "description": "Sumário em Cartório: Informar se houve sumário registrado em cartório relativo ao Laudo de Avaliação do Valor Justo dos Ativos Líquidos da Investida (Mais-valia ou menos-valia) de acordo com o art. 178 da Instrução Normativa RFB nº 1.700, de 14 de março de 2017: S – Sim N = Não C 1 - [S; N] Sim",
+          "required": true
+        },
+        {
+          "number": 14,
+          "code": "NUM_PROC_CART",
+          "description": "Número do Registro no Cartório: Informar o número do registro em cartório do sumário relativo ao Laudo de Avaliação do Valor Justo dos Ativos Líquidos da Investida (Mais- valia ou menos-valia) de acordo com o art. 178 da Instrução Normativa RFB nº 1.700, de 14 de março de 2017. C - - - Não",
+          "required": false
+        },
+        {
+          "number": 15,
+          "code": "NOME_CART",
+          "description": "Nome do Cartório: Informar o nome e endereço do cartório onde foi registrado o sumário relativo ao Laudo de Avaliação do Valor Justo dos Ativos Líquidos da Investida (Mais- valia ou menos-valia) de acordo com o art. 178 da Instrução Normativa RFB nº 1.700, de 14 de março de 2017. C - - - Não",
+          "required": false
+        },
+        {
+          "number": 16,
+          "code": "IND_PROC_RFB",
+          "description": "Laudo Protocolado na RFB: Informar se houve Laudo de Avaliação do Valor Justo dos Ativos Líquidos da Investida (Mais-valia ou menos-valia) de acordo com o art. 178 da Instrução Normativa RFB nº 1.700, de 14 de março de 2017, protocolado na RFB: S – Sim N = Não Observação: Deverá ser informado também para os casos de aquisição ou venda ocorridos antes do período a que se refere essa ECF. C 1 - [S; N] Sim",
+          "required": true
+        },
+        {
+          "number": 17,
+          "code": "NUM_PROC_RFB",
+          "description": "Número do Processo: Informar o número do processo eletrônico do Laudo de Avaliação do Valor Justo dos Ativos Líquidos da Investida protocolado na RFB (Mais-valia ou menos-valia) de acordo com o art. 178 da Instrução Normativa RFB nº 1.700, de 14 de março de 2017. C - - - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_IND_PART_COLIG_Y620",
+          "description": "Verifica, quando 0020.IND_PART_EXT é igual a “S” (Sim) e 0020.IND_PART_COLIG é igual a “N” (Não), se o registro Y620 foi preenchido. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_BRASIL",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CNPJ_DIFERENTE",
+          "description": "Verifica se Y620.CNPJ é diferente do 0000.CNPJ."
+        },
+        {
+          "code": "REGRA_VALIDA_CNPJ",
+          "description": "Verifica se a regra de formação do código é válida."
+        },
+        {
+          "code": "REGRA_PREENCHER_IND_PROC_CART",
+          "description": "Verifica,  quando Y620.IND_PROC_CART igual a “S”, se o campo Y620.NUM_PROC_CART está preenchido."
+        },
+        {
+          "code": "REGRA_NAO_PREENCHER_IND_PROC_CART",
+          "description": "Verifica,     quando Y620.IND_PROC_CART igual   a   “N”,   se   o   campo Y620.NUM_PROC_CART não está preenchido. Erro"
+        },
+        {
+          "code": "REGRA_PREENCHER_IND_PROC_RFB",
+          "description": "Verifica,  quando Y620.IND_PROC_RFB igual a “S”, se  o  campo Y620.NUM_PROC_RFB está preenchido."
+        },
+        {
+          "code": "REGRA_NAO_PREENCHER_IND_PROC_RFB",
+          "description": "Verifica, quando Y620.IND_PROC_RFB igual a “N”, se o campo Y620.NUM_PROC_RFB não está preenchido. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "1- Aquisição de nova parcela de participação societária, estágios, seja com aquisição de controle ou ainda apenas mantendo a influência significativa.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "Y630": {
+      "block": "Y",
+      "name": "Fundos/Clubes de Investimento",
+      "manualPage": 581,
+      "purpose": "Este registro deve ser preenchido pelas pessoas jurídicas administradoras de fundos ou clubes de investimento, e pelos fundos de investimento imobiliário de que trata a Lei n o 8.668, de 25 de junho de 1993, alterada pelos arts. 2 o a 4 o e 22 da Lei n o 9.779, de 19 de janeiro de 1999.",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "CNPJ",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (Y630). C 4 - [Y630] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CNPJ",
+          "description": "CNPJ: As administradoras de Fundos ou Clubes de Investimento devem informar, neste campo, o CNPJ de cada Fundo ou Clube de Investimento. Os fundos de investimento imobiliário de que trata a Lei n o 8.668, de 1993, alterada pelos arts. 2 o a 4 o e 22 da Lei n o 9.779, de 1999, devem informar o próprio CNPJ. C 14 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "QTE_QUOT",
+          "description": "Quantidade de Quotistas no Final do Período: Quantidade de quotistas do fundo ou clube, existente no final do período de apuração, para cada CNPJ informado. Atenção: No caso de encerramento indicar a quantidade de quotistas do fundo ou clube apurada/levantada pelo Administrador para a data da Assembleia de quotistas para fins de deliberar o encerramento, ou na data do evento de encerramento. N - - - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "QTE_QUOTA",
+          "description": "Quantidade de Quotas no Final do Período: Quantidade de quotas do fundo ou clube, existente no final do período de apuração, para cada CNPJ informado. Atenção: No caso de encerramento indicar a quantidade de quotas do fundo ou clube apurada/levantada pelo Administrador para a data da Assembleia de quotistas para fins de deliberar o encerramento, ou na data do evento de encerramento. N - - - Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "PATR_FIN_PER",
+          "description": "Patrimônio no Final do Período: Patrimônio do fundo ou clube, existente no final do período de apuração, para cada CNPJ informado. Atenção: No caso de encerramento indicar o patrimônio do fundo ou clube apurado/levantado pelo Administrador para a data da Assembleia de quotistas para fins de deliberar o encerramento, ou na data do evento de encerramento. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "DAT_ABERT",
+          "description": "Data de Abertura: Indicar a data de abertura do fundo ou clube de investimento, para cada CNPJ informado. N 8 - - Sim  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "DAT_ENCER",
+          "description": "Data de Encerramento: Indicar a data de encerramento do fundo ou clube de investimento, para cada CNPJ informado. N 8 - - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_VALIDA_CNPJ",
+          "description": "Verifica se a regra de formação do código é válida. Erro 6 DAT_ABERT REGRA_DATA_MAIOR_DT_FIN: Verifica se Y630.DT_ABERT foi preenchido com a data menor que a data informada em 0000.DT_FIN. Erro"
+        },
+        {
+          "code": "REGRA_DATA_MAIOR_DT_FIN",
+          "description": "Verifica se Y630.DT_ENCER foi preenchido com a data menor que a data informada em 0000.DT_FIN."
+        },
+        {
+          "code": "REGRA_DATA_ABERT_ENCER",
+          "description": "Verifica se Y630.DT_ABERT foi preenchido com a data menor que a data informada em Y630.DAT_ENCER. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|Y630|44444444000191|100|5000000|100000000,00|10012010|| |Y630|: Identificação do tipo do registro. |44444444000191|: CNPJ do fundo ou clube de investimento (44.444.444/0001-91). |100|: Quantidade de quotistas (100 quotistas). |5000000|: Quantidade de quotas (5.000.000 de quotas). |100000000,00|: Patrimônio do fundo ou clube de investimento no final do período (R$ 100.000.000,00). |10012010|: Data de abertura do fundo ou clube de investimento (01/01/2010). ||: Não há data de encerramento do fundo ou clube de investimento.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "Y640": {
+      "block": "Y",
+      "name": "Participações em Consórcios de Empresas",
+      "manualPage": 583,
+      "purpose": "Este registro deve ser preenchido pela pessoa jurídica participante de consórcio constituído nos termos do disposto nos arts. 278 e 279 da Lei n o 6.404, de 15 de dezembro de 1976.",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "CNPJ",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (Y640). C 4 - [Y640] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CNPJ",
+          "description": "CNPJ: CNPJ do consórcio no qual a pessoa jurídica participou no período a que se refere esta declaração. C 14 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COND_DECL",
+          "description": "Condição do Declarante no Consórcio: 1 – Líder 2 – Participante Atenção: No caso de alteração da condição de liderança do consórcio no decorrer do ano- calendário, considera-se líder a pessoa jurídica que se enquadrar nessa condição no último dia do período a que se refere esta declaração ou na data de extinção do consórcio. N 1 - [1; 2] Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "VL_CONS",
+          "description": "Receita do Consórcio: O líder indicará, neste campo, o valor do somatório das receitas auferidas por todos os consorciados no período considerado. Atenção: Este campo não deve ser preenchido para participante que não seja líder. Senão, não deve ser preenchido. N 19 2 - Não",
+          "required": false
+        },
+        {
+          "number": 5,
+          "code": "CNPJ_LID",
+          "description": "CNPJ da Empresa Líder do Consórcio. C 14 - - Sim",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "VL_DECL",
+          "description": "Receita do Declarante no Consórcio: Receita auferida pelo declarante no período a que se refere esta declaração, observado o disposto no caput do art. 3 o da IN RFB n o 1.199, de 2011. N 19 2 - Sim  ",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_CNPJ_LID",
+          "description": "Verifica, caso Y640.COND_DECL = “1” (empresa líder), se Y640.CNPJ_LID é igual a 0000.CNPJ."
+        },
+        {
+          "code": "REGRA_VALIDA_CNPJ",
+          "description": "Verifica se a regra de formação do código é válida. Erro"
+        },
+        {
+          "code": "REGRA_VL_DECL_MENOR_VL_CONS",
+          "description": "Verifica  se  o  valor  informado em Y640.VL_DECL é  menor ou  igual que  o  valor  informado  em Y640.VL_CONS. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|Y640|44444444000191|1|500000,00|22222222000191|400000,00| |Y640|: Identificação do tipo do registro. |44444444000191|: CNPJ do consórcio (44.444.444/0001-91). |1|: Condição da declarante (1 = empresa líder – nesse caso, é obrigatório o preenchimento do Y650). |500000,00|: Receita do consórcio (R$ 500.000,00). |22222222000191|: CNPJ da empresa líder do consórcio (22.222.222/0001-91). |400000,00|: Receita do declarante (R$ 400.000,00).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "Y650": {
+      "block": "Y",
+      "name": "Participantes do Consórcio",
+      "manualPage": 585,
+      "purpose": "Este registro deve ser preenchido quando a pessoa jurídica indicou ser líder de consórcio no registro Y640 (Y640.COND_DECL = “1”). Deverão ser indicados, neste registro, para cada um dos demais participantes do consórcio no qual a declarante é líder, o CNPJ do participante e a respectiva receita auferida, observado o disposto no caput do art. 3 o da IN RFB n o 1.199, de 2011.",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "CNPJ",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (Y650). C 4 - [Y650] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CNPJ",
+          "description": "CNPJ da Empresa Participante do Consórcio. C 14 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "VL_PART",
+          "description": "Receita do Participante do Consórcio. N 19 2 - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_SOMA_VL_PART",
+          "description": "Verifica  se  o  somatório  das  receitas  dos  participantes  informadas em Y650.VL_PART dos  registros  Y650  filhos somado ao valor da receita da empresa líder informada no Y640.VL_DECL é igual ao Y640.VL_CONS. Erro"
+        }
+      ],
+      "relatedRecordCodes": ["Y640"],
+      "example": "|Y650|11111111000191|100000,00| |Y650|: Identificação do tipo do registro. |11111111000191|: CNPJ da empresa participante do consórcio (11.111.111/0001-91). |100000,00|: Valor da receita da empresa participante (R$ 100.000,00).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "Y660": {
+      "block": "Y",
+      "name": "Dados de Sucessoras",
+      "manualPage": 586,
+      "purpose": "Este registro deve ser preenchido pela pessoa jurídica que está obrigada a entregar a ECF relativa às situações especiais de fusão, cisão parcial, cisão total ou incorporação/incorporada, quando 0000.SIT_ESPECIAL for informado, com dados de sucessora(s).",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "CNPJ",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (Y660). C 4 - [Y660] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CNPJ",
+          "description": "CNPJ da Pessoa Jurídica Resultante do Evento. C 14 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "NOM_EMP",
+          "description": "Nome Empresarial da Pessoa Jurídica Resultante do Evento. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "PERC_PAT_LIQ",
+          "description": "Percentual do Patrimônio Líquido Destinado: Percentual do patrimônio líquido da empresa sucedida destinado à pessoa jurídica resultante do evento. N 8 4 - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_PERC_PAT_CISAO_TOTAL",
+          "description": "Verifica, quando 0000.SIT_ESPECIAL igual a “2” (Fusão), “3” (Incorporação/Incorporada) ou “5” (Cisão Total) se o somatório de Y660.PERC_PAT_LIQ é igual a 100%."
+        },
+        {
+          "code": "REGRA_PERC_PAT_CISAO_PARCIAL",
+          "description": "Verifica,  quando  0000.SIT_ESPECIAL  igual  a  “6”  (Cisão Parcial)   se   o   somatório   de Y660.PERC_PAT_LIQ é diferente do resultado da diferença de 100% e 0000.PAT_REMAN_CIS. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|Y660|11111111000191|EMPRESA SUCESSORA 1 LTDA|40,00| |Y660|: Identificação do tipo do registro. |11111111000191|: CNPJ da sucessora (11.111.111/0001-91). |EMPRESA SUCESSORA 1 LTDA|: Nome empresarial da sucessora. |40,00|: Percentual da sucedida destinada à sucessora (40%).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "Y672": {
+      "block": "Y",
+      "name": "Outras Informações (Lucro Presumido ou Lucro Arbitrado)",
+      "manualPage": 588,
+      "purpose": "A pessoa jurídica que apurou o imposto de renda com base no lucro presumido (que não recuperaram a ECD) ou arbitrado deve preencher esta ficha em consonância com as orientações a seguir:",
+      "hierarchy": "2",
+      "occurrence": "0:1",
+      "keyFields": "REG",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (Y672). C 4 - [Y672] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "VL_CAPITAL_ANT",
+          "description": "Capital Registrado do Ano Anterior: Valor do capital registrado, em órgão competente, no fim do “Ano Imediatamente Anterior”. N 19 2 - Não",
+          "required": false
+        },
+        {
+          "number": 3,
+          "code": "VL_CAPITAL",
+          "description": "Capital Registrado: Valor do capital registrado, em órgão competente, no fim do “Ano da Escrituração”. N 19 2 - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VL_ESTOQUE_ANT",
+          "description": "Estoques do Ano Anterior: Valor dos estoques no fim do “Ano Imediatamente Anterior”. N 19 2 - Não",
+          "required": false
+        },
+        {
+          "number": 5,
+          "code": "VL_ESTOQUES",
+          "description": "Estoques: Valor dos estoques no fim do “Ano da Escrituração”. N 19 2 - Não",
+          "required": false
+        },
+        {
+          "number": 6,
+          "code": "VL_CAIXA_ANT",
+          "description": "Saldo de Caixa e Bancos do Ano Anterior: Valor resultante da soma do saldo de caixa e dos saldos bancários registrados na escrituração comercial ou no livro Caixa, no fim do “Ano Imediatamente Anterior”. N 19 2 - Não",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "VL_CAIXA",
+          "description": "Saldo de Caixa e Bancos: Valor resultante da soma do saldo de caixa e dos saldos bancários registrados na escrituração comercial ou no livro Caixa, no fim do “Ano da Escrituração”. N 19 2 - Não",
+          "required": false
+        },
+        {
+          "number": 8,
+          "code": "VL_APLIC_FIN_ANT",
+          "description": "Saldo de Aplicações Financeiras do Ano Anterior: Saldo das aplicações financeiras, seja no mercado de renda fixa, seja no mercado de renda variável, no fim do “Ano Imediatamente Anterior”. N 19 2 - Não",
+          "required": false
+        },
+        {
+          "number": 9,
+          "code": "VL_APLIC_FIN",
+          "description": "Saldo de Aplicações Financeiras: Saldo das aplicações financeiras, seja no mercado de renda fixa, seja no mercado de renda variável, no fim do “Ano da Escrituração”. N 19 2 - Não",
+          "required": false
+        },
+        {
+          "number": 10,
+          "code": "VL_CTA_REC_ANT",
+          "description": "Contas a Receber do Ano Anterior: Saldo das contas a receber no fim do “Ano Imediatamente Anterior”. N 19 2 - Não",
+          "required": false
+        },
+        {
+          "number": 11,
+          "code": "VL_CTA_REC",
+          "description": "Contas a Receber: Saldo das contas a receber no fim do “Ano da Escrituração”. N 19 2 - Não  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 12,
+          "code": "VL_CTA_PAG_ANT",
+          "description": "Contas a Pagar do Ano Anterior: Saldo das contas a pagar no fim do “Ano Imediatamente Anterior”. N 19 2 - Não",
+          "required": false
+        },
+        {
+          "number": 13,
+          "code": "VL_CTA_PAG",
+          "description": "Contas a Pagar: Saldo das contas a pagar no fim do “Ano da Escrituração”. N 19 2 - Não",
+          "required": false
+        },
+        {
+          "number": 14,
+          "code": "VL_COMPRA_MERC",
+          "description": "Compras de Mercadorias no Ano-Calendário: Valor das compras de mercadorias adquiridas no ano-calendário para revenda e as aquisições de materiais empregados nos produtos produzidos e serviços prestados. N 19 2 - Não",
+          "required": false
+        },
+        {
+          "number": 15,
+          "code": "VL_COMPRA_ATIVO",
+          "description": "Compras de Elementos do Ativo no Ano-Calendário, Exceto os Classificáveis no Ativo Circulante e Ativo Não Circulante Realizável a Longo Prazo: Valor das aquisições de elementos do ativo no ano-calendário, exceto os classificáveis no ativo circulante e ativo não circulante realizável a longo prazo. N 19 2 - Não",
+          "required": false
+        },
+        {
+          "number": 16,
+          "code": "VL_RECEITAS",
+          "description": "Receitas e Rendimentos Não Tributáveis ou Tributados Exclusivamente na Fonte; Informar, neste campo, o valor das seguintes receitas e rendimentos: a) as recuperações de créditos que não representem ingressos de novas receitas; b) a reversão de saldo de provisões anteriormente constituídas; c) os lucros e dividendos decorrentes de participações societárias avaliadas pelo custo de aquisição e a contrapartida do ajuste por aumento do valor de investimentos avaliados pelo método da equivalência patr",
+          "required": false
+        },
+        {
+          "number": 17,
+          "code": "TOT_ATIVO",
+          "description": "Total do Ativo: Valor total do Ativo no fim do “Ano da Declaração”. N 19 2 - Não  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 18,
+          "code": "IND_AVAL_ESTOQ",
+          "description": "Método de Avaliação de Estoques: 1 – Custo Médio Ponderado 2 – PEPS (Primeiro que entra, primeiro que sai) 3 – Arbitramento - art. 296, Inc. I e II, do RIR/99 4 – Custo Específico 5 – Valor Realizável Líquido 6 – Inventário Periódico 7 – Outros",
+          "required": null
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_Y672_PREENCHIDO",
+          "description": "- Verifica se, pelo menos, um dos campos abaixo é maior que zero: Y672.VL_CAPITAL, Y672.VL_ESTOQUES, Y672.VL_CAIXA, Y672.VL_APLIC_FIN, Y672.VL_CTA_REC, Y672.VL_CTA_PAG, Y672.VL_COMPRA_MERC, Y672.VL_COMPRA_ATIVO, Y672.VL_RECEITAS, Y672.TOT_ATIVO."
+        },
+        {
+          "code": "REGRA_NAO_PREECHER_ESC_CONT",
+          "description": "Verifica se o campo Y672.VL_ESTOQUE_ANT não está preenchido quando 0010.TIPO_ESC_PRE for igual a “C” (Contábil) e 0010.FORMA_TRIB = “5” (Lucro Presumido). Erro 5 VL_ESTOQUES"
+        },
+        {
+          "code": "REGRA_Y672_CAPITAL_NAO_INFORMADO",
+          "description": "Verifica se  o  campo Y762.VL_CAPITAL está  preenchido quando 0010.FORMA_TRIB for igual a “5” (Lucro Presumido) e 0010.TIPO_ESC_PRE for igual a “L” (Livro Caixa) ou quando 0010.FORMA_TRIB for igual a “6” (Lucro Arbitrado) ou “7” (Presumido/Arbitrado). Erro"
+        },
+        {
+          "code": "REGRA_Y672_METODO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_Y672_METODO_P100",
+          "description": "Verifica se Y672.IND_AVAL_ESTOQ não está preenchido, quando 0010.FORMA_TRIB for igual a “5” (Lucro Presumido) ou “7” (Lucro Presumido/Arbitrado), 0010.TIPO_ESC_PRE for igual a “C” (Contábil) e P100(“1.01.03.01.21”) diferente de zero para qualquer período informado no registro P030. Erro"
+        }
+      ],
+      "relatedRecordCodes": ["0010", "P030"],
+      "example": "C 1 - [1; 2; 3; 4; 5; 6; 7; 8] Não",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "Y680": {
+      "block": "Y",
+      "name": "Mês das Informações de Optantes pelo Refis (Lucro Real, Presumido e Arbitrado)",
+      "manualPage": 593,
+      "purpose": "Apresenta o mês relativo às informações das empresas optantes pelo REFIS.",
+      "hierarchy": "2",
+      "occurrence": "0:12",
+      "keyFields": "MÊS",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (Y680). C 4 - [Y680] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "MES",
+          "description": "Mês: 01 – Janeiro 02 – Fevereiro 03 – Março 04 – Abril 05 – Maio 06 – Junho 07 – Julho 08 – Agosto 09 – Setembro 10 – Outubro 11 – Novembro 12 – Dezembro C 2 - [01; 02; 03; 04; 05; 06; 07; 08; 09; 10; 11; 12] Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_MES_FORA_PERIODO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|Y680|01| |Y680|: Identificação do tipo do registro. |01|: Identificação do mês (janeiro).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "Y681": {
+      "block": "Y",
+      "name": "Informações de Optantes pelo Refis (Lucros Real, Presumido e Arbitrado)",
+      "manualPage": 594,
+      "purpose": "Este registro deve ser preenchido pela pessoa jurídica, exceto imune ou isenta, que optou pelo REFIS para os meses em que esteve submetida ao programa (indicados no registro Y680).",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "CODIGO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (Y681). C 4 - [X681] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CODIGO",
+          "description": "Código, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C 6 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VALOR",
+          "description": "Valor C - - - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        }
+      ],
+      "relatedRecordCodes": ["Y680"],
+      "example": "|Y681|1| Receita da Venda de Produtos de Fabricação Própria|100000,00| |Y681|: Identificação do tipo do registro. |1|: Código da linha da tabela dinâmica. |Receita da Venda de Produtos de Fabricação Própria|: Descrição da linha da tabela dinâmica. |1000000,00|: Valor da linha da tabela dinâmica (R$ 10.0000,00).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "Y682": {
+      "block": "Y",
+      "name": "Informações de Optantes pelo Refis – Imunes ou Isentas",
+      "manualPage": 596,
+      "purpose": "Este registro deve ser preenchido pela pessoa jurídica imune ou isenta que optou pelo REFIS para os meses em que esteve submetida ao programa.",
+      "hierarchy": "2",
+      "occurrence": "0:12",
+      "keyFields": "MÊS",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (Y682). C 4 - [Y682] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "MES",
+          "description": "Mês: 01 – Janeiro 02 – Fevereiro 03 – Março 04 – Abril 05 – Maio 06 – Junho 07 – Julho 08 – Agosto 09 – Setembro 10 – Outubro 11 – Novembro 12 – Dezembro C 2 - [01; 02; 03; 04; 05; 06; 07; 08; 09; 10; 11; 12] Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "ACRES_PATR",
+          "description": "Acréscimo Patrimonial no Mês. N 19 2 - Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_MES_FORA_PERIODO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|Y682|01|100000,00| |Y682|: Identificação do tipo do registro. |01|: Identificação do mês (janeiro). |100000,00|: Acréscimo patrimonial no mês de janeiro (R$ 100.000,00).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "Y720": {
+      "block": "Y",
+      "name": "Informações de Períodos Anteriores",
+      "manualPage": 598,
+      "purpose": "Este registro é obrigatório para todas as pessoas jurídicas, no caso de transmissão de arquivos da ECF originais. A sua obrigatoriedade será verificada na hora da validação para a transmissão.",
+      "hierarchy": "2",
+      "occurrence": "0:1",
+      "keyFields": "REG",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (Y720). C 4 - [Y720] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "LUC_LIQ",
+          "description": "Lucro líquido antes da incidência do imposto sobre a renda e da contribuição social sobre o lucro líquido do último período de apuração informado, sem a atualização pela taxa referencial do Selic, pois o sistema efetuará o cálculo automaticamente. Observação: De acordo com o parágrafo único do art. 6º da Instrução Normativa RFB no 2.004, de 18 de janeiro de 2022, na aplicação da multa de que trata o caput, quando não houver lucro líquido, antes do Imposto de Renda e da Contribuição Social, no pe",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DT_LUC_LIQ",
+          "description": "Data do final do período de apuração do lucro líquido informado acima. N 8 - - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "REC_BRUT_ANT",
+          "description": "Receita bruta do período anterior. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "INTIMACAO",
+          "description": "Houve termo de intimação pela RFB para a entrega desta ECF? S – Sim N – Não C 1 - [S; N] Sim",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "INT_ATRASO",
+          "description": "A transmissão desta ECF está dentro do prazo previsto na intimação? S – Sim N – Não C 1 - [S; N] Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OBRIGATORIO_LUCRO_REAL",
+          "description": "Verifica se Y720.DT_LUC_LIQ está preenchido quando 0010.FORMA_TRIB é igual a “1” (lucro real) ou “02” (lucro real/arbitrado) ou “03” (lucro presumido/real) ou “04” (lucro presumido/real/arbitrado)."
+        },
+        {
+          "code": "REGRA_NAO_PREENCHER_LUCRO_REAL",
+          "description": "Verifica se Y720.LUC_LIQ não está preenchido quando 0010.FORMA_TRIB é igual a “5” (lucro presumido) ou “06” (lucro arbitrado) ou “07” (lucro presumido/arbitrado) ou “08” (imune) ou “09” (isenta). Erro"
+        },
+        {
+          "code": "REGRA_MENOR_DT_INI_ESC",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_PRAZO_INTIMACAO_OBRIGATORIO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_PRAZO_INTIMACAO_NAO_PREENCHER",
+          "description": "Verifica se Y720.INT_ATRASO não está preenchido quando Y720.INTIMACAO é igual a “N” (Não). Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|Y720|100000,00|31122021|100000000,00|N||",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "Y730": {
+      "block": "Y",
+      "name": "Identificação de donatários/destinatários de deduções do IRPJ/CSLL",
+      "manualPage": 601,
+      "purpose": "É dever do contribuinte verificar se cumpre os requisitos legais relacionados à dedução que utilizar.",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "DEDUCAO + TIPO_DOACAO + DT_DOACAO + DESTINATARIO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (Y730). C 4 - [Y730] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "DEDUCAO",
+          "description": "Tipo da dedução, conforme tabela do Sped (Disponibilizada no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas/ SPEDECF_DEDUCOES_IRPJ_CSLL). N 4 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "TIPO",
+          "description": "Tipo da dedução, conforme tabela do Sped (Disponibilizada no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas/ SPEDECF_TIPO_DOACAO). N 4 - - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "DATA",
+          "description": "Data que a doação foi efetuada. N 8 - - Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "TIPO_DESTINATARIO",
+          "description": "Identificação se o destinatário da dedução é pessoa física ou jurídica. C 2 - [PF;PJ] Sim",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "DESTINATARIO",
+          "description": "Identificação do destinatário. Deve ser informado um CNPJ (14 dígitos) ou CNP (11 dígitos) C 14 - Sim  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "VALOR",
+          "description": "Valor utilizado na dedução do IRPJ/CSLL. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 8,
+          "code": "OBSERVACAO",
+          "description": "Texto livre a ser utilizado pelo contribuinte, podendo citar: • Artigo e lei que refere a dedução; • Número do processo judicial e/ou Tribunal que originou eventual processo. C - - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OBRIGATORIEDADE_REG",
+          "description": "Verifica se alguma dedução do IRPJ/CSLL validada por esse registro possui valor maior que zero no registro N630. Em caso afirmativo, então deve existir pelo menos um registro Y730 para cada dedução com valor maior que zero. Se a regra for descumprida, a ECF gera um erro."
+        },
+        {
+          "code": "REGRA_DUPLICIDADE_REGI",
+          "description": "Verifica se há algum registro Y730 com mais de uma DEDUCAO E TIPO E DATA E DESTINATARIO com o mesmo valor. Se existir, a ECF gera um erro."
+        },
+        {
+          "code": "REGRA_DT_DOACAO_ENTRE_DT_INICIA_DT_FINAL",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CPF_IND_QUALIF_PJ_Y730",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CPF_IND_QUALIF_PF_Y730",
+          "description": "Verifique se o campo TIPO_DESTINATARIO estiver preenchido com valor “PF” – Pessoa Física, então o campo DESTINATARIO tem que ter um CPF – 11 dígitos e válido."
+        },
+        {
+          "code": "REGRA_CNPJ_CONTRIBUINTE",
+          "description": "Exceto para  a  dedução  20 – Programa  de  Alilmentação  do  Trabalhador,  não  pode  o  contribuinte  informar  o próprio CNPJ como destinatário de uma dedução. Erro"
+        }
+      ],
+      "relatedRecordCodes": ["N630"],
+      "example": "|Y730|10|50|31122025|PJ|00394460000141|999,99|| |Y730|: Identificação do tipo do registro. |10|: Dinheiro. |50|: Fundos dos Direitos da Criança e do Adolescente. |31122025|: Data que a doação foi efetuada. |PJ|: O destinatário da doação/dedução é uma pessoa jurídica. |00394460000141|: CNPJ do destinatário |999,99|: Valor da doação/dedução.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "Y750": {
+      "block": "Y",
+      "name": "Informações da ECF Calculadas pelo PGE",
+      "manualPage": 605,
+      "purpose": "Este registro será preenchido pelo próprio PGE da ECF, de acordo com as fórmulas estabelecidas em sua tabela dinâmica.",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "CODIGO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (Y750). C 4 - [Y750] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CODIGO",
+          "description": "Código, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C 6 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VALOR",
+          "description": "Valor C - - - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": null,
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "Y800": {
+      "block": "Y",
+      "name": "Outras Informações",
+      "manualPage": 607,
+      "purpose": "Este registro permite que seja anexado um arquivo em formato texto RTF (Rich Text Format), que se destina a receber informações que devam constar da ECF, tais como: laudos, relatórios, etc.",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (Y800). C 4 - [Y800] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "TIPO_DOC",
+          "description": "Tipo do Documento: 001 - Memória de Cálculo - Incorporação 002 - Laudo de Avaliação a Valor Justo 003 – Outros N 3 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição do Conteúdo do Documento. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "HASH",
+          "description": "Hash do arquivo incluído na escrituração. Este campo não deve ser informado no arquivo de importação pois será calculado pelo sistema (deve ser informado vazio). C 41 - - Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "ARQ_RTF",
+          "description": "Sequência de Bytes: Sequência de bytes que representem um único arquivo no formato RTF (Rich Text Format). C Não há limite - - Sim",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "IND_FIM_RTF",
+          "description": "Indicador de Fim do Arquivo RTF. Texto fixo contendo “Y800FIM”. C 7 - [Y800FIM] Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_VALIDA_HASH_ARQUIVO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "1) O laudo de avaliação elaborado por perito independente que determina a mais ou menos-valia, correspondente à diferença entre o valor justo dos ativos líquidos da investida, na proporção da porcentagem da participação adquirida, e o valor do patrimônio líquido na época, por ocasião da aquisição da participação em investimento que deva ser avaliado pelo patrimônio líquido da investida. (Art. 20 do Decreto-Lei n o 1.598/1977, com a redação dada pela Lei n o 12.973/2014. Art. 178, § 2º da Instrução Normativa RFB n o",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "Y990": {
+      "block": "Y",
+      "name": "Encerramento do Bloco Y",
+      "manualPage": 610,
+      "purpose": "Este registro indica o encerramento do Bloco Y e informa o total de ocorrências dos registros pertencentes ao Bloco Y no arquivo da ECF.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (Y990). C 4 - [Y990] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "QTD_LIN",
+          "description": "Quantidade total de registros do Bloco Y. N - - - Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": [],
+      "example": "|Y990|120| |Y990|: Identificação do tipo do registro. |120|: A quantidade total de registros do Bloco Y é 120 (cento e vinte registros).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    }
+  }
+}

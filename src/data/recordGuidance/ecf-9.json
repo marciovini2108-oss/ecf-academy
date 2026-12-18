@@ -1,0 +1,274 @@
+{
+  "records": {
+    "9001": {
+      "block": "9",
+      "name": "Abertura do Bloco 9",
+      "manualPage": 611,
+      "purpose": "Este registro indica se o Bloco 9 possui dados informados.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (9001). C 4 - [9001] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "IND_DAD",
+          "description": "Indicador de movimento: 0 – Bloco com dados informados. 1 – Bloco sem dados informados. N 1 - [0;1] Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OCORRENCIA_UNITARIA_ARQ",
+          "description": "Verifica se registro ocorreu apenas uma vez por arquivo, considerando a chave “9001” (REG). Se a regra não for cumprida, a ECF gera um erro."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|9001|0| |9001|: Identificação do tipo do registro. |0|: Indica que o bloco possui dados informados.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "9100": {
+      "block": "9",
+      "name": "Avisos da Escrituração",
+      "manualPage": 612,
+      "purpose": "Registro inserido pelo sistema com as divergências apontadas pelas regras que geram advertências.",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (9100). C 4 - [9100] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "NOM_REGRA",
+          "description": "Identificação da regra. N - - - S",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "MSG_REGRA",
+          "description": "Mensagem: Mensagem associada ao aviso. C - - - N",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "REGISTRO",
+          "description": "Registro: Registro onde ocorreu o aviso. C 4 - - S",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "CAMPO",
+          "description": "Campo: Nome do campo no registro onde ocorreu. C - - - N 6 CONTEÚDO Conteúdo: Conteúdo do campo – Valor preenchido pelo usuário. NS 19 2 - N",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "VALOR_ESPERADO",
+          "description": "Valor Original ou Calculado: Valor original ou calculado que era esperado como conteúdo do campo. NS 19 2 - N",
+          "required": false
+        },
+        {
+          "number": 8,
+          "code": "PER_APUR",
+          "description": "Período de Apuração Fiscal. C 3 - - N",
+          "required": false
+        },
+        {
+          "number": 9,
+          "code": "COD_CTA",
+          "description": "Código da Conta. C - - - N",
+          "required": false
+        },
+        {
+          "number": 10,
+          "code": "COD_CCUS",
+          "description": "Centro de Custos. C - - - N",
+          "required": false
+        },
+        {
+          "number": 11,
+          "code": "COD_CTA_REF",
+          "description": "Código da Conta Referencial. C - - - N",
+          "required": false
+        },
+        {
+          "number": 12,
+          "code": "CODIGO",
+          "description": "Código da linha na tabela dinâmica. C - - - N",
+          "required": false
+        },
+        {
+          "number": 13,
+          "code": "NUM_ORDEM",
+          "description": "Número de Ordem (X300) C - - - N  ",
+          "required": false
+        },
+        {
+          "number": 14,
+          "code": "CNPJ_ESTAB",
+          "description": "CNPJ do Estabelecimento (Y540). C 14 - - N",
+          "required": false
+        },
+        {
+          "number": 15,
+          "code": "CNAE",
+          "description": "CNAE (Y540) N 7 - - N",
+          "required": false
+        },
+        {
+          "number": 16,
+          "code": "COD_CTA_B",
+          "description": "Código da Conta da Parte B. C - - - N",
+          "required": false
+        },
+        {
+          "number": 17,
+          "code": "COD_TRIBUTO",
+          "description": "Tributo Relacionado à Conta da Parte B. C - - - N  ",
+          "required": false
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": [],
+      "example": null,
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "9900": {
+      "block": "9",
+      "name": "Registros do Arquivo",
+      "manualPage": 614,
+      "purpose": "Este registro informa a quantidade total de registros por tipo de registro do arquivo da ECF. Devem ser mostradas a quantidade de ocorrências de todos os registros que aparecem no arquivo da ECF, inclusive do próprio registro 9900, que será preenchido por último. Além disso, deve ser informado o código da versão da tabela dinâmica utilizada (atualmente a versão é 1.00) e a identificação da tabela dinâmica utilizada (será preenchido pelo sistema). Ambos os campos (9900.VERSAO e 9900.ID_TAB_DIN), atualmente, são não obrigatórios.",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (9900). C 4 - [9900] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "REG_BLC",
+          "description": "Registro: Registro que será totalizado em 9900.QTD_REG_BLC. C 4 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "QTD_REG_BLC",
+          "description": "Total de Registros por Tipo: Total de registros do tipo informado em 9900.REG_BLC. N - - - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "VERSAO",
+          "description": "Versão: Versão da tabela dinâmica utilizada. Será preenchido somente para registros dinâmicos. C 4 - Não",
+          "required": false
+        },
+        {
+          "number": 5,
+          "code": "ID_TAB_DIN",
+          "description": "Identificação da Tabela Dinâmica Utilizada. C - - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": [
+        "0000",
+        "0001",
+        "0010",
+        "0020",
+        "U100",
+        "U150",
+        "9990",
+        "9999"
+      ],
+      "example": "|9900|0000|1||| |9900|: Identificação do tipo do registro. |0000|: Será mostrado o total de ocorrência do registro 0000. |1|: A quantidade total do registro 00000 no arquivo da ECF é 1.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "9990": {
+      "block": "9",
+      "name": "Encerramento do Bloco 9",
+      "manualPage": 616,
+      "purpose": "Este registro informa a quantidade total de registros do Bloco 9. Há que se ressaltar que vários registros ocorrem mais de uma vez. Portanto, na contagem dos registros, deve-se levar em consideração todos os registros informados, ainda que repetidos.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (9990). C 4 - [9990] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "QTD_LIN",
+          "description": "Quantidade total de registros do Bloco 9. N - - - Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": [],
+      "example": "|9990|46| |9990|: Identificação do tipo do registro. |46|: A quantidade total de registros do Bloco 9 é 46 (quarenta e seis registros).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "9999": {
+      "block": "9",
+      "name": "Encerramento do Arquivo Digital",
+      "manualPage": 617,
+      "purpose": "Este registro informa a quantidade total de registros (linhas) do arquivo da ECF. Há que se ressaltar que vários registros ocorrem mais de uma vez. Portanto, na contagem dos registros, deve-se levar em consideração todos os registros informados, ainda que repetidos.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (9999). C 4 - [9999] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "QTD_LIN",
+          "description": "Quantidade total de registros do arquivo. N - - - Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": [
+        "0020",
+        "N620",
+        "N670",
+        "P200",
+        "P300",
+        "P400",
+        "P500",
+        "T181",
+        "X480",
+        "0010",
+        "C040",
+        "Y600",
+        "0000"
+      ],
+      "example": "|9999|8007| |9999|: Identificação do tipo do registro. |8007|: A quantidade total de registros do arquivo da ECF é 8.007 (oito mil e sete registros).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    }
+  }
+}

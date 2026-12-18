@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090D0B" />
+    <meta
+      name="description"
+      content="ECF/ECD Academy: central de conhecimento, consulta técnica e capacitação profissional em ECF, ECD, SPED e temas relacionados."
+    />
+    <meta name="application-name" content="ECF/ECD Academy" />
+    <meta property="og:title" content="ECF/ECD Academy" />
+    <meta
+      property="og:description"
+      content="Conhecimento, consulta técnica e capacitação profissional em ECF, ECD, SPED e temas relacionados."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ECF/ECD Academy" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      try {
+        var storedTheme = localStorage.getItem("ecf-academy-theme-v1");
+        if (storedTheme !== "light" && storedTheme !== "dark") {
+          storedTheme = matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark";
+        }
+        document.documentElement.dataset.theme = storedTheme;
+      } catch (error) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    </script>
+    <title>ECF/ECD Academy · Aprenda e consulte ECF, ECD e SPED</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

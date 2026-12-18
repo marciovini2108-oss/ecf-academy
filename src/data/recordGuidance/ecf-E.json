@@ -1,0 +1,413 @@
+{
+  "records": {
+    "E001": {
+      "block": "E",
+      "name": "Abertura do Bloco E",
+      "manualPage": 120,
+      "purpose": "O Manual do Leiaute 12 identifica este registro como “Abertura do Bloco E” no Bloco E; a ocorrência, os campos e as validações abaixo reproduzem a seção oficial do registro.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (E001). C 4 - [E001] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "IND_DAD",
+          "description": "Indicador de movimento: 0 – Bloco com dados informados. 1 – Bloco sem dados informados. N 1 - [0;1] Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OCORRENCIA_UNITARIA_ARQ",
+          "description": "Verifica se registro ocorreu apenas uma vez por arquivo, considerando a chave “E001” (REG). Se a regra não for cumprida, a ECF gera um erro."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": null,
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "E010": {
+      "block": "E",
+      "name": "Saldos Finais Recuperados da ECF Anterior",
+      "manualPage": 121,
+      "purpose": "Este registro armazena as informações provenientes dos registros L100/L300 ou P100/P150 ou U100/U150 da ECF do período imediatamente anterior. O usuário solicitará a recuperação dos dados através da funcionalidade “Recuperar Saldos da ECF anterior”.",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "COD_CTA_REF",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (E010). C 4 - [E010] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_NAT",
+          "description": "Natureza da Conta. C 4 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_CTA_REF",
+          "description": "Código da Conta Referencial (Analíticas e Sintéticas). C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "DESC_CTA_REF",
+          "description": "Descrição da Conta Referencial. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "VAL_CTA_REF",
+          "description": "Valor Total da Conta Referencial. NS 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "IND_VAL_CTA_REF",
+          "description": "Indicador do Valor Total da Conta Referencial: C – Credor D – Devedor C 1 - [D; C] Sim  ",
+          "required": true
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": [],
+      "example": null,
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "E015": {
+      "block": "E",
+      "name": "Contas Contábeis Mapeadas",
+      "manualPage": 122,
+      "purpose": "Este registro armazena as informações provenientes dos registros K155/K156 da ECF do período imediatamente anterior. O usuário solicitará a recuperação dos dados através da funcionalidade “Recuperar Saldos da ECF anterior”.",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "COD_CTA + COD_CCUS",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (E015). C 4 - [E015] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_CTA",
+          "description": "Código da Conta Contábil Analítica (K155). C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_CCUS",
+          "description": "Código do Centro de Custos. C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "DESC_CTA",
+          "description": "Descrição da Conta. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "VAL_CTA",
+          "description": "Saldo Final da Conta: Saldo final da conta do registro K156 do último período da ECF imediatamente anterior, referente a conta contábil e centro de custos identificados no registro K155 pai. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "IND_VAL_CTA",
+          "description": "Indicador do Saldo Final da Conta: C – Credor D – Devedor C 1 - [D; C] Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_EXISTENCIA_MAPEAMENTO",
+          "description": "Verifica se o mapeamento recuperado existe no mapeamento atual. O erro ocorre se (0010.FORMA_TRIB = “1”, “2”, “3” ou “4” ou (0010.FORMA_TRIB = “5”, “7”, “8” ou “9” e 0010.TIP_ESC_PRE = “C”) e quando existir o registro E015, não existir pelo menos um registro J051 considerando: E015.COD_CTA = J050.COD_CTA E015.COD_CCUS = J051.COD_CCUS E010.COD_CTA_REF = J051.COD_CTA_REF E010.VAL_CTA diferente de zero"
+        },
+        {
+          "code": "REGRA_EXISTENCIA_K155_E015",
+          "description": "Verifica se o saldo inicial (K155) é igual ao somatório do saldo do registro E015 para a mesma conta contábil e centro de custo. O erro ocorre se existir ECF anterior recuperada (0000.HASH_ECF_ANTERIOR é diferente de vazio) e, para cada conta e centro de custo do registro K155 do primeiro período de apuração (K030.DT_INI = 0000.DT_INI) não existir um C157 para a mesma conta e centro de custo subordinado a um C150, onde: C150.DT_INI é maior ou igual a K030.DT_INI C150.DT_FIN é menor ou igual a K030.DT_FIN"
+        },
+        {
+          "code": "REGRA_COMPATIBILIDADE_C155_E015",
+          "description": "Verifica se o saldo final da ECF anterior é igual ao saldo inicial da primeira ECD do período dos registros C155. O erro ocorre se existir ECF anterior recuperada (0000.HASH_ECF_ANTERIOR é diferente de vazio) e, considerando os registros filhos de C150, onde (C150.DT_INI = 0000.DT_INI): Para cada conta e centro de custo do registro C155 que não possua filhos C157, o valor inicial do C155 é diferente de zero e não existe a mesma conta e centro de custo no registro E015 e a conta é C040.COD_NAT diferente de “4” (contas de resultado). Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_COMPATIBILIDADE_E015_C155_C157",
+          "description": "Verifica a compatibilidade entre o registro E015 e os registros C155 ou C157. Para cada somatório por conta e centro de custo do registro E015 maior que zero e considerando os filos de C150, onde (C050.DT_INI = 0000.DT_INI): Se existir C157 para esta conta e centro de custos, o erro ocorre se o somatório de E015 for diferente do somatório de C157 para a mesma conta e centro de custos. Se não existir C157 para esta conta e centro de custos, o erro ocorre se o somatório de E015 for diferente do valor do saldo inicial de C155 para a mesma conta e centro de custos. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_COMPATIBILIDADE_C157_E015",
+          "description": "Verifica se o saldo final da ECF anterior é igual ao saldo inicial da primeira ECD do período dos registros C157. O erro ocorre se existir ECF anterior recuperada (0000.HASH_ECF_ANTERIOR é diferente de vazio) e, considerando os registros filhos de C150, onde (C150.DT_INI = 0000.DT_INI): Para cada conta e centro de custo do registro C157, o valor inicial do C157 é diferente de zero e não existe a mesma conta e centro de custo no registro E015 e a conta é C040.COD_NAT diferente de “4” (contas de resultado). Se a regra não for cumprida, a ECF gera um aviso."
+        }
+      ],
+      "relatedRecordCodes": ["K156", "K155", "J051", "C155", "C157"],
+      "example": null,
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "E020": {
+      "block": "E",
+      "name": "Saldos Finais das Contas na Parte B do e-Lalur da ECF Imediatamente Anterior",
+      "manualPage": 124,
+      "purpose": "Recuperação dos saldos finais das contas da parte B do e-LALUR que serão replicados automaticamente pelo sistema para o registro M010/M500.",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "COD_CTA_B + TRIBUTO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (E020). C 4 - [E020] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_CTA_B",
+          "description": "Código da Conta da Parte B: Código unívoco atribuído pela empresa à conta no e-Lalur. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESC_CTA_LAL",
+          "description": "Descrição da Conta. C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "DT_AP_LAL",
+          "description": "Data de Criação: Data final do período de apuração em que a conta foi criada. C 8 - - Não",
+          "required": false
+        },
+        {
+          "number": 5,
+          "code": "DT_LIM_LAL",
+          "description": "Data Limite para a Exclusão, Adição ou Compensação do Valor Controlado, se houver. C 8 - - Não",
+          "required": false
+        },
+        {
+          "number": 6,
+          "code": "TRIBUTO",
+          "description": "Indicador de Tributo da Adição/Exclusão:",
+          "required": null
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_EXISTENCIA_M010",
+          "description": "Verifica se os dados recuperados no registro E020 existem no registro M010. Se a regra não for cumprida, a ECF gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["M010"],
+      "example": null,
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "E030": {
+      "block": "E",
+      "name": "Identificação do Período",
+      "manualPage": 125,
+      "purpose": "Registro preenchido pelo sistema ao executar a funcionalidade de recuperar ECD. Calculado de acordo com os períodos fiscais determinados no Bloco 0:",
+      "hierarchy": "2",
+      "occurrence": "0:13",
+      "keyFields": "PER_APUR",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (E030). C 4 - [E030] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "DT_INI",
+          "description": "Data do Início do Período N 8 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DT_FIN",
+          "description": "Data do Fim do período N 8 - - Sim  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "PER_APUR",
+          "description": "Período de Apuração [para 0010.FORMA_APUR = “A”]: A00 – Anual A01 – Rec. Bruta de janeiro /Balanço suspensão redução até janeiro A02 – Rec. Bruta de fevereiro /Balanço suspensão redução até fevereiro A03 – Rec. Bruta de março /Balanço suspensão redução até março A04 – Rec. Bruta de abril /Balanço suspensão redução até abril A05 – Rec. Bruta de maio /Balanço suspensão redução até maio A06 – Rec. Bruta de junho /Balanço suspensão redução até junho A07 – Rec. Bruta de julho /Balanço suspensão reduç",
+          "required": true
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": [],
+      "example": null,
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "E155": {
+      "block": "E",
+      "name": "Detalhes dos Saldos Contábeis Calculados com Base nas ECD",
+      "manualPage": 127,
+      "purpose": "Registro preenchido pelo sistema ao executar a funcionalidade de recuperar ECD. Calculado a partir dos registros recuperados C155 de acordo com os períodos fiscais.",
+      "hierarchy": "3",
+      "occurrence": "1:N",
+      "keyFields": "COD_CTA + COD_CCUS",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (E155). C 4 - [E155] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_CTA",
+          "description": "Código da Conta Analítica. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_CCUS",
+          "description": "Código do Centro de Custos. C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VL_SLD_INI",
+          "description": "Valor do Saldo Inicial do Período. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "IND_VL_SLD_INI",
+          "description": "Indicador da Situação do Saldo Inicial: D – Devedor C – Credor C 1 - [D; C] Sim",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "VL_DEB",
+          "description": "Valor Total dos Débitos no Período. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 7,
+          "code": "VL_CRED",
+          "description": "Valor Total dos Créditos no Período. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 8,
+          "code": "VL_SLD_FIN",
+          "description": "Valor do Saldo Final do Período. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 9,
+          "code": "IND_VL_SLD_FIN",
+          "description": "Indicador da Situação do Saldo Final: D – Devedor C – Credor C 1 - [D; C] Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_CONTA_FORA_ULTIMO_PLANO_DE_CONTAS",
+          "description": "O erro ocorre se a conta calculada no registro E155 não existir no plano de contas da ECD com C040.DT_FIN igual a 0000.DT_FIN. Nessa situação, a conta não constará no registro E155."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": null,
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "E355": {
+      "block": "E",
+      "name": "Detalhes dos Saldos das Contas de Resultado Antes do Encerramento",
+      "manualPage": 128,
+      "purpose": "Registro preenchido pelo sistema ao executar a funcionalidade de recuperar ECD. Calculado a partir dos registros recuperados C355 de acordo com os períodos fiscais.",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "COD_CTA + COD_CCUS",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (E355). C 4 - [E355] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_CTA",
+          "description": "Código da Conta Analítica de Resultado. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_CCUS",
+          "description": "Código do Centro de Custos. C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VL_SLD_FIN",
+          "description": "Valor do Saldo Final Antes do Lançamento de Encerramento. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "IND_VL_SLD_FIN",
+          "description": "Indicador da Situação do Saldo Final: D – Devedor. C – Credor. C 1 - [D; C] Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_CONTA_FORA_ULTIMO_PLANO_DE_CONTAS",
+          "description": "O erro ocorre se a conta calculada no registro E355 não existir no plano de contas da ECD com C040.DT_FIN igual a 0000.DT_FIN. Nessa situação, a conta não constará no registro E355."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": null,
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "E990": {
+      "block": "E",
+      "name": "Encerramento do Bloco E",
+      "manualPage": 129,
+      "purpose": "O Manual do Leiaute 12 identifica este registro como “Encerramento do Bloco E” no Bloco E; a ocorrência, os campos e as validações abaixo reproduzem a seção oficial do registro.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (E990). C 4 - [E990] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "QTD_LIN",
+          "description": "Quantidade total de registros do Bloco E. N - - - Sim  Bloco J: Plano de Contas e Mapeamento Apresenta o mapeamento do plano de contas contábil para o plano de contas referencial. Os registros deste bloco podem ser:",
+          "required": true
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": [],
+      "example": null,
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    }
+  }
+}

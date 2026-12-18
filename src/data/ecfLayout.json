@@ -1,0 +1,45 @@
+{
+  "version": "12",
+  "calendarYear": "2025",
+  "specialSituationsYear": "2026",
+  "contentVersion": "0.3.0",
+  "manualUpdatedAt": "20/05/2026",
+  "dynamicTablesUpdatedAt": "28/05/2026",
+  "consultedAt": "25/11/2026",
+  "review": {
+    "status": "in_review",
+    "scope": {
+      "layout": "12",
+      "calendarYear": "2025",
+      "specialSituationsYear": "2026"
+    },
+    "author": null,
+    "reviewer": null,
+    "reviewedAt": null,
+    "changeSummary": "Orientações de 188 registros, campos, regras localizadas, exemplos e referências de páginas extraídas do Manual oficial; revisão técnica humana permanece pendente.",
+    "sources": [
+      {
+        "title": "Manual da ECF - Leiaute 12",
+        "url": "https://sped.rfb.gov.br/pasta/show/1644",
+        "reference": "Item oficial 8003; ADE Cofis 2/2026",
+        "sourceVersion": "Atualizacao publicada em 20/05/2026",
+        "checkedAt": "2026-11-30"
+      },
+      {
+        "title": "Tabelas Dinamicas - Leiaute 12",
+        "url": "https://sped.rfb.gov.br/pasta/show/1644",
+        "reference": "Item oficial 8002",
+        "sourceVersion": "Atualizacao publicada em 28/05/2026",
+        "checkedAt": null
+      },
+      {
+        "title": "IN RFB nº 2.004/2021",
+        "url": "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/114966",
+        "reference": "Arts. 2º e 5º",
+        "sourceVersion": "IN RFB 2.004/2021",
+        "checkedAt": null
+      }
+    ]
+  },
+  "sourceUrl": "http://sped.rfb.gov.br/pasta/show/1644"
+}

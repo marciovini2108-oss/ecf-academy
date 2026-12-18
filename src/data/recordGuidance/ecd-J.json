@@ -1,0 +1,1359 @@
+{
+  "records": {
+    "J001": {
+      "block": "J",
+      "name": "Abertura do Bloco J",
+      "manualPage": 169,
+      "purpose": "O registro J001 abre o bloco J e indica se há ou não há dados informados no bloco.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “J001”. C 004 - “J001” Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "IND_DAD",
+          "description": "Indicador de movimento: 0- Bloco com dados informados; 1- Bloco sem dados informados. N 001 - [0,1] Sim -",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OCORRENCIA_UNITARIA_ARQ",
+          "description": "Verifica  se  o  registro  ocorreu  apenas  uma  vez  por  arquivo, considerando a chave “J001” (REG). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|J001|0| Campo 01 – Tipo de Registro: J001 Campo 02 – Indicador de Movimento: 0 (bloco com dados informados)",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "J005": {
+      "block": "J",
+      "name": "Demonstrações Contábeis",
+      "manualPage": 171,
+      "purpose": "O balanço patrimonial – registro J100 – será exibido de acordo com a ordem dos códigos de aglutinação, considerando a estrutura hierárquica informada (níveis das contas). A demonstração do resultado do exercício – registro J150 – será exibida de acordo com a ordem definida no campo “J150.NU_ORDEM (Campo 02)”",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "[DT_INI+DT_FIN+ID_DEM]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “J005”. C 004 - “J005” Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "DT_INI",
+          "description": "Data inicial das demonstrações contábeis. Observação: A data inicial das demonstrações deve ser a data posterior ao último encerramento do exercício, mesmo que essa data não N 008 - - Sim [REGRA_DATA_INI_ MAIOR] [REGRA_DT_INI_MAIOR_ DT_FIN] [REGRA_DATA_ANTIGA]  ",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OBRIGATORIA_DEMONSTRACAO",
+          "description": "Verifica,  se  os  registros  J100 – Balanço  Patrimonial – e J150 – Demonstração do Resultado do Exercício – foram preenchidos. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_REGISTRO_OBRIGATORIO_J005_FIM_EXERCICIO",
+          "description": "Quando  a  data  de  encerramento  do exercício social – DT-EX-SOCIAL (Campo 12) – do registro I030 for maior ou igual que a data de inicial das informações contidas no arquivo – DT_INI (Campo 03) – do registro 0000 e menor ou igual que a data final das informações contidas no arquivo – DT_FIN (Campo 04) – do registro 0000 e o indicador da forma de escrituração contábil – IND_ESC (Campo 02) – do registro I010 for igual a “G”, “R” ou “B”, deverão existir, no mínimo, um registro J005, cuja data final das demonstrações contábeis – DT_FIN (Campo 03) – seja igual a data de"
+        },
+        {
+          "code": "REGRA_PERIODO_SUP_UM_ANO",
+          "description": "Verifica se o período entre a data inicial das demonstrações contábeis – DT_INI (Campo 02) – e a data final das demonstrações contábeis – DT_FIN (Campo 03) – é superior a um ano. Se a situação ocorrer, o PGE do Sped Contábil gera um aviso."
+        },
+        {
+          "code": "REGRA_ENC_OBRIGATORIO",
+          "description": "Se a identificação das demonstrações – ID_DEM (Campo 04) – for igual a “1” (Demonstrações contábeis do empresário ou sociedade empresária a que se refere a escrituração), se a data inicial das demonstrações contábeis – DT_INI (Campo 02) – for maior ou igual que a data inicial das informações contidas no arquivo – DT_INI (Campo 03) do registro 0000 – e for menor ou igual que a data final das demonstrações contábeis – DT_FIN (Campo 03), que também deve ser menor ou igual que a data final das informações contidas no arquivo – DT_FIN (Campo 04) do registro 0000, e se o registro J005 possui registros"
+        },
+        {
+          "code": "REGRA_DATA_INI_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_DT_INI_MAIOR_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_DATA_ANTIGA",
+          "description": "Verifica se a data informada no campo data inicial das demonstrações contábeis – DT_INI (Campo 02) – é superior a 01/01/1980. Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        },
+        {
+          "code": "REGRA_CAB_DEM_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_DATA_INI_MAIOR",
+          "description": "Verifica se a data inicial das demonstrações contábeis – DT_INI (Campo 02) – foi preenchida com a data igual ou anterior à data final da escrituração – DT_FIN (Campo 04 do registro 0000). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_DT_INI_MAIOR_DT_FIN",
+          "description": "Verifica  se  a  data  inicial  das  demonstrações  contábeis – DT_INI (Campo 02) – é menor ou igual à data final das demonstrações contábeis – DT_FIN (Campo 03). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CAB_DEM_OBRIGATORIO",
+          "description": "Campo  obrigatório  quando  a  identificação  das  demonstrações – ID_DEM (Campo 04) – for igual a “2” (Demonstrações consolidadas ou de outras pessoas jurídicas). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": [
+        "J100",
+        "I052",
+        "I050",
+        "I155",
+        "J150",
+        "I355",
+        "I030",
+        "0000",
+        "I010",
+        "I350"
+      ],
+      "example": "Plano de Contas Bancos - Sintética - Nível 3 Banco A - Analítica - Nível 4 Banco B - Analítica - Nível 4 Se para as contas contábeis “Banco A” e “Banco B” for informado o mesmo código de aglutinação no J100, no balanço patrimonial só aparecerá uma linha de detalhe (que pode se chamar Bancos, correspondente ao código de aglutinação), cujo valor é a soma das contas analíticas “Banco A” e “Banco B”, ou seja, a linha de detalhe será, na verdade, sintética nas demonstrações contábeis.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "J100": {
+      "block": "J",
+      "name": "Balanço Patrimonial",
+      "manualPage": 174,
+      "purpose": "Neste registro deve ser informado o Balanço Patrimonial da pessoa jurídica a partir dos códigos de aglutinação informados no registro I052. O nível de detalhamento das demonstrações contábeis é de responsabilidade exclusiva pessoa jurídica. As demonstrações contábeis serão exibidas de acordo com a ordem dos códigos de aglutinação, considerando a estrutura hierárquica informada (níveis das contas). Só poderão existir duas linhas de nível 1 no Balanço Patrimonial: Ativo (ou Ativo Total) e Passivo (ou Passivo Total, que engloba o Patrimônio Líquido).",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "[COD_AGL]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “J100”. C 004 - “J100” Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_AGL",
+          "description": "Código de aglutinação atribuído pela pessoa jurídica. Observação: Caso o indicador de código de aglutinação seja totalizador (T), o código de aglutinação deve ser informado, mas não deve estar cadastrado no registro I052 – os códigos de aglutinação informados no registro I052 são somente C - - - Sim [REGRA_COD_AGL_ IGUAL_COD_AGL_ SUPERIOR]",
+          "required": false
+        },
+        {
+          "number": 3,
+          "code": "IND_COD_AGL",
+          "description": "Indicador do tipo de código de aglutinação das linhas: T – Totalizador (nível que totaliza um ou mais níveis inferiores da demonstração financeira) D – Detalhe (nível mais detalhado da demonstração financeira) C 001 - [“T”,“D”] Sim -",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "NIVEL_AGL",
+          "description": "Nível do Código de aglutinação (mesmo conceito do plano de contas – Registro I050). N - - - Sim [REGRA_MAIOR_QUE _ZERO] [REGRA_VALIDA_ NIVEL_AGL]",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "COD_AGL_SUP",
+          "description": "Código de aglutinação sintético/grupo de código de aglutinação de nível superior. C - - - Não [REGRA_COD_AGL_ SUP_OBRIGATORIO] [REGRA_COD_AGL_DE _NIVEL_SUPERIOR_ INVALIDO] [REGRA_COD_AGL_NAO _SE_APLICA]",
+          "required": false
+        },
+        {
+          "number": 6,
+          "code": "IND_GRP_BAL",
+          "description": "Indicador de grupo do balanço: A – Ativo; P – Passivo e Patrimônio Líquido. C 001 - [“A”,”P”] Sim -",
+          "required": true
+        },
+        {
+          "number": 7,
+          "code": "DESCR_COD_AGL",
+          "description": "Descrição do Código de aglutinação. C - - - Sim -",
+          "required": true
+        },
+        {
+          "number": 8,
+          "code": "VL_CTA_INI",
+          "description": "Valor inicial do código de aglutinação no Balanço Patrimonial no exercício informado, ou de período definido em norma específica. N 019 2 - Sim -  Valores Válidos Campo",
+          "required": false
+        },
+        {
+          "number": 9,
+          "code": "IND_DC_CTA_INI",
+          "description": "Indicador da situação do saldo inicial informado no campo anterior: D - Devedor; C – Credor. C 001 - [“D”,”C”] Sim -",
+          "required": true
+        },
+        {
+          "number": 10,
+          "code": "VL_CTA_FIN",
+          "description": "Valor final do código de aglutinação no Balanço Patrimonial no exercício informado, ou de período definido em norma específica. N 019 2 - Sim -",
+          "required": true
+        },
+        {
+          "number": 11,
+          "code": "IND_DC_CTA_FIN",
+          "description": "Indicador da situação do saldo final informado no campo anterior: D - Devedor; C – Credor. C 001 - [“D”,”C”] Sim -",
+          "required": true
+        },
+        {
+          "number": 12,
+          "code": "NOTA_EXP_REF",
+          "description": "Referência a numeração das notas explicativas relativas às demonstrações contábeis. C 12 - - Não -",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_SOMA_DAS_PARCELAS_BALANCO_INI",
+          "description": "Verifica,  para  cada  registro  J100  com  o  campo indicador do tipo de código de aglutinação – IND_COD_AGL (Campo 03) – igual a “T” (Totalizador), se o valor inicial – VL_CTA_INI (Campo 08) – é igual ao somatório dos valores iniciais de todos os registros J100, considerando o indicador de saldo inicial – IND_DC_CTA_INI (Campo 09) –, cujo campo código de aglutinação superior – COD_AGL_SUP (Campo 06) – é igual ao código de aglutinação – COD_AGL (Campo 02) – do registro J100 totalizador. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_SOMA_DAS_PARCELAS_BALANCO_FIN",
+          "description": "Verifica,  para  cada  registro  J100  com  o  campo indicador do tipo de código de aglutinação – IND_COD_AGL (Campo 03) – igual a “T” (Totalizador), se o valor final – VL_CTA_FIN (Campo 10) – é igual ao somatório dos valores finais de todos os registros J100, considerando o indicador de saldo final – IND_DC_CTA_FIN (Campo 11) –, cujo campo código de aglutinação superior – COD_AGL_SUP (Campo 06) – é igual ao código de aglutinação – COD_AGL (Campo 02) – do registro J100 totalizador. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_ATIVO_PASSIVO_INI",
+          "description": "Verifica se o valor inicial – VL_CTA_INI (Campo 08), quando o indicador de grupo do balanço – IND_GRP_BAL (Campo 06) – for igual a “A” (Ativo); e o nível do código de aglutinação – NIVEL_AGL (Campo 04) – for igual a “1”, é igual ao valor inicial – VL_CTA_INI (Campo 08) – quando o indicador de grupo do balanço – IND_GRP_BAL (Campo 06) – for igual a “P” (Passivo e Patrimônio Líquido); e o nível do código de aglutinação – NIVEL_AGL (Campo 04) – for igual a “1”; considerando os indicadores de saldo inicial – IND_DC_CTA_INI (Campo 09). Se a regra não for cumprida, o"
+        },
+        {
+          "code": "REGRA_VALIDA_ATIVO_PASSIVO_FIN",
+          "description": "Verifica se o valor final – VL_CTA_FIN (Campo 10), quando o indicador de grupo do balanço – IND_GRP_BAL (Campo 06) – for igual a “A” (Ativo); e o nível do código de aglutinação – NIVEL_AGL (Campo 04) – for igual a “1”, é igual ao valor final – VL_CTA_FIN (Campo 10) – quando o indicador de grupo do balanço – IND_GRP_BAL (Campo 06) – for igual a “P” (Passivo e Patrimônio Líquido); e o nível do código de aglutinação – NIVEL_AGL (Campo 04) – for igual a “1”; considerando os indicadores de saldo final – IND_DC_CTA_FIN (Campo 11). Se a regra não for cumprida, o PGE do Sped"
+        },
+        {
+          "code": "REGRA_COD_AGL_DUPLICIDADE",
+          "description": "Verifica se o registro não é duplicado considerando a chave código de aglutinação das contas – “COD_AGL” (Campo 02) –, quando o campo tiver algum conteúdo. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_BALANCO_SALDO_INI",
+          "description": "Verifica se o somatório do saldo inicial – VL_CTA_INI (Campo 08) – das linhas com indicador de código de aglutinação – IND_COD_AGL (Campo 02) – igual a “D” (Detalhe) e indicador de grupo do balanço – IND_GRP_BAL (Campo 05) – igual “A” (Ativo); é igual ao somatório do saldo inicial – VL_CTA_INI (Campo 08) – das linhas com indicador de código de aglutinação – IND_COD_AGL (Campo 02) – igual a “D” (Detalhe” e indicador de grupo do balanço – IND_GRP_BAL (Campo 05) – igual a “P” (Passivo e Patrimônio Líquido), considerando os indicadores de situação de saldo inicial –"
+        },
+        {
+          "code": "REGRA_BALANCO_SALDO_FIN",
+          "description": "Verifica  se  o  somatório  do  saldo  final – VL_CTA_FIN  (Campo  10) – das linhas com indicador de código de aglutinação – IND_COD_AGL (Campo 02) – igual a “D” (Detalhe) e indicador de grupo do balanço – IND_GRP_BAL (Campo 05) – igual “A” (Ativo); é igual ao somatório do saldo final – VL_CTA_FIN (Campo 10) – das linhas com indicador de código de aglutinação – IND_COD_AGL (Campo 02) – igual a “D” (Detalhe” e indicador de grupo do balanço – IND_GRP_BAL (Campo 05) – igual a “P” (Passivo e Patrimônio Líquido), considerando os indicadores de situação de saldo final –"
+        },
+        {
+          "code": "REGRA_VALIDA_BALANCO_SALDO_INI",
+          "description": "Verifica,  quando  a identificação  de  moeda  funcional – “IDENT_MF” (Campo 19) – do registro 0000 seja igual a “N” (Não), se o valor inicial – VL_CTA_INI (Campo 08) – das contas de maior detalhamento do Balanço Patrimonial – IND_COD_AGL (Campo 03) = “D” (Detalhe) – , considerando o código de aglutinação – COD_AGL (Campo 02) – é igual ao valor do saldo inicial calculado pelo programa para o mesmo código de aglutinação informado no registro I052. Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        },
+        {
+          "code": "REGRA_VALIDA_BALANCO_SALDO_INI_MF",
+          "description": "Verifica,  quando  a identificação  de  moeda  funcional – “IDENT_MF” (Campo 19) – do registro 0000 seja igual a “S” (Sim), se o valor inicial – VL_CTA_INI (Campo 08) – das contas de maior detalhamento do Balanço Patrimonial – IND_COD_AGL (Campo 03) = “D” (Detalhe) – , considerando o código de aglutinação – COD_AGL (Campo 02) – é igual ao valor do saldo inicial calculado pelo programa para o mesmo código de aglutinação informado no registro I052. Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        },
+        {
+          "code": "REGRA_VALIDA_BALANCO_SALDO_FIN",
+          "description": "Verifica,  quando  a identificação  de  moeda  funcional – “IDENT_MF” (Campo 19) – do registro 0000 seja igual a “N” (Não), se o valor final – VL_CTA_FIN (Campo 10) – das contas de maior detalhamento do Balanço Patrimonial – IND_COD_AGL (Campo 03) = “D” (Detalhe) – , considerando o código de aglutinação – COD_AGL (Campo 02) – é igual ao valor do saldo final calculado pelo programa para o mesmo código de aglutinação informado no registro I052. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_BALANCO_SALDO_FIN_MF",
+          "description": "Verifica, quando a identificação de  moeda  funcional – “IDENT_MF” (Campo 19) – do registro 0000 seja igual a “S” (Sim), se o valor final – VL_CTA_FIN (Campo 10) – das contas de maior detalhamento do Balanço Patrimonial – IND_COD_AGL (Campo 03) = “D” (Detalhe) – , considerando o código de aglutinação – COD_AGL (Campo 02) – é igual ao valor do saldo final calculado pelo programa para o mesmo código de aglutinação informado no registro I052. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_I052",
+          "description": "Verifica, quando existe algum registro filho J100 com indicador de código de aglutinação – IND_COD_AGL (Campo 03) – igual a “D” (Detalhe), se existe um registro I052 com o mesmo código de aglutinação, cujo registro I050 tenha o campo indicador do tipo de conta – IND_CTA (Campo 04) do registro I050 – igual a “A” (Analítica). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_EXISTE_NOTA_EXPLICATIVA",
+          "description": "Verifica, quando  existir,  pelo  menos,  um  registro  J100  com  o campo referência à numeração das notas explicativas relativas às demonstrações contábeis – NOTA_EXP_REF (Campo 12) – preenchido – se existe um registro J800 com o campo tipo de documento TIPO_DOC (Campo 02) do registro J800 – igual a “010 – Notas Explicativas”, “011 – Relatório da Administração”, “012 – Parecer dos Auditores” ou “999 – Outros”. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_I052_MESMO_GRUPO",
+          "description": "Verifica se a natureza da conta informada no registro I050 – COD_NAT (Campo 03) do registro I050 –, relacionada a código de aglutinação informado no registro I052 e constante no registro J100, corresponde ao grupo de contas que devem existir no registro J100 (Ativo, Passivo ou Patrimônio Líquido). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_EXISTEM_2_NIVEIS_1",
+          "description": "Verifica se existem duas linhas com o campo nível – J100.NIVEL_AGL (Campo 04) – igual a “1”, sendo uma com o indicado do grupo dos balanços – J100.IND_GRP_BAL (Campo 06) – igual a “A” – Ativo; e outra igual a “P” – Passivo. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_EXISTEM_MAIS_DE_2_NIVEIS_1",
+          "description": "Verifica se a quantidade de registros J100 com nível igual “1” – J100.NIVEL_AGL (Campo 04) – é igual a 2. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_EXISTE_IND_COD_AGLU_DETALHE",
+          "description": "Verifica se existe, pelo menos, um nível com indicador de código aglutinação – IND_COD_AGL (Campo 03) – igual a “D” (Detalhe) no registro J100. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_COD_AGL_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_MAIOR_QUE",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_COD_AGL_DE",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_COD_AGL_NAO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_COD_AGL_IGUAL_COD_AGL_SUPERIOR",
+          "description": "Verifica se o código de aglutinação – COD_AGL (Campo 02) – é diferente do código de aglutinação de nível superior – COD_AGL_SUP (Campo 05) – quando nível de aglutinação – NIVEL_AGL (Campo 04) – é maior que “1”. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_MAIOR_QUE_ZERO",
+          "description": "Verifica se o valor informado no campo nível de aglutinação – NIVEL_AGL (Campo 04) – é maior que zero. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_NIVEL_AGL",
+          "description": "Verifica se o código de aglutinação – COD_AGL (Campo 02) é totalizador – IND_COD_AGL (Campo 03) igual a “T” – quando nível de aglutinação – NIVEL_AGL (Campo 04) – é igual a “1”. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_COD_AGL_SUP_OBRIGATORIO",
+          "description": "Verifica  se  o  código  de  aglutinação  de  nível  superior – COD_AGL_SUP (Campo 05) – foi informado quando nível de aglutinação – NIVEL_AGL (Campo 04) – é maior que “1”. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_COD_AGL_DE_NIVEL_SUPERIOR_INVALIDO",
+          "description": "Aplica as seguintes regras quando o nível de aglutinação – NIVEL_AGL (Campo 04) – é maior que 1:"
+        },
+        {
+          "code": "REGRA_CODIGO_AGL_NIVEL_SUPERIOR_INVALIDO",
+          "description": "Verifica,   para   todo   código   de aglutinação – COD_AGL (Campo 02) –, se o código de aglutinação de nível superior informado – COD_AGL_SUP (Campo 05) é totalizador – IND_COD_AGL (Campo 03) igual a “T”. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_NIVEL_AGL_NIVEL_SUPERIOR_INVALIDO",
+          "description": "Verifica, se o código de aglutinação do registro correspondente ao código de aglutinação superior do registro lido possui um nível de aglutinação maior que o nível de aglutinação do registro lido. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_COD_AGL_NAO_SE_APLICA",
+          "description": "Verifica, quando NIVEL_AGL (Campo 04) – é igual a “1”, se o código de aglutinação de nível superior – COD_AGL_SUP (Campo 05) – não foi preenchido. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["I052", "J005", "0000", "I050", "J800"],
+      "example": "|J100|1|T|1||A|ATIVO|936844,99|D|100000,00|D|231 Campo 01 – Tipo de Registro: J100 Campo 02 – Código de Aglutinação: 1 Campo 03 – Indicador do Tipo de Código de Aglutinação: T Campo 04 – Nível do Código de Aglutinação: 1 Campo 05 – Código de Aglutinação de Nível Superior: não há. Campo 06 – Indicador de Grupo do Balanço: A (Ativo) Campo 07 – Descrição do Código de Aglutinação: ATIVO",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "J150": {
+      "block": "J",
+      "name": "Demonstração do Resultado do Exercício (DRE)",
+      "manualPage": 180,
+      "purpose": "Neste registro deve ser informada a Demonstração do Resultado do Exercício (DRE) da pessoa jurídica a partir dos códigos de aglutinação informados no registro I052. O nível de detalhamento das demonstrações contábeis é de responsabilidade exclusiva da pessoa jurídica.",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "[COD_AGL] (para [IND_VL] = P ou N)",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “J150”. C 004 - “J150” Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "NU_ORDEM",
+          "description": "Número de ordem da linha na visualização da demonstração. Ordem de apresentação da linha na visualização do registro J150. N 019 - - Sim -",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_AGL",
+          "description": "Código de aglutinação das linhas, atribuído pela pessoa jurídica. Observação: Caso o indicador de código de C - - - Não [REGRA_COD_AGL_ IGUAL_COD_AGL_ SUPERIOR]  aglutinação seja totalizador (T), o código de aglutinação deve ser informado, mas não deve estar cad",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "IND_COD_AGL",
+          "description": "Indicador do tipo de código de aglutinação das linhas: T – Totalizador (nível que totaliza um ou mais níveis inferiores da demonstração financeira) D – Detalhe (nível mais detalhado da demonstração financeira) C 001 - [“T”,“D”] Sim -",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "NIVEL_AGL",
+          "description": "Nível do Código de aglutinação (mesmo conceito do plano de contas – Registro I050). N - - - Sim [REGRA_MAIOR_QUE _ZERO] [REGRA_VALIDA_ NIVEL_AGL]",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "COD_AGL_SUP",
+          "description": "Código de aglutinação sintético/grupo de código de aglutinação de nível superior. C - - - Não [REGRA_COD_AGL_ SUP_OBRIGATORIO] [REGRA_COD_AGL_DE _NIVEL_SUPERIOR_ INVALIDO] [REGRA_COD_AGL_NAO _SE_APLICA]",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "DESCR_COD_AGL",
+          "description": "Descrição do Código de aglutinação. C - - - Sim -",
+          "required": true
+        },
+        {
+          "number": 8,
+          "code": "VL_CTA_INI_",
+          "description": "Valor do saldo final da linha no período imediatamente anterior (saldo final da DRE anterior). N 019 02 - Não -  ",
+          "required": false
+        },
+        {
+          "number": 9,
+          "code": "IND_DC_CTA_INI",
+          "description": "Indicador da situação do valor final da linha no período imediatamente anterior: D – Devedor; C – Credor. C 001 - [“D”,“C”] Não -",
+          "required": false
+        },
+        {
+          "number": 10,
+          "code": "VL_CTA_FIN",
+          "description": "Valor final da linha antes do encerramento do exercício. N 019 02 - Sim -",
+          "required": true
+        },
+        {
+          "number": 11,
+          "code": "IND_DC_CTA_FIN",
+          "description": "Indicador da situação do valor final da linha antes do encerramento do exercício: D – Devedor; C – Credor. C 001 - [“D”,“C”] Sim -",
+          "required": true
+        },
+        {
+          "number": 12,
+          "code": "IND_GRP_DRE",
+          "description": "Indicador de grupo da DRE: D – Linha totalizadora ou de detalhe da demonstração que, por sua natureza de despesa, represente redução do lucro. R – Linha totalizadora ou de detalhe da demonstração que, por sua natureza de receita, represente incremento do lucro. C 001 - [“D”,”R”] Sim -",
+          "required": true
+        },
+        {
+          "number": 13,
+          "code": "NOTA_EXP_REF",
+          "description": "Referência a numeração das notas explicativas relativas às demonstrações contábeis. C 12 - - Não -",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_SOMA_NIVEIS_DRE",
+          "description": "Verifica,  para  cada  registro  J150  com indicador  do  tipo  de  código  de aglutinação – IND_COD_AGL (Campo 04) - igual a “T” (totalizador), se o valor total do código de aglutinação – VL_CTA_FIN (Campo 10) – é igual ao somatório do valor total de código de aglutinação de todos os registros cujo campo código de aglutinação superior – COD_AGL_SUP (Campo 06) – é igual ao campo código de aglutinação do registro J150 analisado, considerando o indicador da situação do valor total do código de aglutinação – IND_DC_CTA_FIN (Campo 11). Se a regra não for cumprida, o PGE do Sped Contábil gera um"
+        },
+        {
+          "code": "REGRA_VALIDA_SALDO_COM_DRE",
+          "description": "Verifica,   quando   a identificação   de   moeda   funcional – “IDENT_MF” (Campo 19) – do registro 0000 seja igual a “N” (Não), se o valor total – VL_CTA_FIN (Campo 10) – das contas de maior detalhamento da Demonstração do Resultado do Exercício (DRE) – IND_COD_AGL (Campo 04) = “D” (Detalhe) – , considerando o código de aglutinação – COD_AGL (Campo 03) – é igual ao valor do saldo calculado pelo programa para o mesmo código de aglutinação informado no registro I052. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_SALDO_COM_DRE_MF",
+          "description": "Verifica,  quando  a identificação  de  moeda  funcional – “IDENT_MF” (Campo 19) – do registro 0000 seja igual a “S” (Sim), se o valor total – VL_CTA_FIN (Campo 10) – das contas de maior detalhamento da Demonstração do Resultado do Exercício (DRE) – IND_COD_AGL (Campo 04) = “D” (Detalhe) – , considerando o código de aglutinação – COD_AGL (Campo 03) – é igual ao valor do saldo calculado pelo programa para o mesmo código de aglutinação informado no registro I052. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_COD_AGL_DUPLICIDADE",
+          "description": "Verifica se o registro não é duplicado considerando a chave código de aglutinação das contas – “COD_AGL” (Campo 03) –, quando o campo tiver algum conteúdo. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_I052",
+          "description": "Verifica, quando existe algum registro filho J150 com indicador de código de aglutinação – IND_COD_AGL (Campo 04) – igual a “D” (Detalhe), se existe um registro I052 com o mesmo código de aglutinação, cujo registro I050 tenha o campo indicador do tipo de conta – IND_CTA (Campo 04) do registro I050 – igual a “A” (Analítica). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_EXISTE_NOTA_EXPLICATIVA",
+          "description": "Verifica,  quando  existir,  pelo  menos,  um  registro  J150  com  o campo referência à numeração das notas explicativas relativas às demonstrações contábeis – NOTA_EXP_REF (Campo 13) – preenchido – se existe um registro J800 com o campo tipo de documento TIPO_DOC (Campo 02) do registro J800 – igual a “010 – Notas Explicativas”, “011 – Relatório da Administração”, “012 – Parecer dos Auditores” ou “999 – Outros”. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_I052_MESMO_GRUPO",
+          "description": "Verifica se a natureza da conta informada no registro I050 – COD_NAT (Campo 03) do registro I050 –, relacionada a código de aglutinação informado no registro I052 e constante no registro J150, corresponde ao grupo de contas que devem existir no registro J150 (Resultado). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_SALDO_INI_DRE",
+          "description": "Verifica, caso o campo identificação das demonstrações do registro J005 – J005.ID_DEM (Campo 04) – seja igual a “1” – Demonstrações contábeis da pessoa jurídica a que se refere a escrituração – e o período das demonstrações (J005.DT_INI e J005.DT_FIN) esteja compreendido no período da ECD (0000.DT_INI_ e 0000.DT_FIN), se o saldo final da linha do período imediatamente anterior – J150.VL_CTA_INI (Campo 08) – é igual ao saldo final recuperado no registro C650 – C650.VL_CTA_FIN (Campo 06), considerando o indicador de saldo (D = Devedor ou C = Credor), para um mesmo código de"
+        },
+        {
+          "code": "REGRA_NU_ORDEM",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_NIVEL_1_EXISTENTE",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_OCO_UNICA_NIVEL_1",
+          "description": "Verifica se existe apenas uma linha com nível “1” no registro J150 – J150.NIVEL_AGL (Campo 05). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_EXISTE_IND_COD_AGLU_DETALHE",
+          "description": "Verifica se existe, pelo menos, um nível com indicador de código aglutinação – IND_COD_AGL (Campo 03) – igual a “D” (Detalhe) no registro J150. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_COD_AGL_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_MAIOR_QUE",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_COD_AGL_DE",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_COD_AGL_NAO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_NU_ORDEM_DUPLICADO",
+          "description": "Verifica  se  todos  os  valores  de  número  de  ordem  informados  no registro J150 – J150.NU_ORDEM (Campo 02) – são diferentes. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_NIVEL_1_INEXISTENTE",
+          "description": "Verifica  se  existe  nível  “1”  informado  no  registro  J150 – J150.NIVEL_AGL (Campo 05). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_COD_AGL_IGUAL_COD_AGL_SUPERIOR",
+          "description": "Verifica se o código de aglutinação – COD_AGL (Campo 02) – é diferente do código de aglutinação de nível superior – COD_AGL_SUP (Campo 05) – quando nível de aglutinação – NIVEL_AGL (Campo 04) – é maior que “1”. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_MAIOR_QUE_ZERO",
+          "description": "Verifica se o valor informado no campo nível de aglutinação – NIVEL_AGL (Campo 04) – é maior que zero. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_NIVEL_AGL",
+          "description": "Verifica se o código de aglutinação – COD_AGL (Campo 02) é totalizador – IND_COD_AGL (Campo 03) igual a “T” – quando nível de aglutinação – NIVEL_AGL (Campo 04) – é igual a “1”. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_COD_AGL_SUP_OBRIGATORIO",
+          "description": "Verifica  se  o  código  de  aglutinação  de  nível  superior – COD_AGL_SUP (Campo 05) – foi informado quando nível de aglutinação – NIVEL_AGL (Campo 04) – é maior que “1”. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_COD_AGL_DE_NIVEL_SUPERIOR_INVALIDO",
+          "description": "Aplica as seguintes regras quando o nível de aglutinação – NIVEL_AGL (Campo 04) – é maior que 1:"
+        },
+        {
+          "code": "REGRA_CODIGO_AGL_NIVEL_SUPERIOR_INVALIDO",
+          "description": "Verifica,   para   todo   código   de aglutinação – COD_AGL (Campo 02) –, se o código de aglutinação de nível superior informado – COD_AGL_SUP (Campo 05) é totalizador – IND_COD_AGL (Campo 03) igual a “T”. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_NIVEL_AGL_NIVEL_SUPERIOR_INVALIDO",
+          "description": "Verifica, se o código de aglutinação do registro correspondente ao código de aglutinação superior do registro lido possui um nível de aglutinação maior que o nível de aglutinação do registro lido. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_COD_AGL_NAO_SE_APLICA",
+          "description": "Verifica, quando NIVEL_AGL (Campo 04) – é igual a “1”, se o código de aglutinação de nível superior – COD_AGL_SUP (Campo 05) – não foi preenchido. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["I052", "C650", "J005", "0000", "I050", "J800"],
+      "example": "|J150|20|3.3|T|2|3|DESPESAS OPERACIONAIS|10000,00|D|936844,99|D|D|233 Campo 01 – Tipo de Registro: J150 Campo 02 – Ordem da Linha: 20 (será a vigésima linha na visualização do relatório da DRE). Campo 03 – Código de Aglutinação: 3.3 Campo 04 – Indicador do Tipo de Código de Aglutinação: T Campo 05 – Nível do Código de Aglutinação: 2 Campo 06 – Código de Aglutinação de Nível Superior: 3. Campo 07 – Descrição do Código de Aglutinação: DESPESAS OPERACIONAIS.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "J210": {
+      "block": "J",
+      "name": "DLPA – Demonstração de Lucros ou Prejuízos Acumulados/DMPL – Demonstração de Mutações do Patrimônio Líquido",
+      "manualPage": 186,
+      "purpose": "do Patrimônio Líquido",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "[COD_AGL]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “J210”. C 004 - “J210” Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "IND_TIP",
+          "description": "Indicador do tipo de demonstração: 0 – DLPA – Demonstração de Lucro ou Prejuízos Acumulados 1 – DMPL – Demonstração de Mutações do Patrimônio Líquido N 001 0 [0,1] Sim -",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_AGL",
+          "description": "Código de aglutinação das contas analíticas do patrimônio líquido, atribuído pela empresa. C - - - Sim [REGRA_EXISTE_ AGLUTINACAO_ J210]",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "DESCR_COD_AGL",
+          "description": "Descrição do código de aglutinação C - - - Sim -",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "VL_CTA_INI",
+          "description": "Saldo inicial do código de aglutinação na demonstração do período informado. N 019 02 - Sim -",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "IND_DC_CTA_INI",
+          "description": "Indicador da situação do saldo inicial informado no campo anterior: D – Devedor C – Credor C 001 - [“D”,”C”] Sim -  ",
+          "required": true
+        },
+        {
+          "number": 7,
+          "code": "VL_CTA_FIN",
+          "description": "Saldo final do código de aglutinação na demonstração do período informado. N 019 02 - Sim [REGRA_VALIDA_ TOTAL_COD_ AGLUTINACAO_ J215]",
+          "required": true
+        },
+        {
+          "number": 8,
+          "code": "IND_DC_CTA_FIN",
+          "description": "Indicador da situação do saldo final informado no campo anterior: D – Devedor C – Credor C 001 - [“D”,”C”] Sim -",
+          "required": true
+        },
+        {
+          "number": 9,
+          "code": "NOTAS_EXP_REF",
+          "description": "Referência à numeração das notas explicativas relativas às demonstrações contábeis. C 12 - - Não -",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_COD_AGL_DUPLICIDADE",
+          "description": "Verifica se o registro não é duplicado considerando a chave código de aglutinação das contas do patrimônio líquido – COD_AGL (Campo 03) –, quando o campo tiver algum conteúdo. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_EXISTE_DLPA_OU_DMPL",
+          "description": "Verifica se todos os registros J210 da escrituração possuem o mesmo valor no indicador do tipo de demonstração – IND_TIP (Campo 02) –, por período informado no registro J005. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_UNICO_DLPA",
+          "description": "Verifica  se  existe  apenas  um  registro  J210,  quando  o  indicador  do  tipo  de demonstração – IND_TIP – é igual a “0” (DLPA), por período informado no registro J005. Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        },
+        {
+          "code": "REGRA_VALIDA_DMPL_COM_SALDO_INI",
+          "description": "Caso o campo identificação das demonstrações contábeis – “ID_DEM” (Campo 04) – do registro J005 seja igual a “1” (demonstrações contábeis da pessoa jurídica a que se refere a escrituração) e a identificação de moeda funcional – “IDENT_MF” (Campo 19) – do registro 0000 seja igual a “N” (Não), verifica se o saldo inicial do código de aglutinação – “VL_CTA_INI” (Campo 05) – é igual à soma dos valores dos saldos iniciais do período – “VL_SLD_INI” (Campo 06) – do registro I155, considerando o indicador de débito e crédito – “IND_DC_INI” (Campo 07) – do registro I155, para data inicial das"
+        },
+        {
+          "code": "REGRA_VALIDA_DMPL_COM_SALDO_FIN",
+          "description": "Caso o campo identificação das demonstrações contábeis – “ID_DEM” (Campo 04) – do registro J005 seja igual a “1” (demonstrações contábeis da pessoa jurídica a que se refere a escrituração) e a identificação de moeda funcional – “IDENT_MF” (Campo 19) – do registro 0000 seja igual a “N” (Não), verifica se o saldo final do código de aglutinação – “VL_CTA_FIN” (Campo 07) – é igual à soma dos valores dos saldos finais do período – “VL_SLD_FIN” (Campo 08) – do registro I155, considerando o indicador de débito e crédito – “IND_DC_FIN” (Campo 09) – do registro I155, para data final das"
+        },
+        {
+          "code": "REGRA_VALIDA_DMPL_COM_SALDO_INI_MF",
+          "description": "Caso   o   campo   identificação   das   demonstrações contábeis – “ID_DEM” (Campo 04) – do registro J005 seja igual a “1” (demonstrações contábeis da pessoa jurídica a que se refere a escrituração) e a identificação de moeda funcional – “IDENT_MF” (Campo 19) – do registro 0000 seja igual a “S” (Sim), verifica se o saldo inicial do código de aglutinação – “VL_CTA_INI” (Campo 05) – é igual à soma dos valores dos saldos iniciais do período – “VL_SLD_INI” (Campo 06) – do registro I155, considerando o indicador de débito e crédito – “IND_DC_INI” (Campo 07) – do registro I155,"
+        },
+        {
+          "code": "REGRA_VALIDA_DMPL_COM_SALDO_FIN_MF",
+          "description": "Caso   o   campo   identificação   das   demonstrações contábeis – “ID_DEM” (Campo 04) – do registro J005 seja igual a “1” (demonstrações contábeis da pessoa jurídica a que se refere a escrituração) e a identificação de moeda funcional – “IDENT_MF” (Campo 19) – do registro 0000 seja igual a “S” (Sim), verifica se o saldo final do código de aglutinação – “VL_CTA_FIN” (Campo 07) – é igual à soma dos valores dos saldos finais do período – “VL_SLD_FIN” (Campo 08) – do registro I155, considerando o indicador de débito e crédito – “IND_DC_FIN” (Campo 09) – do registro I155, para data final"
+        },
+        {
+          "code": "REGRA_EXISTE_AGL_J210_MESMO_GRUPO",
+          "description": "Verifica  se  a  natureza  da  conta  informada  no  registro I050 – COD_NAT (Campo 03) do registro I050 –, relacionada a código de aglutinação informado no registro I052 e constante no registro J210, corresponde ao grupo de contas que devem existir no registro J210 (Patrimônio Líquido). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_EXISTE_NOTA_EXPLICATIVA",
+          "description": "Verifica,  quando  existir,  pelo  menos,  um  registro  J210  com  o campo referência à numeração das notas explicativas relativas às demonstrações contábeis – NOTA_EXP_REF (Campo 09) – preenchido – se existe um registro J800 com o campo tipo de documento TIPO_DOC (Campo 02) do registro J800 – igual a “010 – Notas Explicativas”, “011 – Relatório da Administração”, “012 – Parecer dos Auditores” ou “999 – Outros”. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_EXISTE_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_EXISTE_AGLUTINACAO_J210",
+          "description": "Verifica se existe um registro I052, onde o código de aglutinação – “COD_AGL” (Campo 03) – do registro J210 seja igual ao código de aglutinação – COD_AGL (Campo 03) – do registro I052, cujo registro I050 tenha o campo indicador do tipo de conta – IND_CTA (Campo 04) do registro I050 – igual a “A” (Analítica). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_TOT_AGLUTINACAO_J215",
+          "description": "Verifica  se  o  saldo  final  do  código  de  aglutinação – VL_CTA_FIN (Campo 07) – é igual à soma de todos os valores dos fatos contábeis – VL_FAT_CONT (Campo 03) – do registro J215 subtraída do saldo inicial do código de aglutinação – VL_CTA_INI (Campo 05). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": [
+        "J005",
+        "0000",
+        "I155",
+        "I150",
+        "I050",
+        "J800",
+        "I052",
+        "J215"
+      ],
+      "example": "|J210|0|1.1|LUCROS ACUMULADOS|0,00|C|0,00|C|240 Campo 01 – Tipo de Registro: J210 Campo 02 – Indicador do Tipo de Demonstração: 0 (DLPA) Campo 03 – Código de Aglutinação das Contas do Patrimônio Líquido: 1.1 Campo 04 – Descrição do Código de Aglutinação: Lucros Acumulados Campo 05 – Saldo Inicial do Código de Aglutinação: 0,00 Campo 06 – Indicador da Situação do Saldo Inicial: C Campo 07 – Saldo Final do Código de Aglutinação: 0,00",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "J215": {
+      "block": "J",
+      "name": "Fato Contábil que Altera a Conta Lucros Acumulados ou a Conta Prejuízos Acumulados ou Todo o Patrimônio Líquido",
+      "manualPage": 189,
+      "purpose": "o Patrimônio Líquido",
+      "hierarchy": "4",
+      "occurrence": "0:N",
+      "keyFields": "[COD_HIST_FAT]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “J215”. C 004 - “J215” Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_HIST_FAT",
+          "description": "Código do histórico do fato contábil. C - - - Sim -",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESC_FAT",
+          "description": "Descrição do Fato Contábil C - - - Sim -",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "VL_FAT_CONT",
+          "description": "Valor do fato contábil. N 019 02 - Sim -",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "IND_DC_FAT",
+          "description": "Indicador de situação do saldo informado no campo anterior: D – Devedor C – Credor P – Subtotal ou total positivo N – Subtotal ou total negativo C 001 - [“D”, “C”, “P”, “N”] Sim -",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_HIST_FAT",
+          "description": "Verifica se o registro não é duplicado, considerando a chave código do histórico do fato contábil – “COD_HIST_FAT” (Campo 02). Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        }
+      ],
+      "relatedRecordCodes": ["J210"],
+      "example": "|J215|10|DISTRIBUIÇÃO DO LUCRO DO PERÍODO|1000,00|D| Campo 01 – Tipo de Registro: J215 Campo 02 – Código do Histórico do Fato Contábil: 10 Campo 03 – Descrição do Fato Contábil: Distribuição do Lucro do Período. Campo 04 – Valor do Fato Contábil: 1000,00 (Corresponde a 1.000,00) Campo 05 – Indicador da Situação do Saldo: D",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "J800": {
+      "block": "J",
+      "name": "Outras Informações",
+      "manualPage": 190,
+      "purpose": "O registro J800 permite que seja anexado um arquivo em formato texto RTF (Rich Text Format) na escrituração, com limite de 30 MB, que se destina a receber informações que devam constar do livro, tais como notas explicativas, outras demonstrações contábeis, pareceres, relatórios, etc.",
+      "hierarchy": "3",
+      "occurrence": "1:N",
+      "keyFields": "",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “J800”. C 004 - \"J800\" Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "TIPO_DOC",
+          "description": "Tipo de documento: 001: Demonstração do Resultado Abrangente do Período 002: Demonstração dos Fluxos de Caixa 003: Demonstração do Valor Adicionado 010: Notas Explicativas 011: Relatório da Administração 012: Parecer dos Auditores 099: Outros C 003 - - Sim -",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESC_RTF",
+          "description": "Descrição do arquivo .rtf. C - - - Não -  ",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "HASH_RTF",
+          "description": "Hash do arquivo .rtf incluído. Observação: O HASH é preenchido automaticamente pelo sistema (não é editável e não pode ser alterado). C 041 - - Não [REGRA_VALIDA_ HASH_ARQUIVO]",
+          "required": false
+        },
+        {
+          "number": 5,
+          "code": "ARQ_RTF",
+          "description": "Sequência de bytes que representem um único arquivo no formato RTF (Rich Text Format). C 30 megabytes - - Sim -",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "IND_FIM_RTF",
+          "description": "Indicador de fim do arquivo RTF. Texto fixo contendo “J800FIM”. C 007 - \"J800FIM\" Sim -",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_VALIDA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDA_HASH_ARQUIVO",
+          "description": "Verifica  que  o  HASH  do  conteúdo  do arquivo  é  igual  ao  HASH armazenado. Se a regra não for cumprida, o sistema gera um erro."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|J800|001|Notas Explicativas|1234567890ABCDEFABCDEFABCDEFAB1234567890|{\\rtf1\\ansi\\ansicpg1252\\uc1...|J800FIM| Campo 01 – Identificação do tipo do registro: J800 Campo 02 – Tipo do documento: 001 Campo 03 – Descrição do documento: Notas Explicativas. Campo 04 – Hash do arquivo incluído: 1234567890ABCDEFABCDEFABCDEFAB1234567890|. Campo 05 – Sequência de bytes que representem um único arquivo no formato RTF (Rich Text Format): {\\rtf1\\ansi\\ansicpg1252\\uc1...",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "J801": {
+      "block": "J",
+      "name": "Termo de Verificação para Fins de Substituição da ECD",
+      "manualPage": 192,
+      "purpose": "O registro J801, com limite de 30 MB, deve ser utilizado obrigatoriamente no caso de substituição de um arquivo da ECD, conforme previsão da Instrução Normativa RFB n o 2.003/2021.",
+      "hierarchy": "2",
+      "occurrence": "0:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “J801”. C 004 - \"J801\" Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "TIPO_DOC",
+          "description": "Tipo de documento: 001: Termo de Verificação para Fins Substituição da ECD C 003 - - Sim -",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESC_RTF",
+          "description": "Descrição do arquivo .rtf. C - - - Não -",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "COD_MOT_SUBS",
+          "description": "Código do motivo da substituição: 001 – Mudanças de saldos das contas que não podem ser realizadas por meio de lançamentos extemporâneos 002 – Alteração de assinatura 003 – Alteração de demonstrações contábeis 004 – Alteração da forma de escrituração contábil 005 – Alteração do número do livro 099 – Outros Observação: O código a ser adotado deve ser aquele cujo motivo é o preponderante na substituição da ECD. C 010 - [“001”; “002”; “003”; “004”; “005”; “099”] Sim -",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "HASH_RTF",
+          "description": "Hash do arquivo .rtf incluído. Observação: O HASH é preenchido automaticamente pelo sistema (não é editável e não pode ser alterado). C 041 - - Não [REGRA_VALIDA_ HASH_ARQUIVO]",
+          "required": false
+        },
+        {
+          "number": 6,
+          "code": "ARQ_RTF",
+          "description": "Sequência de bytes que representem um único arquivo no formato RTF (Rich Text Format). C 30 megabytes - - Sim -  Valores Válidos do Campo",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "IND_FIM_RTF",
+          "description": "Indicador de fim do arquivo RTF. Texto fixo contendo “J801FIM”. C 007 - \"J801FIM\" Sim -",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_REGISTRO_NAO_DEVE_EXISTIR_NO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDA_HASH_ARQUIVO",
+          "description": "Verifica  que  o  HASH  do  conteúdo  do  arquivo  é  igual  ao  HASH armazenado. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["J935"],
+      "example": "|J801|001| Termo de Verificação para Fins Substituição da ECD |001|1234567890ABCDEFABCDEFABCDEFAB1234567890|{\\rtf1\\ansi\\ansicpg1252\\uc1...|J801FIM| Campo 01 – Identificação do tipo do registro: J801 Campo 02 – Tipo do documento: 001 Campo 03 – Descrição do documento: Termo de Verificação para Fins Substituição da ECD Campo 04 – Código do Motivo da Substituição: 001 (Mudanças de saldos das contas que não podem ser realizadas por meio de lançamentos extemporâneos). Campo 05 – Hash do arquivo incluído: 1234567890ABCDEFABCDEFABCDEFAB1234567890|.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "J900": {
+      "block": "J",
+      "name": "Termo de Encerramento",
+      "manualPage": 195,
+      "purpose": "Este registro fornece os dados do termo de encerramento da escrituração.",
+      "hierarchy": "2",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “J900”. C 004 - “J900” Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "DNRC_ENCER",
+          "description": "Texto fixo contendo “TERMO DE ENCERRAMENTO”. C 021 - “TERMO DE ENCERRAMENTO” Sim -",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "NUM_ORD",
+          "description": "Número de ordem do instrumento de escrituração. N - - - Sim [REGRA_IGUAL_ NUM_ORD_ REGI030]",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "NAT_LIVRO",
+          "description": "Natureza do livro; finalidade a que se destinou o instrumento. C 80 - - Sim [REGRA_VALIDA _CONTEUDO_ NAT_LIVR]",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "NOME",
+          "description": "Nome empresarial. C (*) - - Sim [REGRA_IGUAL_ NOME_REG0000]",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "QTD_LIN",
+          "description": "Quantidade total de linhas do arquivo digital. N - - - Sim [REGRA_IGUAL_ QTD_LIN_ REG9999]",
+          "required": true
+        },
+        {
+          "number": 7,
+          "code": "DT_INI_ESCR",
+          "description": "Data de início da escrituração. N 008 - - Sim [REGRA_IGUAL_ DT_INI_REG0000]",
+          "required": true
+        },
+        {
+          "number": 8,
+          "code": "DT_FIN_ESCR",
+          "description": "Data de término da escrituração. N 008 - - Sim [REGRA_IGUAL_ DT_FIN_REG0000]",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OCORRENCIA_UNITARIA_ARQ",
+          "description": "Verifica  se  o  registro  ocorreu  apenas  uma  vez  por  arquivo, considerando a chave “J900” (REG). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_IGUAL_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDA",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_IGUAL_NUM_ORD_REGI030",
+          "description": "Verifica se o valor informado se o número de ordem do instrumento de escrituração – “NUM_ORD” (Campo 02) – é igual ao número de ordem do instrumento de escrituração – NUM_ORD (Campo 03) – do registro I030. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_CONTEUDO_NAT_LIVR",
+          "description": "Verifica se a natureza do livro informada no registro I030 – NAT_LIVR (Campo 04) do registro I030 – é igual à natureza do livro informada no registro J900 – NAT_LIVRO (Campo 04). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_IGUAL_NOME_REG0000",
+          "description": "Verifica  se  o  nome  empresarial – “NOME” (Campo 05) – é  igual  ao nome empresarial da pessoa jurídica – “NOME” (Campo 05) – do Registro 0000. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_IGUAL_QTD_LIN_REG9999",
+          "description": "Verifica  se  a  quantidade  total  de  linhas  do  arquivo  digital – “QTD_LIN” (Campo 06) – é igual à quantidade total de linhas do arquivo digital – “QTD_LIN” (Campo 02) – do registro 9999. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_IGUAL_DT_INI_REG0000",
+          "description": "Verifica se a data de início da escrituração – “DT_INI_ESCR” (Campo 07) – é igual à data inicial das informações contidas no arquivo – “DT_INI” (Campo 03) – do registro 0000. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_IGUAL_DT_FIN_REG0000",
+          "description": "Verifica  se  a  data  de  término  da  escrituração – “DT_FIN_ESCR” (Campo 08) – é igual à data final das informações contidas no arquivo – “DT_FIN” (Campo 04) – do registro 0000. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["I030", "0000", "9999"],
+      "example": "|J900|TERMO DE ENCERRAMENTO|100|DIÁRIO GERAL|EMPRESA TESTE|500|01012023|31012023| Campo 01 – Tipo de Registro: J900 Campo 02 – Texto Fixo: TERMO DE ENCERRAMENTO Campo 03 – Número de Ordem do Instrumento de Escrituração: 100 (corresponde ao número do livro de escrituração) Campo 04 – Natureza do Livro: DIÁRIO GERAL Campo 05 – Nome Empresarial: EMPRESA TESTE Campo 06 – Quantidade de Linhas do Arquivo Digital: 500",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "J930": {
+      "block": "J",
+      "name": "Signatários da Escrituração",
+      "manualPage": 197,
+      "purpose": "O registro J930, que identifica os signatários da escrituração.",
+      "hierarchy": "3",
+      "occurrence": "1:N",
+      "keyFields": "[IDENT_CPF_CNPJ]+[COD_ASSIN]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “J930”. C 004 - [“J930”] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "IDENT_NOM",
+          "description": "Nome do signatário. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "IDENT_CPF_CNPJ",
+          "description": "CPF ou CNPJ C CPF (11) CNPJ(14) - - Sim [REGRA_VALIDA_CPF] [REGRA_VALIDA_CNPJ]",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "IDENT_QUALIF",
+          "description": "Qualificação do assinante, conforme tabela. C - - - Sim [REGRA_TABELA_ ASSINANTE_DESC]",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "COD_ASSIN",
+          "description": "Código de qualificação do assinante, conforme tabela. C 003 - - Sim [REGRA_QUALIF_INV_RESP _LEGAL]",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "IND_CRC",
+          "description": "Número de inscrição do contabilista no Conselho Regional de Contabilidade. C - - - Não [REGRA_OBRIGATORIO_ CONTADOR]",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "EMAIL",
+          "description": "Email do signatário. C 060 - - Não [REGRA_OBRIGATORIO_ CONTADOR]  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 8,
+          "code": "FONE",
+          "description": "Telefone do signatário. C 014 - - Não [REGRA_OBRIGATORIO_ CONTADOR]",
+          "required": false
+        },
+        {
+          "number": 9,
+          "code": "UF_CRC",
+          "description": "Indicação da unidade da federação que expediu o CRC. C 002 - - Não [REGRA_TABELA_UF] [REGRA_OBRIGATORIO_ CONTADOR] [REGRA_AVISO_ASSIN_CNPJ]",
+          "required": false
+        },
+        {
+          "number": 10,
+          "code": "NUM_SEQ_CRC",
+          "description": "Número da Certidão de Regularidade Profissional do Contador no seguinte formato: UF/ano/número C - - - Não [REGRA_VALIDA_FORMATO _SEQUENCIAL_CRC] [REGRA_ADVERTENCIA_ CONTADOR] [REGRA_AVISO_ASSIN_CNPJ]",
+          "required": false
+        },
+        {
+          "number": 11,
+          "code": "DT_CRC",
+          "description": "Data de validade da Certidão de Regularidade Profissional do Contador N 008 - - Não [REGRA_ADVERTENCIA_ CONTADOR] [REGRA_AVISO_ASSIN_CNPJ]",
+          "required": false
+        },
+        {
+          "number": 12,
+          "code": "IND_RESP_LEGAL",
+          "description": "Identificação do signatário que será validado como responsável pela assinatura da ECD, conforme atos societários: S – Sim N – Não C 001 - [S; N] Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OBRIGATORIO_ASSIN_CONTADOR",
+          "description": "Verifica  se  existe,  no  mínimo,  um  registro  J930  cujo código de qualificação do assinante – COD_ASSIN (Campo 05) – seja igual a 900 (Contador ou Contabilista) e, no mínimo, um registro J930 cujo código de qualificação do assinante – COD_ASSIN (Campo 05) – seja diferente de 900. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_IDENT_CPF_COD_ASSIN_DUPLICIDADE",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_UM_RESP_LEGAL",
+          "description": "Verifica se existe um registro J930 com a identificação do signatário que será validado como responsável legal pela assinatura da ECD – IND_RESP_LEGAL (Campo 12) – igual a “S” (Sim). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_CPF",
+          "description": "Verifica se a regra de formação do CPF – IDENT_CPF_CNPJ (Campo 03) – é válida. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_CNPJ",
+          "description": "Verifica  se  a  regra de  formação do CNPJ – IDENT_CPF_CNPJ (Campo 03) – é válida. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_TABELA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_QUALIF_INV_RESP",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_TABELA_UF",
+          "description": "Verifica se o código informado da Unidade da Federação – UF_CRC (Campo 09) – existe na Tabela de Unidades da Federação. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_AVISO_ASSIN_CNPJ",
+          "description": "Verifica, quando o campo código do assinante – COD_ASSIN (Campo 05) – for igual a “001 – Pessoa Jurídica”, se os campos número de inscrição do contabilista no CRC – IND_CRC (Campo 06) –, indicação do CRC expedidor – UF_CRC (Campo 09) –, número da certidão – NUM_SEQ_CRC (Campo 10) – , e data de validade – DT_CRC (Campo 11) – não foram preenchidos. Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        },
+        {
+          "code": "REGRA_VALIDA_FORMATO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_ADVERTENCIA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_IDENT_CPF_CNPJ_COD_ASSIN_DUPLICIDADE",
+          "description": "Verifica   se   o  registro   não   é   duplicado considerando a chave CPF ou CNPJ e código de identificação do assinante (IDENT_CPF_CNPJ + COD_ASSIN). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_TABELA_ASSINANTE_DESC",
+          "description": "Caso  o  código  de  qualificação  do  assinante – COD_ASSIN (Campo 05) – seja igual a 900 (Contador ou Contabilista), verifica se a descrição informada no campo IDENT_QUALIF (Campo 04) corresponde a Contador ou Contabilista. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_QUALIF_INV_RESP_LEGAL",
+          "description": "Verifica se o código de qualificação do assinante – COD_ASSIN (Campo 05) – é diferente de “900”, quando a identificação do signatário que será validado como responsável pela assinatura da ECD – IND_RESP_LEGAL (Campo 12) – for igual a “S” (Sim). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_CONTADOR",
+          "description": "Verifica  se  os  campos  número  de  inscrição  do  contabilista  no Conselho Regional de Contabilidade – IND_CRC (Campo 06) –, e-mail do signatário – EMAIL (Campo 07) –, telefone do signatário – FONE (Campo 08) – e indicação do CRC expedidor – UF_CRC (Campo 09) – foram preenchidos quando o código de qualificação do assinante – COD_ASSIN (Campo 05) – for igual a 900 (Contador ou Contabilista). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_FORMATO_SEQUENCIAL_CRC",
+          "description": "Verifica se o formato do campo número sequencial – NUM_SEQ_CRC (Campo 10) – é UF/YYYY/NÚMERO, onde UF deve existir na Tabela de Unidades da Federação e yyyy corresponde ao ano. Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        },
+        {
+          "code": "REGRA_ADVERTENCIA_CONTADOR",
+          "description": "Verifica  se  os  campos número  da  certidão  de  regularidade – NUM_SEQ_CRC (Campo 10) – e data de validade da certidão – DT_CRC (Campo 11) – foram preenchidos quando o código de qualificação do assinante – COD_ASSIN (Campo 05) – for igual a 900 (Contador ou Contabilista). Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "e não consegue providenciar um em tempo hábil para a entrega da ECD).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "J932": {
+      "block": "J",
+      "name": "Signatários do Termo de Verificação para Fins de Substituição da ECD",
+      "manualPage": 203,
+      "purpose": "O registro J932, que identifica os signatários do Termo de Verificação para Fins de Substituição da ECD.",
+      "hierarchy": "3",
+      "occurrence": "0:2",
+      "keyFields": "[IDENT_CPF_CNPJ_T]+[COD_ASSIN_T]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “J932”. C 004 - [“J932”] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "IDENT_NOM_T",
+          "description": "Nome do signatário do termo de verificação. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "IDENT_CPF_CNPJ_T",
+          "description": "CPF ou CNPJ do assinante do termo de verificação. C CPF (11) CNPJ(14) - - Sim [REGRA_VALIDA_CPF] [REGRA_VALIDA_CNPJ]",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "IDENT_QUALIF_T",
+          "description": "Qualificação do assinante do termo de verificação, conforme tabela. C - - - Sim [REGRA_TABELA_ ASSINANTE_DESC]",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "COD_ASSIN_T",
+          "description": "Código de qualificação do assinante do termo de verificação, conforme tabela. C 003 - - Sim [REGRA_QUALIF_INVALIDA _ASS_TERMO]",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "IND_CRC_T",
+          "description": "Número de inscrição do contabilista no Conselho C - - - Não [REGRA_OBRIGATORIO_ ASS_TERMO]  Valores Válidos Regional de Contabilidade.",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "EMAIL_T",
+          "description": "Email do signatário. C 060 - - Não [REGRA_OBRIGATORIO_ ASS_TERMO]",
+          "required": false
+        },
+        {
+          "number": 8,
+          "code": "FONE_T",
+          "description": "Telefone do signatário. C 014 - - Não [REGRA_OBRIGATORIO_ ASS_TERMO]",
+          "required": false
+        },
+        {
+          "number": 9,
+          "code": "UF_CRC_T",
+          "description": "Indicação da unidade da federação que expediu o CRC. C 002 - - Não [REGRA_TABELA_UF] [REGRA_OBRIGATORIO_ ASS_TERMO]",
+          "required": false
+        },
+        {
+          "number": 10,
+          "code": "NUM_SEQ_CRC_T",
+          "description": "Número da Certidão de Regularidade Profissional do Contador no seguinte formato: UF/ano/número C - - - Não [REGRA_VALIDA_FORMATO _SEQUENCIAL_CRC] [REGRA_ADV_ASS_ CONTADOR_TERMO]",
+          "required": false
+        },
+        {
+          "number": 11,
+          "code": "DT_CRC_T",
+          "description": "Data de validade da Certidão de Regularidade Profissional do Contador N 008 - - Não [REGRA_ADV_ASS_ CONTADOR_TERMO]",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OBRIGATORIO_CONTADOR_ASS_TERMO",
+          "description": "Verifica  se  existe, no mínimo, um registro J932 cujo código de qualificação do assinante do termo – COD_ASSIN_T (Campo 05) – seja igual a 910 (Contador ou Contabilista Responsável Pelo Termo de Verificação par Fins de Substituição da ECD). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_IDENT_CPF_COD_ASSIN_DUPLICIDADE",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDA_CPF",
+          "description": "Verifica  se  a  regra de formação do CPF – IDENT_CPF_CNPJ_T (Campo 03) – é válida. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_CNPJ",
+          "description": "Verifica se a regra de formação do CNPJ – IDENT_CPF_CNPJ_T (Campo 03) – é válida. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_TABELA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_QUALIF_INVALIDA",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_TABELA_UF",
+          "description": "Verifica se o código informado da Unidade da Federação – UF_CRC_T (Campo 09) – existe na Tabela de Unidades da Federação. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_FORMATO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_ADV_ASS_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_IDENT_CPF_CNPJ_COD_ASSIN_DUPLICIDADE",
+          "description": "Verifica   se   o  registro   não   é   duplicado considerando a chave CPF ou CNPJ e código de identificação do assinante (IDENT_CPF_CNPJ_T + COD_ASSIN_T). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_TABELA_ASSINANTE_DESC",
+          "description": "Caso  o  código  de  qualificação  do  assinante – COD_ASSIN_T (Campo 05) – seja igual a 910 (Contador/Contabilista Responsável Pelo Termo de Verificação para Fins de Substituição da ECD), verifica se a descrição informada no campo IDENT_QUALIF_T (Campo 04) corresponde a Contador/Contabilista Responsável Pelo Termo de Verificação para Fins de Substituição da ECD. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_QUALIF_INVALIDA_ASS_TERMO",
+          "description": "Verifica, quando o campo CPF/CNPJ do assinante do termo – IDENT_CPF_CNPJ_T (Campo 03) – é igual a um CNPJ, se o campo código do assinante do termo – COD_ASSIN (Campo 05) – é igual a “920” (Auditor Independente Responsável pelo Termo de Verificação para Fins de Substituição da ECD). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_ASS_TERMO",
+          "description": "Verifica  se  os  campos  número  de  inscrição  do  contabilista  no Conselho Regional de Contabilidade – IND_CRC_T (Campo 06) –, e-mail do signatário – EMAIL_T (Campo 07) –, telefone do signatário – FONE_T (Campo 08) – e indicação do CRC expedidor – UF_CRC_T (Campo 09) – foram preenchidos quando o código de qualificação do assinante do termo de verificação – COD_ASSIN_T (Campo 05) – for igual a 910 (Contador/Contabilista Responsável Pelo Termo de Verificação para Fins de Substituição da ECD). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_FORMATO_SEQUENCIAL_CRC",
+          "description": "Verifica se o formato do campo número sequencial – NUM_SEQ_CRC_T (Campo 10) – é UF/YYYY/NÚMERO, onde UF deve existir na Tabela de Unidades da Federação e yyyy corresponde ao ano. Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        },
+        {
+          "code": "REGRA_ADV_ASS_CONTADOR_TERMO",
+          "description": "Verifica  se  os  campos  número  da  certidão  de  regularidade – NUM_SEQ_CRC_T (Campo 10) – e data de validade da certidão – DT_CRC_T (Campo 11) – foram preenchidos quando o código de qualificação do assinante – COD_ASSIN_T (Campo 05) – for igual a 910 (Contador/Contabilista Responsável Pelo Termo de Verificação para Fins de Substituição da ECD). Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        }
+      ],
+      "relatedRecordCodes": ["0000"],
+      "example": "1. Uma ECD substituta, em pessoa jurídica que não tenha sido auditada por auditor independente, contém apenas as assinaturas de um contabilista (código de assinante 900) e do e-CNPJ do declarante.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "J935": {
+      "block": "J",
+      "name": "Identificação dos Auditores Independentes",
+      "manualPage": 206,
+      "purpose": "O registro J935 identifica os auditores independentes e deve ser preenchido quando o indicador de entidade sujeita a auditoria independente – “IND_GRANDE_PORTE” (Campo 16) – do registro 0000 é igual a “1” (Empresa é entidade sujeita a auditoria independente – Ativo Total superior a R$ 240.000.000,00 ou Receita Bruta Anual superior R$300.000.000,00).",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "[NI_CPF_CNPJ]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “J935”. C 004 - [“J935”] Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "NI_CPF_CNPJ",
+          "description": "CPF do auditor independente/CNPJ da pessoa jurídica de auditoria independente. C CPF (11) CNPJ (14) - - Sim [REGRA_VALIDA_CNJP] [REGRA_VALIDA_CPF]",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "NOME_AUDITOR",
+          "description": "_FIRMA Nome do auditor independente ou pessoa jurídica de auditoria independente. C - - - Sim -",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "COD_CVM_",
+          "description": "AUDITOR Registro do auditor independente na CVM. C - - - Não [REGRA_COD_CVM_AUD _OBRIGATORIO]",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_VALIDA_CNJP",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDA_CPF",
+          "description": "Verifica se a regra de formação do CPF – NI_CPF_CNPJ (Campo 02) – é válida. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_COD_CVM_AUD",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDA_CNPJ",
+          "description": "Verifica se a regra de formação do CNPJ – NI_CPF_CNPJ (Campo 02) – é válida. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_COD_CVM_AUD_OBRIGATORIO",
+          "description": "Verifica, quando o campo – NI_CPF_CNPJ (Campo 02) – for igual a um CPF, de o campo registro do auditor independente na CVM – COD_CVM_AUDITOR (Campo 04) – foi informado. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["0000"],
+      "example": "|J935|12345678910|AUDITOR TESTE|1234567890| Campo 01 – Tipo de Registro: J935 Campo 02 – CPF: 123.456.789/10 Campo 03 – Nome do Auditor Independente: AUDITOR TESTE Campo 04 – Registro do Auditor Independente na CVM: 1234567890",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "J990": {
+      "block": "J",
+      "name": "Encerramento do Bloco J",
+      "manualPage": 208,
+      "purpose": "O registro J990 encerra o bloco J e indica o total de linhas do bloco J. O registro J990 também deve ser considerado no total de linhas do bloco J.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “J990”. C 004 - \"J990\" Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "QTD_LIN_J",
+          "description": "Quantidade total de linhas do Bloco J. N - - - Sim [REGRA_QTD_LIN_ BLOCOJ]",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OCORRENCIA_UNITARIA_ARQ",
+          "description": "Verifica  se  o  registro  ocorreu  apenas  uma  vez  por  arquivo, considerando a chave “J990” (REG). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_QTD_LIN_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_QTD_LIN_BLOCOJ",
+          "description": "Verifica se o número de linhas do bloco 0 é igual à quantidade total de linhas do bloco J – QTD_LIN_J (Campo 02)."
+        }
+      ],
+      "relatedRecordCodes": ["0000"],
+      "example": "|J990|100| Campo 01 – Tipo de Registro: J990 Campo 02 – Quantidade Total de Linhas do Bloco J: 100 (O bloco J tem um total de 100 linhas)",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    }
+  }
+}

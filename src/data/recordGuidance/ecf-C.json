@@ -1,0 +1,576 @@
+{
+  "records": {
+    "C001": {
+      "block": "C",
+      "name": "Abertura do Bloco C",
+      "manualPage": 107,
+      "purpose": "O Manual do Leiaute 12 identifica este registro como “Abertura do Bloco C” no Bloco C; a ocorrência, os campos e as validações abaixo reproduzem a seção oficial do registro.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (C001). C 4 - [C001] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "IND_DAD",
+          "description": "Indicador de movimento: 0 – Bloco com dados informados. 1 – Bloco sem dados informados. N 1 - [0;1] Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OCORRENCIA_UNITARIA_ARQ",
+          "description": "Verifica se registro ocorreu apenas uma vez por arquivo, considerando a chave “C001” (REG). Se a regra não for cumprida, a ECF gera um erro."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": null,
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "C040": {
+      "block": "C",
+      "name": "Identificador da ECD",
+      "manualPage": 108,
+      "purpose": "Identifica as ECD recuperadas pelo sistema. O registro é preenchido pelo sistema ao executar a funcionalidade de recuperação de ECD.",
+      "hierarchy": "2",
+      "occurrence": "0:12",
+      "keyFields": "HASH_ECD",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (C040). C 4 - [C040] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "HASH_ECD",
+          "description": "Hashcode ECD Utilizada C 40 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DT_INI",
+          "description": "Data de Início da ECD N 8 - - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "DT_FIN",
+          "description": "Data Final da ECD N 8 - - Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "IND_SIT_ESP",
+          "description": "Indicador de Situação Especial N 1 - - Não",
+          "required": false
+        },
+        {
+          "number": 6,
+          "code": "CNPJ",
+          "description": "Número de Inscrição do Empresário ou Sociedade Empresária no CNPJ C 14 - - Sim",
+          "required": true
+        },
+        {
+          "number": 7,
+          "code": "NUM_ORD",
+          "description": "Número de Ordem do Instrumento de Escrituração N - - - Sim",
+          "required": true
+        },
+        {
+          "number": 8,
+          "code": "NIRE",
+          "description": "Número de Identificação do Registro de Empresas da Junta Comercial N 11 - - Não",
+          "required": false
+        },
+        {
+          "number": 9,
+          "code": "NAT_LIVR",
+          "description": "Natureza do Livro: finalidade a que se destina o instrumento C 80 - - Sim",
+          "required": true
+        },
+        {
+          "number": 10,
+          "code": "COD_VER_LC",
+          "description": "Código da Versão do Leiaute Contábil C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 11,
+          "code": "IND_ESC",
+          "description": "Indicador da Forma de Escrituração Contábil: G - Livro Diário (Completo sem escrituração auxiliar) R - Livro Diário com Escrituração Resumida (com escrituração auxiliar) B - Livro Balancetes Diários e Balanços C 1 - [G; R; B] Sim",
+          "required": true
+        },
+        {
+          "number": 12,
+          "code": "IDENT_MF",
+          "description": "Identificação de moeda funcional: Indica que a escrituração abrange valores com base na moeda funcional (art. 287 da Instrução Normativa RFB nº 1.700, de 14 de março de 2017). C 1 - [S;N] Sim  13 IND_ESC_CONS Escriturações Contábeis Consolidadas: (Deve ser preenchido p",
+          "required": false
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": [],
+      "example": null,
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "C050": {
+      "block": "C",
+      "name": "Plano de Contas da ECD",
+      "manualPage": 110,
+      "purpose": "Registro preenchido pelo sistema ao executar a funcionalidade de recuperação da ECD. Recupera os registros I050 (plano de contas societário) das ECD do período.",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "DT_ALT + COD_CTA",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (C050). C 4 - [C050] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "DT_ALT",
+          "description": "Data de Atualização (inclusão/ alteração). N 8 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_NAT",
+          "description": "Código da Natureza da Conta/Grupo de Contas. C 2 - - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "IND_CTA",
+          "description": "Indicador do Tipo de Conta: S - Sintética (grupo de contas) A - Analítica (conta) C 1 - [S; A] Sim 5 NÍVEL Nível da Conta Analítica/Sintética. N - - - Sim",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "COD_CTA",
+          "description": "Código da Conta Analítica/Sintética. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 7,
+          "code": "COD_CTA_SUP",
+          "description": "Código da Conta Sintética de Nível Imediatamente Superior. C - - - Não",
+          "required": false
+        },
+        {
+          "number": 8,
+          "code": "CTA",
+          "description": "Nome da Conta Analítica. C - - - Sim  ",
+          "required": true
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": [],
+      "example": null,
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "C051": {
+      "block": "C",
+      "name": "Plano de Contas Referencial",
+      "manualPage": 111,
+      "purpose": "Registro preenchido pelo sistema ao executar a funcionalidade de recuperação da ECD. Recupera os registros I051 (centro de custo e mapeamento para o plano de conta referencial) das ECD do período.",
+      "hierarchy": "4",
+      "occurrence": "0:N",
+      "keyFields": "COD_CCUS + COD_CTA_REF",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (C051). C 4 - [C051] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_CCUS",
+          "description": "Código do Centro de Custos. C - - - Não",
+          "required": false
+        },
+        {
+          "number": 3,
+          "code": "COD_CTA_REF",
+          "description": "Código da Conta no Plano de Contas Referencial. C - - - Sim  ",
+          "required": true
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": [],
+      "example": null,
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "C053": {
+      "block": "C",
+      "name": "Subcontas Correlatas",
+      "manualPage": 112,
+      "purpose": "Registro preenchido pelo sistema ao executar a funcionalidade de recuperação da ECD. Recupera os registros I053 (subcontas correlatas) das ECD do período.",
+      "hierarchy": "4",
+      "occurrence": "0:N",
+      "keyFields": "COD_CNT_CORR",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (C053). C 4 - [C053] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_IDT",
+          "description": "Código de Identificação do Grupo de Conta-Subconta(a). C 6 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_CNT_CORR",
+          "description": "Código da Subconta Correlata (Deve estar no plano de contas) C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "NAT_SUB_CNT",
+          "description": "Natureza da Subconta Correlata C 2 - - Sim  ",
+          "required": true
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": [],
+      "example": null,
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "C100": {
+      "block": "C",
+      "name": "Centro de Custos",
+      "manualPage": 113,
+      "purpose": "Registro preenchido pelo sistema ao executar a funcionalidade de recuperação da ECD. Recupera os registros I100 (centro de custo) das ECD do período.",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "DT_ALT + COD_CCUS",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (C100). C 4 - [C100] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "DT_ALT",
+          "description": "Data da Inclusão/Alteração. N 8 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_CCUS",
+          "description": "Código do Centro de Custos. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "CCUS",
+          "description": "Nome do Centro de Custos. C - - - Sim  ",
+          "required": true
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": [],
+      "example": null,
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "C150": {
+      "block": "C",
+      "name": "Identificação do Período dos Saldos Periódicos das Contas",
+      "manualPage": 114,
+      "purpose": "Registro preenchido pelo sistema ao executar a funcionalidade de recuperação da ECD. Recupera as contas dos registros I150 (saldos periódicos – identificação do período) das ECD do período.",
+      "hierarchy": "3",
+      "occurrence": "0:12",
+      "keyFields": "DT_INI + DT_FIN",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (C150). C 4 - [C150] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "DT_INI",
+          "description": "Data do Início do período. N 8 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DT_FIN",
+          "description": "Data do Fim do período. N 8 - - Sim  ",
+          "required": true
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": [],
+      "example": null,
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "C155": {
+      "block": "C",
+      "name": "Detalhes dos Saldos Contábeis das Contas",
+      "manualPage": 115,
+      "purpose": "Registro preenchido pelo sistema ao executar a funcionalidade de recuperação da ECD. Recupera as contas dos registros I155 (detalhes dos saldos contábeis recuperados) das ECD do período.",
+      "hierarchy": "4",
+      "occurrence": "1:N",
+      "keyFields": "COD_CTA + COD_CCUS",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (C155). C 4 - [C155] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_CTA",
+          "description": "Código da Conta Analítica. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_CCUS",
+          "description": "Código do Centro de Custos. C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VL_SLD_INI",
+          "description": "Valor do Saldo Inicial do Período. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "IND_VL_SLD_INI",
+          "description": "Indicador da Situação do Saldo Inicial: D – Devedor C – Credor C 1 - [D; C] Sim",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "VL_DEB",
+          "description": "Valor Total dos Débitos no Período. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 7,
+          "code": "VL_CRED",
+          "description": "Valor Total dos Créditos no Período. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 8,
+          "code": "VL_SLD_FIN",
+          "description": "Valor do Saldo Final do Período. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 9,
+          "code": "IND_VL_SLD_FIN",
+          "description": "Indicador da Situação do Saldo Final: D – Devedor C – Credor C 1 - [D; C] Sim",
+          "required": true
+        },
+        {
+          "number": 10,
+          "code": "LINHA_ECD",
+          "description": "Número da Linha do Arquivo da ECD. Obs.: É utilizado para identificação de possíveis de inconsistências de saldo. N - - - Sim  ",
+          "required": true
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": [],
+      "example": null,
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "C157": {
+      "block": "C",
+      "name": "Transferência de Saldos do Plano de Contas Anterior",
+      "manualPage": 116,
+      "purpose": "Registro preenchido pelo sistema ao executar a funcionalidade de recuperação da ECD. Recupera o registro I157 (transferência de saldos do plano de contas anterior) das ECD do período.",
+      "hierarchy": "5",
+      "occurrence": "1:N",
+      "keyFields": "COD_CTA + COD_CCUS",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (C157). C 4 - [C157] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_CTA",
+          "description": "Código da Conta Analítica. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_CCUS",
+          "description": "Código do Centro de Custos. C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VL_SLD_FIN",
+          "description": "Valor do Saldo Final do Período Transferido. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "IND_VL_SLD_FIN",
+          "description": "Indicador da Situação do Saldo Final: D - Devedor C – Credor C 1 - [D; C] Não",
+          "required": false
+        },
+        {
+          "number": 6,
+          "code": "LINHA_ECD",
+          "description": "Número da Linha do Arquivo da ECD Obs.: É utilizado para identificação de possíveis de inconsistências de saldo. N - - - Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_C157_OBRIGATORIO",
+          "description": "Se existe na ECD o registro I157 para, pelo menos, uma conta em um período (Exceto o primeiro período da escrituração - C150.DT_INI diferente 0000.DT_INI – Se há I157 no primeiro período, o sistema recupera normalmente, sem verificar saldo do registro I157), deve existir neste período, registro I157(C157) para todas as contas com I155(C155).VL_SLD_INI diferente de zero. A conta deste período que não possui registro I157 gera erro e não é calculada no processo de recuperação."
+        },
+        {
+          "code": "REGRA_CONTA_SUBSTITUTA_SALDO_ZERO",
+          "description": "Se existe na ECD mais de uma ocorrência do registro I157 para a mesma conta/centro de custos e o seu somatório, considerando os indicadores de saldo (D = Devedor; C = Credor), for igual a zero, as contas/centros de custos existentes no registro C155 vinculadas ao registro C157 (oriundo do registro I157) serão apontadas, no relatório de validação das ECD recuperadas, com erro e não serão calculadas no processo de recuperação."
+        }
+      ],
+      "relatedRecordCodes": ["C155"],
+      "example": null,
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "C350": {
+      "block": "C",
+      "name": "Identificação da Data dos Saldos das Contas de Resultado Antes do Encerramento",
+      "manualPage": 117,
+      "purpose": "Registro preenchido pelo sistema ao executar a funcionalidade de recuperação da ECD. Recupera as contas patrimoniais dos registros I350 (saldos das contas de resultado antes do encerramento – identificação da data) das ECD do período.",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "DT_RES",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (C350). C 4 - [C350] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "DT_RES",
+          "description": "Data da Apuração do Resultado N 8 - - Sim  ",
+          "required": true
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": [],
+      "example": null,
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "C355": {
+      "block": "C",
+      "name": "Detalhes dos Saldos das Contas de Resultado Antes do Encerramento",
+      "manualPage": 118,
+      "purpose": "Registro preenchido pelo sistema ao executar a funcionalidade de recuperação da ECD. Recupera os registros I355 (detalhes dos saldos das contas de resultado antes do encerramento) das ECD do período.",
+      "hierarchy": "4",
+      "occurrence": "0:N",
+      "keyFields": "COD_CTA + COD_CCUS",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (C355). C 4 - [C355] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_CTA",
+          "description": "Código da Conta Analítica de Resultado. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_CCUS",
+          "description": "Código do Centro de Custos. C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VL_CTA",
+          "description": "Valor do Saldo Final Antes do Lançamento de Encerramento. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "IND_VL_CTA",
+          "description": "Indicador da Situação do Saldo Final: D – Devedor. C – Credor. C 1 - [D; C] Sim",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "LINHA_ECD",
+          "description": "Número da Linha do Arquivo da ECD Obs.: É utilizado para identificação de possíveis de inconsistências de saldo. N - - - Sim  ",
+          "required": true
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": [],
+      "example": null,
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "C990": {
+      "block": "C",
+      "name": "Encerramento do Bloco C",
+      "manualPage": 119,
+      "purpose": "O Manual do Leiaute 12 identifica este registro como “Encerramento do Bloco C” no Bloco C; a ocorrência, os campos e as validações abaixo reproduzem a seção oficial do registro.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (C990). C 4 - [C990] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "QTD_LIN",
+          "description": "Quantidade total de registros do Bloco C. N - - - Sim  Bloco E: Informações Recuperadas da ECF Anterior e Cálculo Fiscal dos Dados Recuperados da ECD O bloco E não é preenchido pela empresa. O sistema preencherá o bloco E no momento da recuperação da ECF no período ime",
+          "required": true
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": [],
+      "example": null,
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    }
+  }
+}

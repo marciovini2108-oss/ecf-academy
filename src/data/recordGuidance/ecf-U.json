@@ -1,0 +1,450 @@
+{
+  "records": {
+    "U001": {
+      "block": "U",
+      "name": "Abertura do Bloco U",
+      "manualPage": 399,
+      "purpose": "O Manual do Leiaute 12 identifica este registro como “Abertura do Bloco U” no Bloco U; a ocorrência, os campos e as validações abaixo reproduzem a seção oficial do registro.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (U001). C 4 - [U001] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "IND_DAD",
+          "description": "Indicador de movimento: 0 – Bloco com dados informados. 1 – Bloco sem dados informados. N 1 - [0;1] Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OCORRENCIA_UNITARIA_ARQ",
+          "description": "Verifica se registro ocorreu apenas uma vez por arquivo, considerando a chave “U001” (REG). Se a regra não for cumprida, a ECF gera um erro."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|U001|0| |U001|: Identificação do tipo do registro. |0|: Indica que o bloco possui dados informados.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "U030": {
+      "block": "U",
+      "name": "Identificação dos Períodos e Formas de Apuração do IRPJ e da CSLL das Empresas Imunes e Isentas",
+      "manualPage": 400,
+      "purpose": "Registro de identificação dos períodos da escrituração necessários conforme definições de parâmetros do Bloco 0.",
+      "hierarchy": "2",
+      "occurrence": "0:13",
+      "keyFields": "PER_APUR",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (U030). C 4 - [U030] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "DT_INI",
+          "description": "Data do Início do Período N 8 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DT_FIN",
+          "description": "Data do Fim do período N 8 - - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "PER_APUR",
+          "description": "Período de apuração (para 0010.APUR_CSLL = “A”): A00 – Anual A01 – Rec. Bruta de janeiro /Balanço suspensão redução até janeiro A02 – Rec. Bruta de fevereiro /Balanço suspensão redução até fevereiro A03 – Rec. Bruta de março /Balanço suspensão redução até março A04 – Rec. Bruta de abril /Balanço suspensão redução até abril A05 – Rec. Bruta de maio /Balanço suspensão redução até maio A06 – Rec. Bruta de junho /Balanço suspensão redução até junho A07 – Rec. Bruta de julho /Balanço suspensão reduçã",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_PERIODO_DESPREZADO",
+          "description": "Verifica se a linha deste período existe no arquivo de importação, mas não deve ser importado, pois as datas não compatíveis com o período da ECF. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ALTERADA",
+          "description": "Verifica se a linha deste período existe no arquivo de importação, mas deve ser alterada, pois as datas não compatíveis com o período da ECF. Se a regra não for cumprida, a ECF gera um aviso."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|U030|01012024|31032024|T01| |U030|: Identificação do tipo do registro. |01012024|: Data de início do período (01/01/2024). |31032024|: Data de fim do período (31/03/2024). |T01|: Período de apuração (T01 = 1 o Trimestre).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "U100": {
+      "block": "U",
+      "name": "Balanço Patrimonial",
+      "manualPage": 402,
+      "purpose": "Apresenta o balanço patrimonial com base nas contas referenciais para o período de apuração. O saldo inicial pode ser replicado do registro E010/E015 ou preenchido. O saldo final será recuperado do registro K155/K156. Caso o bloco K não possua dados e for SCP (0000.TIP_ECF = 2), o saldo final poderá ser preenchido.",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "CODIGO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (U100). C 4 - [U100] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CODIGO",
+          "description": "Código da Conta Referencial (Analíticas e Sintéticas), conforme tabela dinâmica do Sped (Disponibilizada no item II deste registro e no programa da ECF, no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C 50 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição da Conta Referencial. C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "TIPO",
+          "description": "Indicador do Tipo de Conta: S – Sintética A – Analítica C 1 - [S; A] Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "NIVEL",
+          "description": "Nível da Conta. N 3 - - Não",
+          "required": false
+        },
+        {
+          "number": 6,
+          "code": "COD_NAT",
+          "description": "Natureza da Conta, conforme tabela do Sped (Disponibilizada no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C 2 - - Não",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "COD_CTA_SUP",
+          "description": "Código da Conta Sintética de Nível Imediatamente Superior. C - - - Não",
+          "required": false
+        },
+        {
+          "number": 8,
+          "code": "VAL_CTA_REF_INI",
+          "description": "Saldo Inicial da Conta Referencial. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 9,
+          "code": "IND_VAL_CTA_REF_INI",
+          "description": "Indicador da Situação do Saldo Inicial: D – Devedor C – Credor C 1 - [D; C] Sim",
+          "required": true
+        },
+        {
+          "number": 10,
+          "code": "VAL_CTA_REF_DEB",
+          "description": "Valor Total dos Débitos: Somatório dos valores mapeados. N 19 2 - Sim  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 11,
+          "code": "VAL_CTA_REF_CRED",
+          "description": "Valor Total dos Créditos: Somatório dos valores mapeados. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 12,
+          "code": "VAL_CTA_REF_FIN",
+          "description": "Saldo Final da Conta Referencial C 19 2 - Sim 13 IND_ VAL_CTA_REF_FIN Indicador da Situação do Saldo Final: D – Devedor C – Credor C 1 - [D; C] Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_COMPARA_CONT_REF_SI",
+          "description": "Verifica se U100.VAL_CTA_REF_INI é igual ao somatório dos saldos iniciais dos registros K155 “pai” da mesma conta referencial, multiplicado pelo saldo final do registro K156 dividido pelo saldo final do registro K155 “pai”. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_COMPARA_CONT_REF_SF",
+          "description": "Verifica, para cada período da escrturação, se o somatório do saldo final do registro K156 é igual a  U100.VAL_CTA_REF_INI, para a mesma conta referencial. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_COMPATIBILIDADE_U100_E010",
+          "description": "Verifica  se  o  saldo  inicial  do primeiro período  de  apuração  da  escrituração  é  diferente  dos  saldos finais  da  ECF  recuperada. O  erro ocorre  se (0010.FORMA_TRIB = “8” ou “9” e 0010.TIP_ESC_PRE = “C”) e 0010.HASH_ECF_ANTERIOR é diferente de vazio e U030.DT.INI é igual a 0000.DT_INI e (U100.VAL_CTA_REF_INI diferente de zero e não for localizada a mesma conta referencial no registro E010 ou U100.VAL_CTA_REF_INI diferente de E010.VAL_CTA_REF ou U100.IND_VAL_CTA_REF_INI diferente de E010.IND_VAL_CTA_REF). Se a regra não for cumprida, a ECF gera um erro."
+        },
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_BALANCO_SALDO_FINAL",
+          "description": "Verifica se o saldo final do ativo é igual ao saldo final do passivo. Gera um erro, caso U030.PER_APUR = “T04”."
+        },
+        {
+          "code": "REGRA_BALANCO_SALDO_INICIAL",
+          "description": "Verifica se o saldo inicial do ativo é igual ao saldo inicial do passivo. Gera um erro, caso U030.PER_APUR = “T01”."
+        },
+        {
+          "code": "REGRA_BAL_SI_IGUAL_ANT",
+          "description": "Verifica,  no  caso  de  forma  de  apuração  trimestral – 0010.FORMA_APUR = “T” – se  o  valor  do  saldo  incial – U100.VAL_CTA_REF_INI – do período atual é igual ao valor do saldo final – U100.VAL_CTA_REF_FIN – do período anterior. Erro"
+        },
+        {
+          "code": "REGRA_COMPARA_CONT_REF_DEB",
+          "description": "Verifica  se  o  valor  total  dos  débitos – U100.VAL_CTA_REF_DEB – é  igual  ao  somatório  dos  débitos informados nos registro K156 – K156.VL_DEB. Erro 11 VAL_CTA_REF_CRED"
+        },
+        {
+          "code": "REGRA_COMPARA_CONT_REF_CRED",
+          "description": "Verifica se o valor total dos créditos – U100.VAL_CTA_REF_CRED – é igual ao somatório dos créditos informados nos registro K156 – K156.VL_CRED. Erro 12 VAL_CTA_REF_FIN"
+        },
+        {
+          "code": "REGRA_VALIDACAO_SALDO_FINAL_BAL",
+          "description": "Verifica se o valor do saldo final – U100.VAL_CTA_REF_FIN – é igual ao valor do saldo inicial – U100.VAL_CTA_REF_INI – somado ao valor total dos débitos – U100.VAL_CTA_REF_DEB – e subtraído do valor total dos créditos – U100.VAL_CTA_REF_CRED. Erro"
+        }
+      ],
+      "relatedRecordCodes": ["E010", "K155", "K156"],
+      "example": "|U100|2.03.02.04.01|SUPERÁVIT/DÉFICIT ACUMULADO|A|5|03|2.03.02.04|10000,00|C|5000,00|15000,00|20000,00|C| |U100|: Identificação do tipo do registro. |2.03.02.04.01|: Código da linha. |SUPERÁVIT/DÉFICIT ACUMULADO|: Descrição da linha. |A|: Tipo da conta (A = Analítica). |5|: Nível da conta. |03|: Natureza da conta (03 = Contas do Patrimônio Líquido). |2.03.02.04|: Código da conta superior.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "U150": {
+      "block": "U",
+      "name": "Demonstração do Resultado",
+      "manualPage": 407,
+      "purpose": "Apresenta a demonstração do resultado das empresas imunes e isentas. No caso de entidades fechadas de previdência complementar, será apresentado o plano de gestão administrativa (PGA).",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "CODIGO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (U150). C 4 - [U150] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CODIGO",
+          "description": "Código da Conta Referencial (Analíticas e Sintéticas), conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF, no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C 50 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição da Conta Referencial. C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "TIPO",
+          "description": "Indicador do Tipo de Conta: S – Sintética A – Analítica C 1 - [S; A] Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "NIVEL",
+          "description": "Nível da Conta. N 3 - - Não",
+          "required": false
+        },
+        {
+          "number": 6,
+          "code": "COD_NAT",
+          "description": "Natureza da Conta: 04 – Contas de Resultado C 2 - [04] Não",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "COD_CTA_SUP",
+          "description": "Código da Conta Sintética de Nível Imediatamente Superior. C - - - Não",
+          "required": false
+        },
+        {
+          "number": 8,
+          "code": "VALOR",
+          "description": "Saldo Final da Conta Referencial. N 19 2 - Sim 9 IND_ VALOR Indicador do Sinal do Saldo Final: C – Credor D – Devedor C 1 - [D; C] Sim  ",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_TIPO_DIFERENTE_R",
+          "description": "Verifica se o campo está preenchido quando o tipo da linha é diferente de “R”. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|U150|3.04.01.01| GANHOS NA ALIENAÇÃO DE BENS DE USO – FUNDO PARTIDÁRIO|A|4|04|3.04.01|10000,00|C| |U150|: Identificação do tipo do registro. |3.04.01.01|: Código da linha. |GANHOS NA ALIENAÇÃO DE BENS DE USO – FUNDO PARTIDÁRIO|: Descrição da linha. |A|: Tipo da conta (A = Analítica). |4|: Nível da conta. |04|: Natureza da conta (04 = Contas de Resultado). |3.04.01|: Código da conta superior.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "U180": {
+      "block": "U",
+      "name": "Cálculo do IRPJ das Empresas Imunes e Isentas",
+      "manualPage": 411,
+      "purpose": "Apresenta o cálculo do IRPJ das empresas imunes e isentas, no caso de receitas auferidas oriundas de atividades não relacionadas às atividades das empresas imunes e isentas.",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "CODIGO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (U180). C 4 - [U180] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CODIGO",
+          "description": "Código, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VALOR",
+          "description": "Valor C - - - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_TIPO_DIFERENTE_R",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|U180|12|IMPOSTO DE RENDA A PAGAR|10000,00| |U180|: Identificação do tipo do registro. |1|: Código da linha. |IMPOSTO DE RENDA A PAGAR|: Descrição da linha. |10000,00|: Valor da linha (R$ 10.000,00).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "U182": {
+      "block": "U",
+      "name": "Cálculo da Contribuição Social sobre o Lucro Líquido (CSLL) das Empresas Imunes e Isentas",
+      "manualPage": 413,
+      "purpose": "Este registro deve ser preenchido pelas:",
+      "hierarchy": "3",
+      "occurrence": "1:N",
+      "keyFields": "CODIGO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (U182). C 4 - [U182] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CODIGO",
+          "description": "Código, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C 6 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VALOR",
+          "description": "Valor C - - - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_TIPO_DIFERENTE_R",
+          "description": "Verifica se o campo está preenchido quando o tipo da linha é diferente de “R”. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|U182|1|Base de Cálculo da CSLL|10000,00| |U182|: Identificação do tipo do registro. |1|: Código da linha. |Base de Cálculo da CSLL|: Descrição da linha. |10000,00|: Valor da linha (R$ 10.000,00).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "U990": {
+      "block": "U",
+      "name": "Encerramento do Bloco U",
+      "manualPage": 415,
+      "purpose": "O Manual do Leiaute 12 identifica este registro como “Encerramento do Bloco U” no Bloco U; a ocorrência, os campos e as validações abaixo reproduzem a seção oficial do registro.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (U990). C 4 - [U990] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "QTD_LIN",
+          "description": "Quantidade total de registros do Bloco U. N - - - Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": [],
+      "example": "|U990|2000| |U990|: Identificação do tipo do registro. |2000|: A quantidade total de registros do Bloco U é 2.000 (dois mil registros).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    }
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "records": {
+    "9001": {
+      "block": "9",
+      "name": "Abertura do Bloco 9",
+      "manualPage": 229,
+      "purpose": "O registro 9001 abre o bloco 9 e indica se há ou não há dados informados no bloco.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “9001”. C 004 - “9001” Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "IND_DAD",
+          "description": "Indicador de movimento: 0- Bloco com dados informados; 1- Bloco sem dados informados. N 001 - [0,1] Sim -",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OCORRENCIA_UNITARIA_ARQ",
+          "description": "Verifica  se  o  registro  ocorreu  apenas  uma  vez  por  arquivo, considerando a chave “9001” (REG). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|9001|0| Campo 01 – Tipo de Registro: 9001 Campo 02 – Indicador de Movimento: 0 (bloco com dados informados)",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "9900": {
+      "block": "9",
+      "name": "Registros do Arquivo",
+      "manualPage": 230,
+      "purpose": "Este registro identifica a quantidade de registros, por tipo de registro, do arquivo.",
+      "hierarchy": "2",
+      "occurrence": "1:N",
+      "keyFields": "[REG_BLC]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “9900”. C 4 - “9900” Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "REG_BLC",
+          "description": "Registro que será totalizado no próximo campo. C 4 - Somente tipos de registro previstos para a escrituração contábil digital Sim -",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "QTD_REG_BLC",
+          "description": "Total de registros do tipo informado no campo anterior. N - - - Sim [REGRA_QTD_REG _BLC]",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_QTD_REG_BLC_OBRIGATORIO",
+          "description": "Verifica  se  todos  os  tipos  de  registros  existentes  no  arquivo foram totalizados no registro 9900. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_REG_BLC_DUPLICIDADE",
+          "description": "Verifica se o registro não é duplicado considerando a chave registro que será totalizado – “REG_BLC” (Campo 02). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_QTD_REG",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_QTD_REG_BLC",
+          "description": "Verifica se o número de linhas do arquivo, por tipo de registro, é igual ao valor informado no total de registros do tipo informado no campo registro que será totalizado – QTD_REG_BLC (Campo 03). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|9900|0150|10| Campo 01 – Tipo de Registro: 9900 Campo 02 – Registro que Será Totalizado no Próximo Campo: 0150 Campo 03 – Total de Registro do Tipo Informado no Campo Anterior: 10",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "9990": {
+      "block": "9",
+      "name": "Encerramento do Bloco 9",
+      "manualPage": 231,
+      "purpose": "O registro 9990 encerra o bloco 9 e indica o total de linhas do bloco 9. O registro 9990 também deve ser considerado no total de linhas do bloco 9.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “9990”. C 004 - \"9990\" Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "QTD_LIN_9",
+          "description": "Quantidade total de linhas do Bloco 9. N - - - Sim [REGRA_QRD_LIN_ BLOCO9]",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OCORRENCIA_UNITARIA_ARQ",
+          "description": "Verifica  se  o  registro  ocorreu  apenas  uma  vez  por  arquivo, considerando a chave “9990” (REG). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_QRD_LIN_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_QTD_LIN_BLOCO9",
+          "description": "Verifica se número de linhas do bloco 9 é igual à quantidade total de linhas do bloco 9 – QTD_LIN (Campo 02)."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|9990|100| Campo 01 – Tipo de Registro: 9990 Campo 02 – Quantidade Total de Linhas do Bloco 9: 100 (O bloco 9 tem um total de 100 linhas)",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "9999": {
+      "block": "9",
+      "name": "Encerramento do Arquivo Digital",
+      "manualPage": null,
+      "purpose": "O registro 9999 encerra o arquivo digital e indica o seu total de linhas. O registro 9999 também deve ser considerado no total de linhas do arquivo digital.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “9999”. C 004 - \"9999\" Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "QTD_LIN",
+          "description": "Quantidade total de linhas do arquivo digital. N - - - Sim [REGRA_QTD_LIN_ ARQUIVO]",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OCORRENCIA_UNITARIA_ARQ",
+          "description": "Verifica  se  o  registro  ocorreu  apenas  uma  vez  por  arquivo, considerando a chave “9999” (REG). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_QTD_LIN_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_QTD_LIN_ARQUIVO",
+          "description": "Verifica se número de linhas do arquivo digital é igual à quantidade total de linhas do arquivo digital – QTD_LIN (Campo 02)."
+        },
+        {
+          "code": "REGRA_HIERARQUIA_ARQUIVO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_ESTRUTURA_INVALIDA",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_REGISTRO_OBRIGATORIO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_REGISTRO_NAO_SE_APLICA",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CAMPO_INVALIDO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CAMPOS_ADICIONAIS",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_TAMANHO_CAMPO_INVALIDO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALORES_VALIDOS_INVALIDO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_TIPO_CAMPO_RAZAO_AUXIILIAR",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_TAMANHO_ARQUIVO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        }
+      ],
+      "relatedRecordCodes": ["I510", "0000"],
+      "example": "|9999|10000| Campo 01 – Tipo de Registro: 9999 Campo 02 – Quantidade Total de Linhas do Arquivo Digital: 10000 (O arquivo digital tem um total de 10.000 linhas)",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    }
+  }
+}

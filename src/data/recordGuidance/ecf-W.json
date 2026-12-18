@@ -1,0 +1,634 @@
+{
+  "records": {
+    "W001": {
+      "block": "W",
+      "name": "Abertura do Bloco W",
+      "manualPage": 429,
+      "purpose": "O Manual do Leiaute 12 identifica este registro como “Abertura do Bloco W” no Bloco W; a ocorrência, os campos e as validações abaixo reproduzem a seção oficial do registro.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (W001). C 4 - [W001] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "IND_DAD",
+          "description": "Indicador de movimento: 0 – Bloco com dados informados. 1 – Bloco sem dados informados. N 1 - [0;1] Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OCORRENCIA_UNITARIA_ARQ",
+          "description": "Verifica se registro ocorreu apenas uma vez por arquivo, considerando a chave “W001” (REG). Se a regra não for cumprida, a ECF gera um erro."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|W001|0| |W001|: Identificação do tipo do registro. |0|: Indica que o bloco possui dados informados.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "W100": {
+      "block": "W",
+      "name": "Informações sobre o Grupo Multinacional e a Entidade Declarante – Declaração País-a-País",
+      "manualPage": 430,
+      "purpose": "Este registro apresenta as informações sobre o grupo multinacional e a entidade declarante da Declaração País-a-País. Toda entidade residente no Brasil que seja integrante de um grupo multinacional deve preencher o registro.",
+      "hierarchy": "2",
+      "occurrence": "0:1",
+      "keyFields": "REG",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (W100). C 4 - [W100] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "NOME_MULTINACIONAL",
+          "description": "Nome do Grupo Multinacional: Deve ser identificado o nome do grupo multinacional o qual o contribuinte integra. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "IND_CONTROLADORA",
+          "description": "Identifica se a Entidade é a Controladora Final do Grupo Multinacional. A Entidade é controladora final do grupo multinacional, conforme definição estabelecida no artigo 2º, inciso VI, da Instrução Normativa RFB nº 1.681/2016.? S - Sim N – Não C 1 - [S;N] Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "NOME_CONTROLADORA",
+          "description": "Nome da Controladora Final. Observação: Caso a entidade não seja a controladora final do grupo multinacional do qual faz parte, deve identificar a entidade que possui essa posição, por meio do nome legal completo da entidade, incluindo a designação doméstica da forma legal, conforme indicado em seus documentos de constituição ou similares. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "JURISDICAO_CONTROLADORA",
+          "description": "Jurisdição de Residência para fins Tributários do Controlador Final, conforme tabela do Sped (Disponibilizada no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C 2 - - Sim  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 6,
+          "code": "TIN_CONTROLADORA",
+          "description": "Tax Identification Number (TIN): Número de identificação fiscal utilizado pela administração tributária da jurisdição de residência para fins tributários do controlador final do grupo multinacional. Caso não exista o número, o campo deve ser preenchido com a expressão \"NOTIN\". Se o controlador final for residente no Brasil, informar o CNPJ. Observação: Este campo não deve ser preenchido quando a declarante da ECF for a controladora final (W100.IND_CONTROLADORA = Sim). C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 7,
+          "code": "IND_ENTREGA",
+          "description": "Identifica a Entidade Responsável pela Entrega da Declaração País-a-País (entidade declarante). Entidade responsável pela entrega da Declaração País-a-País: 1 - Grupo multinacional dispensado da entrega da Declaração País-a-País. 2 - Controlador final do grupo multinacional. 3 - Própria entidade declarante da ECF, na condição de Entidade Substituta ou de Preenchimento Local 4 - Outra entidade, na condição de Entidade Substituta ou de Preenchimento Local N 1 - [1;2;3;4] Sim",
+          "required": true
+        },
+        {
+          "number": 8,
+          "code": "IND_MODALIDADE",
+          "description": "Identifica a Modalidade de entrega da Declaração País-a-País: 1 - Entidade substituta. 2 - Preenchimento Local. Se IND_ENTREGA = \"3\" e IND_MODALIDADE = \"1\", então a própria entidade declarante da ECF é responsável pela entrega da Declaração País-a- País na condição de Entidade Substituta. Se IND_ENTREGA = \"4\" e IND_MODALIDADE = \"1\", então outra entidade é responsável pela entrega da Declaração País-a-País na condição de Entidade Substituta. Se IND_ENTREGA = \"3\" e IND_MODALIDADE = \"2\", então a pr",
+          "required": false
+        },
+        {
+          "number": 9,
+          "code": "NOME_SUBSTITUTA",
+          "description": "Nome da Entidade Substituta/Entidade Local: Caso a entidade declarante da Declaração País-a-País seja outra entidade, na condição de Entidade Substituta (residente no Brasil ou no exterior) ou de Preenchimento Local, o contribuinte deve identificá-la por meio do nome legal completo da entidade, incluindo a designação doméstica da forma legal, conforme indicado em seus documentos de constituição ou similares. C - - - Não",
+          "required": false
+        },
+        {
+          "number": 10,
+          "code": "JURISDICAO_SUBSTITUTA",
+          "description": "Jurisdição de Residência para fins Tributários da Entidade Substituta/Entidade Local, conforme tabela do Sped (Disponibilizada no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). Observação: O contribuinte deve indicar o país de residência para fins tributários da entidade declarante, seja ela entidade substituta residente no Brasil ou no exterior, ou outra entidade na condição de preenchimento local. Neste último caso, a jurisdição a ser informada",
+          "required": false
+        },
+        {
+          "number": 11,
+          "code": "TIN_SUBSTITUTA",
+          "description": "Tax Identification Number (TIN): Número de identificação fiscal utilizado pela administração tributária da jurisdição de residência para fins tributários da entidade substituta do grupo multinacional ou da entidade integrante local. Caso não exista o número, o campo deve ser preenchido com a expressão \"NOTIN\". Se a entidade for residente no Brasil, informar o CNPJ. N 14 - - Não",
+          "required": false
+        },
+        {
+          "number": 12,
+          "code": "DT_INI",
+          "description": "Data de Início do Período Societário. Observação: A Declaração País-a-País deve cobrir o ano fiscal do controlador final do grupo multinacional. Dessa forma, caso o contribuinte seja a entidade declarante na condição de entidade substituta ou na forma de preenchimento local, hipóteses em que o controlador final do grupo é residente no exterior, o ano fiscal de declaração deve ser o período societário do controlador final, mesmo que não coincida com o período societário do próprio contribuinte.",
+          "required": null
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_W100_Y600",
+          "description": "Verifica,  quando  W100.IND_CONTROLADORA é igual a “S” (Sim) e quando Y600.PAIS é diferente de “Brasil” e Y600.IND_QUAIF.SOCIO é igual a “PJ”, se o somatório do Y600.PERC_CAP_TOT é menor que 50% e se o somatório de Y600.PERC_CAP_VOT é menor que 50%. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_W100_W250",
+          "description": "Verifica, quando W100.IND_ENTREGA é igual a “3” (Própria entidade declarante da ECF, na condição de Entidade Substituta ou de Preenchimento Local), se existe um registro X250.TIN igual ao W100.TIN_CONTROLADOR. Se a regra não for cumprida, a ECF gera um erro."
+        },
+        {
+          "code": "REGRA_HABILITA_IND_CONTROLADORA",
+          "description": "Caso 0000.SIT_ESPECIAL seja igual “0” (Normal – sem  ocorrência  de  situação especial ou evento), o campo W100.IND_CONTROLADORA é habilitado. Caso contrário, o campo W100.IND_CONTROLADORA é desabilitado."
+        },
+        {
+          "code": "REGRA_IND_CONTROLADORA_OBRIGATORIO",
+          "description": "Verifica, quando 0000.SIT_ESPECIAL é igual “0” (Normal – sem ocorrência de situação especial ou evento), se o campo W100.IND_CONTROLADORA está preenchido."
+        },
+        {
+          "code": "REGRA_IND_CONTROLADORA_NAO_PREENCHER",
+          "description": "Verifica, quando 0000.SIT_ESPECIAL é diferente de “0” (Normal – sem ocorrência de situação especial ou evento), se o campo W100.IND_CONTROLADORA não está preenchido. Habilita"
+        },
+        {
+          "code": "REGRA_HABILITA_CONTROLADORA_DIFERENTE",
+          "description": "Caso W100.IND_CONTROLADORA seja igual a “N” (Não), o campo W100.NOME_CONTROLADORA é habilitado. Caso contrário, o campo W100.NOME_CONTROLADORA é desabilitado."
+        },
+        {
+          "code": "REGRA_NOME_CONTROLADORA_OBRIGATORIO",
+          "description": "Verifica, quando W100.IND_CONTROLADORA é igual a “N” (Não), se o campo W100.NOME_CONTROLADORA está preenchido."
+        },
+        {
+          "code": "REGRA_NOME_CONTROLADORA_NAO_PREENCHER",
+          "description": "Verifica, quando W100.IND_CONTROLADORA é igual a “S” (Sim), se o campo W100.NOME_CONTROLADORA não está preenchido. Habilita"
+        },
+        {
+          "code": "REGRA_JURISDICAO_CONTROLADORA_OBRIGATORIO",
+          "description": "Verifica, quando W100.IND_CONTROLADORA é igual a “N” (Não), se o campo W100.JURISDICAO_CONTROLADORA está preenchido."
+        },
+        {
+          "code": "REGRA_JURISDICAO_CONTROLADORA_NAO_PREENCHER",
+          "description": "Verifica,  quando  W100.IND_CONTROLADORA  é  igual  a “S” (Sim), se o campo W100.JURISDICAO_CONTROLADORA não está preenchido."
+        },
+        {
+          "code": "REGRA_EXISTE_JURISDICAO_W200",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_EXISTE_TIN_JURISDICAO_W250",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_TIN_CONTROLADORA_OBRIGATORIO",
+          "description": "Verifica, quando W100.IND_CONTROLADORA é igual a “N” (Não), se o campo W100.TIN_CONTROLADORA está preenchido."
+        },
+        {
+          "code": "REGRA_TIN_CONTROLADORA_NAO_PREENCHER",
+          "description": "Verifica, quando W100.IND_CONTROLADORA é igual a “S” (Sim), se o campo W100.TIN_CONTROLADORA não está preenchido."
+        },
+        {
+          "code": "REGRA_VALIDA_TIN_CONTROLADORA",
+          "description": "Verifica, quando W100.JURISDICAO_CONTROLADORA for igual a “BR” (Brasil), se o campo W100.TIN_CONTROLADORA está preenchido com um CNPJ (aplica a REGRA_VALIDA_CNPJ: Verifica se o CNPJ informado é válido)."
+        },
+        {
+          "code": "REGRA_VALIDA_CNPJ",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CNPJ_BASICO_DIFERENTE_CONTROLADORA",
+          "description": "Verifica,   quando   W100.JURISDICAO_CONTROLADORA   for igual a “BR” (Brasil), se o campo W100.TIN_CONTROLADORA está preenchido com um CNPJ e se o CNPJ básico informado é diferente do CNPJ básico do declarante da ECF, informado em 0000.CNPJ. Habilita"
+        },
+        {
+          "code": "REGRA_IND_ENTREGA_OBRIGATORIO",
+          "description": "Verifica,   quando   W100.IND_CONTROLADORA   está   preenchido,   se   o   campo W100.IND_ENTREGA está preenchido."
+        },
+        {
+          "code": "REGRA_IND_ENTREGA_NAO_PREENCHER_SEM_ACORDO",
+          "description": "Verifica,  quando  W100.IND_ENTREGA  é  igual  a  “2” (Controladora final do grupo multinacional) e W100.JURISDICAO_CONTROLADORA é diferente de “Brasil”, se o país informado no campo W100.JURISDICAO_CONTROLADORA consta na tabela de Acordo de Autoridades Competentes (A jurisdição de residência tributária da controladora final do grupo multinacional deve possuir Acordo de Autoridades Competentes com o Brasil para intercâmbio da Declaração País-a-País)."
+        },
+        {
+          "code": "REGRA_IND_ENTREGA_NAO_PREENCHER_FALHA_SISTEMICA",
+          "description": "Verifica,  quando  W100.IND_ENTREGA  é  igual  a  “2” (Controladora final do grupo multinacional) e W100.JURISDICAO_CONTROLADORA é diferente de “Brasil”, se o país informado no campo W100.JURISDICAO_CONTROLADORA consta na tabela de Falha Sistêmica (A jurisdição de residência tributária da controladora final do grupo multinacional está enquadra na situação de falha sistêmica, conforme definido na IN RFB nº 1.681/2016)."
+        },
+        {
+          "code": "REGRA_IND_ENTREGA_JURISDICAO_BRASIL",
+          "description": "Verifica, quando W100.JURISDICAO_CONTROLADORA for igual a “BR” (Brasil), se o campo W100.IND_ENTREGA é igual a “1” (Grupo multinacional dispensado da entrega da Declaração País-a-País) ou “2” (Controladora do grupo multinacional)."
+        },
+        {
+          "code": "REGRA_IND_ENTREGA_IND_CONTROLADORA",
+          "description": "Verifica, quando W100.IND_CONTROLADORA for igual a “S” (Sim), se o campo W100.IND_ENTREGA é igual a “1” (Grupo multinacional dispensado da entrega da Declaração País-a-País) ou “2” (Controladora do grupo multinacional). Erro"
+        },
+        {
+          "code": "REGRA_HABILITA_IND_MODALIDADE",
+          "description": "Caso W100.IND_ENTREGA seja igual a “3” (Própria entidade declarante) ou “4” (Outra entidade), o campo W100.IND_MODALIDADE é habilitado. Caso contrário, o campo W100.IND_MODALIDADE é desabilitado."
+        },
+        {
+          "code": "REGRA_IND_MODALIDADE_OBRIGATORIO",
+          "description": "Verifica,  quando  W100.IND_ENTREGA  é  igual  a  “3”  (Própria  entidade declarante) ou “4” (Outra entidade), se o campo W100.IND_MODALIDADE está preenchido."
+        },
+        {
+          "code": "REGRA_IND_MODALIDADE_NAO_PREENCHER_DISPENSADO",
+          "description": "Verifica,  quando  W100.IND_ENTREGA  é  igual  a  “1” (Grupo multinacional dispensado da entrega da Declaração País-a-País) ou “2” (Controlador do grupo multinacional), se o campo W100.IND_MODALIDADE não está preenchido. Erro"
+        },
+        {
+          "code": "REGRA_HABILITA_NOME_SUBSTITUTA",
+          "description": "Caso  W100.IND_ENTREGA  seja  igual  a  “4”  (Outra  entidade),  o  campo W100.NOME_SUBSTITUTA é habilitado. Caso contrário, o campo W100.NOME_SUBSTITUTA é desabilitado."
+        },
+        {
+          "code": "REGRA_NOME_SUBSTITUTA_OBRIGATORIO",
+          "description": "Verifica, quando W100.IND_ENTREGA é igual a “4” (Outra entidade), se o campo W100.NOME_SUBSTITUTA está preenchido."
+        },
+        {
+          "code": "REGRA_NOME_SUBSTITUTA_NAO_PREENCHER",
+          "description": "Verifica, quando W100.IND_ENTREGA é diferente de “4” (Outra entidade), se o campo W100.NOME_SUBSTITUTA não está preenchido. Habilita"
+        },
+        {
+          "code": "REGRA_HABILITA_SUBSTITUTA",
+          "description": "Caso   W100.IND_ENTREGA   seja   igual   a   “4”   (Outra   entidade),   o   campo W100.JURISDICAO_SUBSTITUTA é habilitado. Caso contrário, o campo W100.JURISDICAO_SUBSTITUTA é desabilitado."
+        },
+        {
+          "code": "REGRA_JURISDICAO_SUBSTITUTA_OBRIGATORIA",
+          "description": "Verifica, quando W100.IND_ENTREGA é igual a “4” (Outra entidade), se o campo W100.JURISDICAO_SUBSTITUTA está preenchido."
+        },
+        {
+          "code": "REGRA_JURISDICAO_SUBSTITUTA_NAO_PREENCHER",
+          "description": "Verifica, quando W100.IND_ENTREGA é diferente de “4” (Outra entidade), se o campo W100.JURISIDICAO_SUBSTITUTA não está preenchido."
+        },
+        {
+          "code": "REGRA_JURISDICAO_SUBSTITUTA_LOCAL",
+          "description": "Verifica,  quando  W100.IND_ENTREGA  é  igual  a  “4”  (Outra  entidade)  e W100.IND_MODALIDADE é igual a “2” (Preenchimento local), se W100.JURISDICAO_SUBSTITUTA é igual a “Brasil”."
+        },
+        {
+          "code": "REGRA_JURISDICAO_SUBSTITUTA_NAO_PREENCHER_SEM_ACORDO",
+          "description": "Verifica, quando W100.IND_ENTREGA é igual a “4” (Outra entidade) e W100.IND_MODALIDADE é igual a “1” (Entidade substituta) e W100.JURISDICAO_SUBSTITUTA é diferente de “Brasil”, se o país informado no campo W100.JURISDICAO_SUBSTITUTA consta na tabela de Acordo de Autoridades Competentes (A jurisdição de residência para fins tributários da entidade substituta do grupo multinacional deve possuir Acordo de Autoridades Competentes com o Brasil para intercâmbio da Declaração País-a-País)."
+        },
+        {
+          "code": "REGRA_JURISDICAO_SUBSTITUTA_NAO_PREENCHER_FALHA_SISTEMICA",
+          "description": "Verifica, quando W100.IND_ENTREGA é igual a “4” (Outra entidade) e W100.IND_MODALIDADE é igual a “1” (Entidade substituta) e W100.JURISDICAO_SUBSTITUTA é diferente de “Brasil”, se o país informado no campo W100.JURISDICAO_SUBSTITUTA consta na tabela de Falha Sistêmica (A jurisdição de residência tributária da entidade substituta do grupo multinacional está enquadrada na situação de falha sistêmica, conforme definido na IN RFB nº 1.681/2016)."
+        },
+        {
+          "code": "REGRA_TIN_SUBSTITUTA_OBRIGATORIO",
+          "description": "Verifica,  quando  W100.IND_ENTREGA  é  igual  a  “4”  (Outra  entidade)  e W100.JURISDICAO_SUBSTITUTA é igual a “Brasil”, se o campo W100.TIN_SUBSTITUTA está preenchido."
+        },
+        {
+          "code": "REGRA_TIN_SUBSTITUTA_NAO_PREENCHER",
+          "description": "Verifica, quando W100.IND_ENTREGA é diferente de “4” (Outra entidade) ou W100.JURISDICAO_SUBSTITUTA é diferente de “Brasil”, se o campo W100.TIN_SUBSTITUTA não está preenchido."
+        },
+        {
+          "code": "REGRA_VALIDA_TIN_SUBSTITUTA",
+          "description": "Verifica, quando W100.JURISDICAO_SUBSTITUTA for igual a “BR” (Brasil), se o campo W100.TIN_SUBSTITUTA está preenchido com um CNPJ (aplica a REGRA_VALIDA_CNPJ: Verifica se o CNPJ informado é válido)."
+        },
+        {
+          "code": "REGRA_CNPJ_BASICO_DIFERENTE_SUBSTITUTA",
+          "description": "Verifica, quando W100.JURISDICAO_SUBSTITUTA for igual a “BR” (Brasil), se o campo W100.TIN_SUBSTITUTA está preenchido com um CNPJ e se o CNPJ básico informado é diferente do CNPJ básico do declarante da ECF, informado em 0000.CNPJ. Habilita"
+        },
+        {
+          "code": "REGRA_HABILITA_DATA_PAIS_A_PAIS",
+          "description": "Caso [W100.IND_CONTROLADORA seja igual a “S” (Sim) e W100.IND_ENTREGA seja igual a “2” (Controladora final do grupo multinacional)] ou [W100.IND_ENTREGA seja igual a “3” (Própria entidade declarante da ECF) e W100.IND_MODALIDADE esteja preenchido], o campo W100.DT_INI é habilitado."
+        },
+        {
+          "code": "REGRA_DATA_PAIS_A_PAIS_OBRIGATORIO",
+          "description": "Verifica,  quando  [W100.IND_CONTROLADORA  seja  igual  a  “S”  (Sim)  e W100.IND_ENTREGA seja igual a “2” (Controladora final do grupo multinacional)] ou [W100.IND_ENTREGA é igual a “3” (Própria entidade declarante da ECF) e W100.IND_MODALIDADE está preenchido], se o campo W100.DT_INI está preenchido."
+        },
+        {
+          "code": "REGRA_DATA_PAIS_A_PAIS_NAO_PREENCHER",
+          "description": "Verifica, quando [W100.IND_CONTROLADORA é igual a “N” (Não) ou W100.IND_ENTREGA é diferente de “2”] e [W100.IND_ENTREGA é diferente a “3” (Própria entidade declarante da ECF) ou W100.IND_MODALIDADE não está preenchido], se o campo W100.DT_INI não está preenchido."
+        },
+        {
+          "code": "REGRA_DATA_MENOR_UM_ANO",
+          "description": "Verifica se a diferença entre W100.DT_FIN e W100.DT_INI é menor ou igual a 366 dias (O período da Declaração País-a-País deve ser menor ou igual a 1 ano). Habilita"
+        },
+        {
+          "code": "REGRA_W100_DATA_MAIOR",
+          "description": "Verifica se W100.DT_FIN é maior ou igual a W100.DT_INI."
+        },
+        {
+          "code": "REGRA_W100_DATA_MENOR_IGUAL_ECF",
+          "description": "Verifica  se  W100.DT_FIN  é  maior  ou  igual  a  0000.DT_INI  e  menor  ou  igual  a 0000.DT_FIN."
+        }
+      ],
+      "relatedRecordCodes": ["W300", "W200", "W250"],
+      "example": "31/12/XXXX, enquanto que o ano fiscal do controlador final do grupo multinacional do qual faz parte, residente no exterior, vai de 01/10/XXXX a 30/09/XXXX. Nesse caso, o período que deve ser abrangido pela Declaração País-a-País, e que deve ser devidamente informado neste campo e no campo 13, é o ano fiscal do controlador final, ou seja, 01/10/XXXX a 30/09/XXXX. N 8 - - Não",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "W200": {
+      "block": "W",
+      "name": "Declaração País-a-País",
+      "manualPage": 442,
+      "purpose": "Este registro apresenta as informações da Declaração País-a-País.",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "JURISDICAO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (W200). C 4 - [W200] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "JURISDICAO",
+          "description": "Jurisdição de Residência para fins Tributários, conforme tabela do Sped (Disponibilizada no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). A entidade declarante deve listar todas as jurisdições nas quais entidades integrantes do grupo multinacional são residentes para fins tributários e aquelas em que opera por meio de um estabelecimento permanente (ou seja, todas as jurisdições nas quais o grupo multinacional opera). Para cada uma dessas jurisdi",
+          "required": false
+        },
+        {
+          "number": 3,
+          "code": "VL_REC_NAO_REL_EST",
+          "description": "Receitas Provenientes de Partes Não Relacionadas em Moeda Estrangeira (identificada no campo W100.TIP_MOEDA): O contribuinte deve informar a soma das receitas, em moeda estrangeira, de todas as entidades integrantes do grupo multinacional presentes na jurisdição tributária em questão que tenham sido geradas de transações com partes não relacionadas. Observação: Esse campo deve ser preenchido somente se W100.TIP_MOEDA for diferente de Real. N 19 0 - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VL_REC_NAO_REL",
+          "description": "Receitas Provenientes de Partes Não Relacionadas: O contribuinte deve informar a soma das receitas, em reais, de todas as entidades integrantes do grupo multinacional presentes na jurisdição tributária em questão que tenham sido geradas de transações com partes não relacionadas. Observação: Caso o campo W200.VL_REC_NAO_REL_EST seja informado, este campo será calculado pelo sistema, utilizando como base para conversão tabela do Banco Central para a data de 31 de dezembro do ano da Declaração. N 1",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "VL_REC_REL_EST",
+          "description": "Receitas Provenientes de Partes Relacionadas em Moeda Estrangeira (identificada no campo W100.TIP_MOEDA): O contribuinte deve informar a soma das receitas, em moeda estrangeira, de todas as entidades integrantes do grupo multinacional presentes na jurisdição tributária em questão que tenham sido geradas de transações com partes relacionadas. Observação: Esse campo deve ser preenchido somente se W100.TIP_MOEDA for diferente de Real. N 19 0 - Não",
+          "required": false
+        },
+        {
+          "number": 6,
+          "code": "VL_REC_REL",
+          "description": "Receitas Provenientes de Partes Relacionadas: O contribuinte deve informar a soma das receitas, em reais, de todas as entidades integrantes do grupo multinacional presentes na jurisdição tributária em questão que tenham sido geradas de transações com partes relacionadas. Observação: Caso o campo W200.VL_REC_REL_EST seja informado, este campo será calculado pelo sistema, utilizando como base para conversão tabela do Banco Central para a data de 31 de dezembro do ano da Declaração. N 19 0 - Sim",
+          "required": true
+        },
+        {
+          "number": 7,
+          "code": "VL_REC_TOTAL_EST",
+          "description": "Receita Total em Moeda Estrangeira (identificada no campo W100.TIP_MOEDA): Soma das receitas provenientes de partes não relacionadas e das receitas provenientes de partes relacionadas, caso tenham sido informadas em moeda estrangeira. Este campo será calculado pelo sistema (W200.VL_REC_NAO_REL_EST + W200.VL_REC_REL_EST). N 19 0 - Não",
+          "required": false
+        },
+        {
+          "number": 8,
+          "code": "VL_REC_TOTAL",
+          "description": "Receita Total: Soma das receitas provenientes de partes não relacionadas e das receitas provenientes de partes relacionadas, caso tenham sido informadas em reais. Este campo será calculado pelo sistema (W200.VL_REC_NAO_REL + W200.VL_REC_REL). N 19 0 - Sim",
+          "required": true
+        },
+        {
+          "number": 9,
+          "code": "VL_LUC_PREJ_ANTES_IR_EST",
+          "description": "Lucro ou Prejuízo Antes do IR em Moeda Estrangeira (identificada no campo W100.TIP_MOEDA): Deve ser reportada a soma do lucro (ou prejuízo) antes do imposto de renda, em moeda estrangeira, de todas as entidades integrantes do grupo multinacional presentes na jurisdição em questão. O lucro (ou prejuízo) antes do imposto de renda deve incluir todas as receitas e despesas extraordinárias. Observação: Esse campo deve ser preenchido somente se W100.TIP_MOEDA for diferente de Real. NS 19 0 - Não",
+          "required": false
+        },
+        {
+          "number": 10,
+          "code": "VL_LUC_PREJ_ANTES_IR",
+          "description": "Lucro ou Prejuízo Antes do IR: Deve ser reportada a soma do lucro (ou prejuízo) antes do imposto de renda, em reais, de todas as entidades integrantes do grupo multinacional presentes na jurisdição em questão. O lucro (ou prejuízo) antes do imposto de renda deve incluir todas as receitas e despesas extraordinárias. Observação: Caso o campo W200.VL_LUC_PREJ_ANTES_IR_EST seja informado, este campo será calculado pelo sistema, utilizando como base para conversão tabela do Banco Central para a data",
+          "required": true
+        },
+        {
+          "number": 11,
+          "code": "VL_IR_PAGO_EST",
+          "description": "Imposto de Renda Pago, em moeda estrangeira (identificada no campo W100.TIP_MOEDA): deve ser informado o montante total de imposto de renda efetivamente pago, em moeda estrangeira, durante o ano fiscal de declaração por todas as entidades integrantes do grupo multinacional presentes na jurisdição reportada. Nesse montante devem ser incluídos impostos pagos por uma entidade integrante a sua própria jurisdição de residência para fins tributários e para todas as outras jurisdições. Também estão inc",
+          "required": null
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_HABILITA_MOEDA_ESTRANGEIRA",
+          "description": "Caso   W100.TIP_MOEDA   seja   diferente   de   “Reais”,   o   campo W200.VL_REC_NAO_REL_EST deve ser habilitado. Caso contrário, o campo W200.VL_REC_NAO_REL_EST é desabilitado."
+        },
+        {
+          "code": "REGRA_VALOR_ESTRANGEIRO_OBRIGATORIO",
+          "description": "Verifica, quando W100.TIP_MOEDA é diferente de “Reais”, se o campo W200.VL_REC_NAO_REL_EST está preenchido."
+        },
+        {
+          "code": "REGRA_VALOR_ESTRANGEIRO_NAO_PREENCHER",
+          "description": "Verifica,  quando  W100.TIP_MOEDA  é  igual  a  “Reais”,  se  o  campo W200.VL_REC_NAO_REL_EST não está preenchido. Habilita"
+        },
+        {
+          "code": "REGRA_HABILITA_REAL",
+          "description": "Caso W100.TIP_MOEDA seja igual a “Reais”, o campo W200.VL_REC_NAO_REL deve ser habilitado. Caso contrário, o campo W200.VL_REC_NAO_REL é desabilitado, pois é calculado automaticamente pelo sistema."
+        },
+        {
+          "code": "REGRA_CALCULA_REAL_CNA",
+          "description": "Caso   o   campo   W100.TIP.MOEDA   seja   diferente   de   “Reais”,   o   campo W200.VL_REC_NAO_REL será igual ao resultado da multiplicação do campo W200.VL_REC_NAO_REL_EST pela taxa de câmbio para real em 31/12/ano da escrituração, conforme tabela do Sped (Disponibilizada no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). Habilita"
+        },
+        {
+          "code": "REGRA_VL_REC_TOTAL_EST_CNA",
+          "description": "Verifica  se  o  campo  W200.VL_REC_TOTAL_EST  é  igual  ao  somatório  dos  campos W200.VL_REC_NAO_REL_EST e W200.VL_REC_REL_EST."
+        },
+        {
+          "code": "REGRA_VL_REC_TOTAL_CNA",
+          "description": "Verifica    se    o    campo    W200.VL_REC_TOTAL    é    igual    ao    somatório    dos    campos W200.VL_REC_NAO_REL e W200.VL_REC_REL. Erro 9 VL_LUC_PREJ_ANTES_IR_ES T"
+        }
+      ],
+      "relatedRecordCodes": ["W300"],
+      "example": "Todas as informações em valores devem ser fornecidas em unidades inteiras, ou seja, sem decimais, e os valores negativos devem ser identificados por sinal negativo. Exemplo: R$ -1000.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "W250": {
+      "block": "W",
+      "name": "Declaração País-a-País – Entidades Integrantes",
+      "manualPage": 453,
+      "purpose": "Neste registro deve ser apresenta a identificação de todas as entidades integrantes do grupo multinacional (incluindo a própria entidade declarante da DPP), por jurisdição (conforme as jurisdições indicadas no Registro W200 e a situação de entidades sem jurisdição de residência), e das atividades econômicas por elas desempenhadas.",
+      "hierarchy": "4",
+      "occurrence": "1:N",
+      "keyFields": "",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (W250). C 4 - [W250] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "JUR_DIFERENTE",
+          "description": "Jurisdição Tributária de Organização ou Incorporação, se diferente da jurisdição de residência para fins tributários, conforme tabela do Sped (Disponibilizada no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas): A entidade declarante deve informar a jurisdição sob cuja legislação a entidade integrante do grupo multinacional está estabelecida, se diferente da jurisdição de residência para fins tributários. C 2 - - Não",
+          "required": false
+        },
+        {
+          "number": 3,
+          "code": "NOME",
+          "description": "Nome/Razão Social da Entidade Integrante: Nome legal completo da entidade, incluindo a designação doméstica da forma legal, conforme indicado em seus documentos de constituição ou similares. Caso a entidade seja um estabelecimento permanente, deverá ser reportada com referência à jurisdição onde está situada, e seu nome deve ser seguido por (P.E.), designação que significa, em inglês, “Permanent Establishment” (Estabelecimento Permanente). Além disso, deve ser indicada a entidade legal ao qual o",
+          "required": null
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DECLARANTE_INTEGRANTE_PAIS_A_PAIS",
+          "description": "Deve existir, pelo menos, um registro W250, com as oito primeiras posições do campo W250.TIN igual às oito primeiras posições do campo 0000.CNPJ."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_CAMPOS_W250",
+          "description": "Pelo menos um dos campos 13 a 26 deve estar preenchido com o \"S\". Se a regra não for cumprida, o sistema gera um erro."
+        },
+        {
+          "code": "REGRA_TIN_UNICO",
+          "description": "Verifica se existe somente um registro W250 com o TIN informado em W250.TIN. A regra não é executada caso W250.TIN seja igual a “NOTIN”. Erro"
+        },
+        {
+          "code": "REGRA_VALIDA_TIN",
+          "description": "Verifica, quando W250.JURISDICAO_TIN for igual a “BR” (Brasil), se o campo W250.TIN está preenchido com um CNPJ (aplica a REGRA_VALIDA_CNPJ: Verifica se o CNPJ informado é válido). Erro 5 JURISDICAO_TIN"
+        },
+        {
+          "code": "REGRA_VALIDA_CNPJ",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_HABILITA_JURISDICAO_TIN",
+          "description": "Caso W250.TIN seja diferente de “NOTIN”, o campo W250.JURISDICAO_TIN deve ser habilitado. Caso contrário, o campo W250.JURISDICAO_TIN é desabilitado."
+        },
+        {
+          "code": "REGRA_JURISDICAO_TIN_OBRIGATORIO",
+          "description": "Verifica,  quando  W250.TIN  é  diferente  de  “NOTIN”,  se  o  campo W250.JURISDICAO_TIN está preenchido ou quando for igual a “NOTIN” e W100.IND_CONTROLADORA é igual a “N” e o campo W100.TIN_CONTROLADORA igual a “NOTIN”."
+        },
+        {
+          "code": "REGRA_JURISDICAO_TIN_NAO_PREENCHER",
+          "description": "Verifica,  quando  W250.TIN  é  igual  a  “NOTIN”,  se  o  campo W250.JURISDICAO_TIN não está preenchido, o campo W100.IND_CONTROLADORA é diferente “N” e o campo W100.TIN_CONTROLADORA diferente de “NOTIN”. Habilita"
+        },
+        {
+          "code": "REGRA_HABILITA_JURISDICAO_NI",
+          "description": "Caso  W250.NI  esteja  preenchido,  o  campo  W250.JURISDICAO_NI  deve  ser  habilitado. Caso contrário, o campo W250.JURISDICAO_NI é desabilitado."
+        },
+        {
+          "code": "REGRA_JURISDICAO_IN_NAO_PREENCHER",
+          "description": "Verifica,     quando     W250.NI     não     está     preenchido,     se     o     campo W250.JURISDICAO_NI não está preenchido. Habilita"
+        },
+        {
+          "code": "REGRA_HABILITA_TIPO_NI",
+          "description": "Caso  W250.IN  esteja  preenchido,  o  campo  W250.TIPO_NI  deve  ser  habilitado.  Caso  contrário,  o campo W250.TIPO_NI é desabilitado."
+        },
+        {
+          "code": "REGRA_TIPO_NI_OBRIGATORIO",
+          "description": "Verifica, quando W250.NI está preenchido, se o campo W250.TIPO_NI está preenchido."
+        },
+        {
+          "code": "REGRA_TIPO_NI_NAO_PREENCHER",
+          "description": "Verifica,  quando  W250.NI  não  está  preenchido,  se  o  campo  W250.TIPO_NI  não  está preenchido. Habilita"
+        },
+        {
+          "code": "REGRA_HABILITA_DESC_OUTROS",
+          "description": "Caso  W250.ATIV_13 seja igual a “S” (Sim), o campo W250.DESC_OUTROS deve ser habilitado. Caso contrário, o campo W250.DESC_OUTROS é desabilitado."
+        },
+        {
+          "code": "REGRA_DESC_OUTROS_OBRIGATORIO",
+          "description": "Verifica,  quando  W250.ATIV_13  é  igual  a  “S”  (Sim),  se  o  campo W250.DESC_OUTROS está preenchido."
+        },
+        {
+          "code": "REGRA_DESC_OUTROS_NAO_PREENCHER",
+          "description": "Verifica,  quando  W250.ATIV_13  é  igual  a  “N”  (Não),  se  o  campo W250.DESC_OUTROS não está preenchido. Habilita"
+        }
+      ],
+      "relatedRecordCodes": ["W200"],
+      "example": "C - - - Sim",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "W300": {
+      "block": "W",
+      "name": "Observações Adicionais – Declaração País-a-País",
+      "manualPage": 459,
+      "purpose": "Registro de utilização opcional pela entidade declarante, caso considere necessário fornecer esclarecimentos adicionais a respeito das informações reportadas na Declaração País-a-País (desde que não sejam referentes especificamente a uma entidade integrante do grupo, caso em que deve ser utilizado o campo 27 do Registro W250 relacionado à entidade em questão).",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (W300). C 4 - [W300] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "JURISDICAO",
+          "description": "Indicação da jurisdição tributária a que se referem as observações adicionais. Código do país, conforme tabela do Sped (Disponibilizada no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Não",
+          "required": false
+        },
+        {
+          "number": 3,
+          "code": "IND_REC_NAO_REL",
+          "description": "O campo \"Receitas Provenientes de Partes Não Relacionadas\" (W200.VL_REC_NAO_REL) é tratado nestas observações adicionais? S - Sim N - Não C 1 - [S; N] Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "IND_REC_REL",
+          "description": "O campo \"Receitas Provenientes de Partes Relacionadas\" (W200.VL_REC_REL) é tratado nestas observações adicionais? S - Sim N - Não C 1 - [S; N] Não  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 5,
+          "code": "IND_REC_TOTAL",
+          "description": "O campo \"Receita Total\" (W200.VL_REC_TOTAL) é tratado nestas observações adicionais? S - Sim N - Não C 1 - [S; N] Não",
+          "required": false
+        },
+        {
+          "number": 6,
+          "code": "IND_LUC_PREJ_ANTES_IR",
+          "description": "O campo \"Lucro ou Prejuízo antes do IR\" (W200.VL_LUC_PREJ_ANTES_IR) é tratado nestas observações adicionais? S - Sim N - Não C 1 - [S; N] Não",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "IND_IR_PAGO",
+          "description": "O campo \"Imposto de Renda Pago\" (W200.VL_IR_PAGO) é tratado nestas observações adicionais? S - Sim N - Não C 1 - [S; N] Não",
+          "required": false
+        },
+        {
+          "number": 8,
+          "code": "IND_IR_DEVIDO",
+          "description": "O campo \"Imposto de Renda Devido\" (W200.VL_IR_DEVIDO) é tratado nestas observações adicionais? S - Sim N - Não C 1 - [S; N] Não",
+          "required": false
+        },
+        {
+          "number": 9,
+          "code": "IND_CAP_SOC",
+          "description": "O campo \"Capital Social\" (W200.VL_CAP_SOC) é tratado nestas observações adicionais? S - Sim N - Não C 1 - [S; N] Não",
+          "required": false
+        },
+        {
+          "number": 10,
+          "code": "IND_LUC_ACUM",
+          "description": "O campo \"Lucros Acumulados\" (W200.VL_LUC_ACUM) é tratado nestas observações adicionais? S - Sim N - Não C 1 - [S; N] Não",
+          "required": false
+        },
+        {
+          "number": 11,
+          "code": "IND_ATIV_TANG",
+          "description": "O campo \"Ativos Tangíveis\" (W200.VL_ATIV_TANG) é tratado nestas observações adicionais? S - Sim N - Não C 1 - [S; N] Não",
+          "required": false
+        },
+        {
+          "number": 12,
+          "code": "IND_NUM_EMP",
+          "description": "O campo \"Número de Empregados\" (W200.NUM_EMP) é tratado nestas observações adicionais? S - Sim N - Não C 1 - [S; N] Não 13 OBSERVAÇÃO Observações. C 4000 - - Sim",
+          "required": true
+        },
+        {
+          "number": 14,
+          "code": "FIM_OBSERVACAO",
+          "description": "Indicador de fim das observações. Texto fixo contendo “W300FIM”. C 7 - [W300FIM] sim  ",
+          "required": null
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": ["W250"],
+      "example": "|W300|105|S|N|N|N|N|N|N|N|N|N|OBSERVAÇÕES|W300FIM| |W300|: Identificação do tipo do registro. |105|: País. |S|: O campo “Receitas Provenientes de Partes Não Relacionadas” é tratado nas observações adicionais? (S = Sim). |N|: O campo “Receitas Provenientes de Parte Relacionadas” é tratado nas observações adicionais? (N = Não). |N|: O campo “Receita Total” é tratado nas observações adicionais? (N = Não). |N|: O campo “Lucros ou Prejuízos Antes do IR” é tratado nas observações adicionais? (N = Não). |N|: O campo “Imposto de Renda Pago” é tratado nas observações adicionais? (N = Não).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "W990": {
+      "block": "W",
+      "name": "Encerramento do Bloco W",
+      "manualPage": 462,
+      "purpose": "O Manual do Leiaute 12 identifica este registro como “Encerramento do Bloco W” no Bloco W; a ocorrência, os campos e as validações abaixo reproduzem a seção oficial do registro.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (W990). C 4 - [W990] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "QTD_LIN",
+          "description": "Quantidade total de registros do Bloco W. N - - - Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": [],
+      "example": "|W990|200| |W990|: Identificação do tipo do registro. |200|: A quantidade total de registros do Bloco W é 200 (duzentos registros).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    }
+  }
+}

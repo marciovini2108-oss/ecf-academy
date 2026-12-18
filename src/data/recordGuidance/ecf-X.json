@@ -1,0 +1,2203 @@
+{
+  "records": {
+    "X001": {
+      "block": "X",
+      "name": "Abertura do Bloco X",
+      "manualPage": 463,
+      "purpose": "O Manual do Leiaute 12 identifica este registro como “Abertura do Bloco X” no Bloco X; a ocorrência, os campos e as validações abaixo reproduzem a seção oficial do registro.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (X001). C 4 - [X001] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "IND_DAD",
+          "description": "Indicador de movimento: 0 – Bloco com dados informados. 1 – Bloco sem dados informados. N 1 - [0;1] Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OCORRENCIA_UNITARIA_ARQ",
+          "description": "Verifica se registro ocorreu apenas uma vez por arquivo, considerando a chave “X001” (REG). Se a regra não for cumprida, a ECF gera um erro."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|X001|0| |X001|: Identificação do tipo do registro. |0|: Indica que o bloco possui dados informados.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X280": {
+      "block": "X",
+      "name": "Atividades Incentivadas – PJ em Geral",
+      "manualPage": 464,
+      "purpose": "Este registro deve ser preenchido somente pelas pessoas jurídicas que, de acordo com a legislação vigente, tenham direito à isenção ou redução do imposto de renda, reconhecido pelo órgão competente, em virtude do exercício de atividades incentivadas.",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (X280). C 4 - [X280] Sim  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 2,
+          "code": "IND_ATIV",
+          "description": "Benefício fiscal: 00 – Não preenchido 01 – Isenção 02 – Redução de 100% 03 – Redução de 75% 04 – Redução de 70% 05 – Redução de 50% 06 – Redução de 33,33% 07 – Redução de 25% 08 – Redução de 12,5% 09 – Redução por Reinvestimento 10 – PERSE (Lei nº 14.148/21 e Instrução Normativa RFB nº 2.114/22) 99 – Subvenção para Investimento Selecionar no campo Benefício Fiscal o tipo de benefício (isenção ou redução do IRPJ) em relação a cada projeto aprovado no órgão competente, conforme lista disponível na",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_ISENCAO_AM_NE_REAL",
+          "description": "Verifica, quando 0010.FORMA_TRIB é igual “1” (Lucro Real) ou “2” (Lucro Real/Arbitrado), se o somatório de X280.VL_INCENTIVO, quando X280.IND_ATIV é igual “01” (Isenção) e X280.IND_CONCEDENTE é igual a “AM” (Sudam) ou “NE” (Sudene), é igual ao somatório de N610(10) com N610(15), considerando os períodos “A00”, “T01”, “T02”, “T03” e “T04” (N030.PER_APUR). Se a regra não for cumprida, a ECF gera um erro."
+        },
+        {
+          "code": "REGRA_ISENCAO_OU_REAL",
+          "description": "Verifica,  quando  0010.FORMA_TRIB  é  igual  “1”  (Lucro  Real)  ou  “2”  (Lucro  Real/Arbitrado),  se  o  somatório  de  X280.VL_INCENTIVO, quando X280.IND_ATIV é igual “01” (Isenção) e X280.IND_CONCEDENTE é igual a “OU” (Outros), é igual ao somatório de N610(5), N610(20), N610(25), N610(30), N610(35) e N610(40), considerando os períodos “A00”, “T01”, “T02”, “T03” e “T04” (N030.PER_APUR). Se a regra não for cumprida, a ECF gera um erro."
+        },
+        {
+          "code": "REGRA_ISENCAO_MISTA",
+          "description": "Verifica, quando 0010.FORMA_TRIB é igual “3” (Lucro Presumido/Real) ou “4” (Lucro Presumido/Real/Arbitrado), se o somatório de X280.VL_INCENTIVO, quando X280.IND_ATIV é igual “01” (Isenção), é igual ao somatório de N610(5), N610(20), N610(25), N610(30), N610(35) e N610(40), considerando os períodos “A00”, “T01”, “T02”, “T03” e “T04” (N030.PER_APUR), com o somatório de P230(6), considerando os períodos “T01”, “T02”, “T03” e “T04” (P030.PER_APUR). Se a regra não for cumprida, a ECF gera um erro."
+        },
+        {
+          "code": "REGRA_RECEITA_ISENCAO",
+          "description": "Verifica se o somatório de X280.REC_LIQ_INCENTIVO, quando X280.IND_ATIV é igual “01” (Isenção), é igual ao somatório de N600(2), N600(3), N600(4), N600(5), N600(6), N600(7), N600(8) e N600(9), considerando os períodos “A00”, “T01”, “T02”, “T03” e “T04” (N030.PER_APUR), com o somatório de P130(2), P130(3), P130(4) e P130(5), considerando os períodos “T01”, “T02”, “T03” e “T04” (P030.PER_APUR). Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_RECEITA_REDUCOES",
+          "description": "Verifica se o somatório de X280.REC_LIQ_INCENTIVO, quando X280.IND_ATIV é diferente “01” (Isenção), é igual ao somatório de N600(10), N600(11), N600(12), N600(13), N600(14), N600(15), N600(16) e N600(17)., considerando os períodos “A00”, “T01”, “T02”, “T03” e “T04” (N030.PER_APUR), com o somatório de P130(11), P130(12), P130(13), P130(14), P130(20), P130(21), P130(22), P130(23), P130(29), P130(30), P130(31), P130(32), P130(38), P130(39), P130(40), P130(41), P130(47), P130(48), P130(49), P130(50), P130(56), P130(57), P130(58), P130(59), P130(65), P130(66), P130(67), P130(68), P130(74), P130(75), P130(76), P130(77), considerando os períodos “T0"
+        },
+        {
+          "code": "REGRA_REDUCAO_100",
+          "description": "Verifica se o somatório de X280. VL_INCENTIVO, quando X280.IND_ATIV é igual “02” (Redução de 100%), é igual ao somatório de N610(45), considerando os períodos “A00”, “T01”, “T02”, “T03” e “T04” (N030.PER_APUR). Se a regra não for cumprida, a ECF gera um erro."
+        },
+        {
+          "code": "REGRA_REDUCAO_75",
+          "description": "Verifica se o somatório de X280. VL_INCENTIVO, quando X280.IND_ATIV é igual “03” (Redução de 75%), é igual ao somatório de N610(50), considerando os períodos “A00”, “T01”, “T02”, “T03” e “T04” (N030.PER_APUR), com o somatório de P230(11), considerando os períodos “T01”, “T02”, “T03” e “T04” (P030.PER_APUR). Se a regra não for cumprida, a ECF gera um erro."
+        },
+        {
+          "code": "REGRA_REDUCAO_70",
+          "description": "Verifica  se  o somatório de  X280.VL_INCENTIVO, quando X280.IND_ATIV é igual “04” (Redução de 70%), é igual ao somatório de  N610(55), considerando os períodos “A00”, “T01”, “T02”, “T03” e “T04” (N030.PER_APUR), com o somatório de P230(16), considerando os períodos “T01”, “T02”, “T03” e “T04” (P030.PER_APUR). Se a regra não for cumprida, a ECF gera um erro."
+        },
+        {
+          "code": "REGRA_REDUCAO_50",
+          "description": "Verifica  se  o somatório de  X280.VL_INCENTIVO, quando X280.IND_ATIV é igual “05” (Redução de 50%), é igual ao somatório de N610(60), considerando os períodos “A00”, “T01”, “T02”, “T03” e “T04” (N030.PER_APUR), com o somatório de P230(21), considerando os períodos “T01”, “T02”, “T03” e “T04” (P030.PER_APUR). Se a regra não for cumprida, a ECF gera um erro."
+        },
+        {
+          "code": "REGRA_REDUCAO_33",
+          "description": "Verifica se o somatório de X280. VL_INCENTIVO, quando X280.IND_ATIV é igual “06” (Redução de 33,33%), é igual ao somatório de N610(65), considerando os períodos “A00”, “T01”, “T02”, “T03” e “T04” (N030.PER_APUR), com o somatório de P230(26), considerando os períodos “T01”, “T02”, “T03” e “T04” (P030.PER_APUR). Se a regra não for cumprida, a ECF gera um erro."
+        },
+        {
+          "code": "REGRA_REDUCAO_25",
+          "description": "Verifica  se  o somatório de  X280.VL_INCENTIVO, quando X280.IND_ATIV é igual “07” (Redução de 25%), é igual ao somatório de N610(70), considerando os períodos “A00”, “T01”, “T02”, “T03” e “T04” (N030.PER_APUR), com o somatório de P230(31), considerando os períodos “T01”, “T02”, “T03” e “T04” (P030.PER_APUR). Se a regra não for cumprida, a ECF gera um erro."
+        },
+        {
+          "code": "REGRA_REDUCAO_12",
+          "description": "Verifica se o somatório de X280.VL_INCENTIVO, quando X280.IND_ATIV é igual “08” (Redução de 12,5%), é igual ao somatório de N610(75), considerando os períodos “A00”, “T01”, “T02”, “T03” e “T04” (N030.PER_APUR), com o somatório de P230(36), considerando os períodos “T01”, “T02”, “T03” e “T04” (P030.PER_APUR). Se a regra não for cumprida, a ECF gera um erro."
+        },
+        {
+          "code": "REGRA_REDUCAO_REINVESTIMENTO",
+          "description": "Verifica se o somatório de X280.VL_INCENTIVO, quando X280.IND_ATIV é igual “09” (Redução por Reinvestimento), é igual ao somatório de N610(77), considerando os períodos “A00”, “T01”, “T02”, “T03” e “T04” (N030.PER_APUR), com o somatório de P230(38), considerando os períodos “T01”, “T02”, “T03” e “T04” (P030.PER_APUR). Se a regra não for cumprida, a ECF gera um erro."
+        },
+        {
+          "code": "REGRA_ISENCAO_REDUCAO",
+          "description": "Verifica, quando 0020.IND_LUC_EXP é igual a “S” (Sim) ou 0020.IND_RED_ISEN é igual a “S” (Sim), se existe X280.IND_ATIV igual a “01”, “02”, “03”, “04”, “05”, “06”, “07” ou “08” e o somatório de N630(17) com P300(8) é maior que zero. Se a regra não for cumprida, a ECF gera um erro."
+        },
+        {
+          "code": "REGRA_ISENCAO_PRESUMIDO",
+          "description": "Verifica, quando 0010.FORMA_TRIB é igual “5” (Lucro Presumido) ou “7” (Lucro Presumido/Arbitrado), se  o somatório de  X280.VL_INCENTIVO, quando X280.IND_ATIV é igual “01” (Isenção), é igual ao somatório de P230(6), considerando os períodos “T01”, “T02”, “T03” e “T04” (P030.PER_APUR). Se a regra não for cumprida, a ECF gera um erro."
+        },
+        {
+          "code": "REGRA_IND_CONCEDENTE",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_IND_PROJ_ACEITO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_MENOR_IGUAL_DT_FIN",
+          "description": "Verifica se X280.VIG_INI é menor ou igual a 0000.DT_FIN. Erro"
+        },
+        {
+          "code": "REGRA_MAIOR_IGUAL_DT_INI",
+          "description": "Verifica se X280.VIG_FIM é maior ou igual a 0000.DT_INI."
+        },
+        {
+          "code": "REGRA_MAIOR_IGUAL_VIG_INI",
+          "description": "Verifica se X280.VIG_FIM é maior ou igual a X280.VIG_INI. Erro"
+        },
+        {
+          "code": "REGRA_VALIDA_CNPJ",
+          "description": "Verifica se o CNPJ informado em X280.CNPJ_INCENTIVO é válido."
+        },
+        {
+          "code": "REGRA_VALIDA_CNPJ_MATRIZ",
+          "description": "Verifica  se  os  8  (oito)  primeiros dígitos  do  campo  X280.CNPJ_INCENTIVO  são  iguais  aos  8  primeiros dígitos do campo 0000.CNPJ. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|X280|01|AM|01|11111111112014|01012021|31122026|11111111000191|22222222|100000,00|100000,00| |X280|: Identificação do tipo do registro. |01|: Benefício fiscal (01 = Isenção). |AM|: Orgão concessor da isenção/redução: (AM = Sudam). |01|: Indicador de projeto (01 = Novo empreendimento). |11111111112014|: Ato concessório (1111111111/2014). |01012021|: Início da vigência (01/01/2021). |31122026|: Fim da vigência (31/12/2026).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X292": {
+      "block": "X",
+      "name": "Operações com o Exterior – Pessoa Não Vinculada/Não Interposta/País sem Tributação Favorecida",
+      "manualPage": 475,
+      "purpose": "Este registro deve ser preenchido pela pessoa jurídica, inclusive instituição financeira ou companhia seguradora, conforme relacionadas no § 1º do art. 22 da Lei nº 8.212, de 1991 e no inciso II do art. 14 da Lei nº 9.718, de 1998, tributada pelo lucro real, presumido ou arbitrado, que no ano-calendário tenha: a) realizado operações de exportação de bens, serviços e direitos; b) realizado operações de importação de bens, serviços e direitos; c) auferido receitas financeiras em operações realizadas com pessoa física ou jurídica residente ou domiciliada no exterior; d) incorrido em despesas financeiras em operações realizadas com pessoa física ou jurídica residente ou domiciliada no exterior.",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "CODIGO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (X292). C 4 - [X292] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CODIGO",
+          "description": "Código, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C 6 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VALOR",
+          "description": "Valor C - - - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_TIPO_DIFERENTE_R",
+          "description": "Verifica se o campo está preenchido quando o tipo da linha é diferente de “R”. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|X292|11|OUTRAS INFORMAÇÕES|| |X292|: Identificação do tipo do registro. |11|: Código da linha. |OUTRAS INFORMAÇÕES|: Descrição da linha. ||: Valor da linha (como a linha corresponde a um rótulo – R – não há valor).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X340": {
+      "block": "X",
+      "name": "Identificação da Participação no Exterior",
+      "manualPage": 477,
+      "purpose": "Este registro deve ser preenchido pela pessoa jurídica, tributada pelo lucro real ou arbitrado, domiciliada no Brasil, que tenha, no ano-calendário, participado no capital de pessoa jurídica domiciliada no exterior. Este registro também deve ser preenchido pela pessoa jurídica optante pelo Refis que se submeteu ao regime de tributação pelo lucro presumido.",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "NIF + CNPJ",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (X340). C 4 - [X340] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "RAZ_SOCIAL",
+          "description": "Razão Social: Razão social de cada controlada, direta ou indireta, equiparada ou coligada em regime de competência. C - - - Sim  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 3,
+          "code": "NIF",
+          "description": "NIF: Número de identificação fiscal de cada investida (“CNPJ” da investida no exterior). Observação: 1 – Caso a investida não possua NIF, utilize “0000” 2 – Para investidas de um mesmo país diferente do Brasil que não possuam NIF, utilizar “0000”, “0001”, “0002”, e assim por diante, conforme a quantidade de investidas. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "IND_CONTROLE",
+          "description": "Indicador de Controle 1 – Controlada Direta 2 – Controlada Indireta 3 – Equiparada a Controlada 4 – Coligada em Regime de Competência 5 – Filial ou Sucursal 6 – Coligada em Regime de Caixa 7 – Joint Venture 8 – Partnership 9 – Trust 10 – Coligada em Regime de Competência por Opção (art. 19-A da Instrução Normativa RFB no 1.520/2014). 11 – Coligada em Regime Misto – Período em Regime de Competência e em Regime de Caixa. N 2 - [1; 2; 3; 4; 5; 6; 7; 8; 9; 10;11] Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "PAIS",
+          "description": "País: País de cada controlada, direta ou indireta, equiparada ou coligada em regime de competência. Código do país, conforme tabela do Sped (Disponibilizada no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). N 3 - - Sim",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "IND_ISEN_PETR",
+          "description": "Indicador de Prospecção e Exploração de Petróleo e Gás: Informar parcela de lucro decorrente de afretamento por tempo ou casco nu, arrendamento mercantil operacional, aluguel, empréstimo de bens ou prestação de serviços diretamente relacionados à prospecção e exploração de petróleo e gás, em território brasileiro, que goze de isenção nos termos do art. 77, §3º, da Lei nº 12.973 de 13 de maio de 2014: S = Sim N = Não C - - [S; N] Sim",
+          "required": true
+        },
+        {
+          "number": 7,
+          "code": "IND_CONSOL",
+          "description": "Indicador de Consolidação: Informar se a investida terá os resultados positivos e negativos consolidados: S = Sim N = Não C - - [S; N] Sim  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 8,
+          "code": "MOT_NAO_CONSOL",
+          "description": "Motivo da não consolidação, conforme tabela do Sped (Disponibilizada no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). N - - - Não",
+          "required": false
+        },
+        {
+          "number": 9,
+          "code": "CNPJ",
+          "description": "CNPJ da Investida no Brasil: Hipótese do art. 41, parágrafo único, da Instrução Normativa RFB nº 1.520/2014. C 14 - - Não",
+          "required": false
+        },
+        {
+          "number": 10,
+          "code": "TIP_MOEDA",
+          "description": "Moeda do País de Domicílio. C 3 - - Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OPCAO_REGIME",
+          "description": "Verifica,    quando  X340.IND_CONTROLE  igual  a  “10”,  se  não  existe  outro  registro  X340  com X340.IND_CONTROLE igual a “4” ou “6”. Verifica, quando X340.IND_CONTROLE igual a “4’ ou “6”, se não existe outro registro X340 com X340.IND_CONTROLE igual a “10”."
+        },
+        {
+          "code": "REGRA_CONSOLIDACAO_E_IND_CONTROLE",
+          "description": "Verifica, quando X340.IND_CONSOL for igual a “Sim” E X340.IND_CONTROLE for igual a 4 ou 6 ou 10 ou 11. Erro"
+        },
+        {
+          "code": "REGRA_MOTIVO_NAO_CONSOL_PREENCHER",
+          "description": "Verifica, quando X340.IND_CONSOL igual a “N”, se X340.MOT_NAO_CONSOL está preenchido."
+        },
+        {
+          "code": "REGRA_MOTIVO_NAO_CONSOL_NAO_PREENCHER",
+          "description": "Verifica, quando X340.IND_CONSOL igual a “S”, se X340.MOT_NAO_CONSOL não está preenchido. Erro"
+        },
+        {
+          "code": "REGRA_VALIDA_CNPJ",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_NAO_PREENCHER_CNPJ",
+          "description": "Se X40.PAIS diferente de “105” (Brasil), o campo X340.CNPJ não deve estar preenchido."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|X340|EMPRESA CONTROLADA|1111111111|1|249|N|S|| |X340|: Identificação do tipo do registro. |EMPRESA CONTROLADA|: Razão social.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X350": {
+      "block": "X",
+      "name": "Participações no Exterior – Resultado do Período de Apuração",
+      "manualPage": 481,
+      "purpose": "Este registro deve ser preenchido pela pessoa jurídica domiciliada no Brasil que tenha, no ano-calendário, obtido resultados no exterior decorrente de participação no capital de pessoa jurídica domiciliada no exterior. Este registro também deve ser preenchido pela pessoa jurídica optante pelo Refis que se submeteu ao regime de tributação pelo lucro presumido. Todos os valores são informados em reais.",
+      "hierarchy": "3",
+      "occurrence": "0:1",
+      "keyFields": "REG",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (X350). C 4 - [X350] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "REC_LIQ",
+          "description": "Receita Líquida: Receita líquida de todas as atividades exploradas pela filial, sucursal, controlada ou coligada residente ou domiciliada no exterior. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "CUSTOS",
+          "description": "Custos dos Bens e Serviços Vendidos: Total dos custos das atividades exploradas pela filial, sucursal, controlada ou coligada domiciliada no exterior. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "LUC_BRUTO",
+          "description": "Lucro Bruto: Deve ser igual a (X350.REC_LIQ – X350.CUSTOS) NS 19 2 - Sim  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 5,
+          "code": "REC_AUFERIDAS",
+          "description": "Receitas Financeiras Auferidas com a Vinculada no Brasil: Valor total das receitas financeiras auferidas pela filial, sucursal, controlada ou coligada domiciliada no exterior nas operações efetuadas com a pessoa jurídica vinculada domiciliada no Brasil. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "REC_OUTRAS_OPER",
+          "description": "Outras Receitas Operacionais: Valor total das outras receitas operacionais da filial, sucursal, controlada ou coligada domiciliada no exterior. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 7,
+          "code": "DESP_BRASIL",
+          "description": "Despesas Financeiras Pagas ou Creditadas à Vinculada no Brasil: Valor total das despesas financeiras pagas ou creditadas pela filial, sucursal, controlada ou coligada domiciliada no exterior nas operações efetuadas com a pessoa jurídica vinculada domiciliada no Brasil. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 8,
+          "code": "DESP_OPER",
+          "description": "Despesa Operacionais: Valor total das despesas operacionais da filial, sucursal, controlada ou coligada residente ou domiciliada no exterior. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 9,
+          "code": "LUC_OPER",
+          "description": "Lucro Operacional: Deve ser igual a (X350.LUC_BRUTO + X350.REC_AUFERIDAS + X350.REC_OUTRAS_OPER – X350.DESP_BRASIL – X350.DESP_OPER) NS 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 10,
+          "code": "REC_PARTIC",
+          "description": "Receitas de Participação em Controladas, Coligadas, Filiais ou Sucursais: Valor total das receitas de participação em controladas, coligadas, filiais ou sucursais residentes ou domiciliadas no exterior. NS 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 11,
+          "code": "REC_OUTRAS",
+          "description": "Outras Receitas: Valor total das demais receitas, ou seja, daquelas que não estão ligadas a atividade principal ou acessória da filial, sucursal, controlada ou coligada domiciliada no exterior. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 12,
+          "code": "DESP_OUTRAS",
+          "description": "Outras Despesas: Valor total das demais despesas, ou seja, daquelas que não estão ligadas a atividade principal ou acessória da filial, sucursal, controlada ou coligada domiciliada no exterior. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 13,
+          "code": "LUC_LIQ_ANT_IR",
+          "description": "Lucro Líquido Antes do Imposto de Renda. Deve ser igual a (X350.LUC_OPER + X350.REC_PARTIC + X350.REC_OUTRAS – X350.DESP_OUTRAS) NS 19 2 - Sim 14 LUC_ARB_ANT_IR Lucro Arbitrado Antes do Imposto de Renda. NS 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 15,
+          "code": "IMP_DEV",
+          "description": "Imposto Devido: Valor do tributo incidente sobre o lucro devido no país de domicílio da filial, sucursal, controlada ou coligada. O tributo pago no exterior, a ser compensado com o imposto devido no Brasil, deve ser convertido em Reais. NS 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 16,
+          "code": "LUC_LIQ",
+          "description": "Lucro líquido do Período de Apuração. Deve ser igual a (X350.LUC_LIQ_ANT_IR+ LUC_ARB_ANT_IR – X350.IMP_DEV) NS 19 2 - Sim  ",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_CAMPO_X350_OBRIGATORIO",
+          "description": "Verifica se o campo não está preenchido e o campo 0010.forma_trib for diferente de 2 ou 4 ou 6 ou 7."
+        },
+        {
+          "code": "REGRA_CAMPO_X350_NAO_PREENCHER",
+          "description": "Verifica se se o campo está preenchido e o campo 0010.forma_trib é igual a 6."
+        },
+        {
+          "code": "REGRA_CAMPO_X350_OPCIONAL",
+          "description": "Verifica se o campo está preenchido e o campo 0010.forma_trib é igual a 2 ou 4 ou 7. Erro Erro Aviso 3 CUSTOS"
+        },
+        {
+          "code": "REGRA_LUC_BRUTO_VALOR",
+          "description": "Verifica se X350.LUC_BRUTO é igual ao resultado da subtração de X350.REC_LIQ por X350.CUSTOS."
+        },
+        {
+          "code": "REGRA_LUC_OPER_VALOR",
+          "description": "Verifica se X350.LUC_OPER é igual a: X350.LUC_BRUTO + X350.REC_AUFERIDAS + X350.REC_OUTAS_OPER – X350.DESP_BRASIL – X350.DESP_OPER"
+        },
+        {
+          "code": "REGRA_LUC_LIQ_ANT_IR_VALOR",
+          "description": "Verifica se X350.LUC_LIQ_ANT_IR é igual a: X350.LUC_OPER + X350.REC_PARTIC + X350.REC_OUTRAS – X350.DESP_OUTRAS Erro 14 LUC_ARB_ANT_IR"
+        },
+        {
+          "code": "REGRA_CAMPO_X350_ARB_OBRIGATORIO",
+          "description": "Verifica se o campo não está preenchido e o campo 0010.forma_trib é igual a 2 ou 4 ou 6 ou 7."
+        },
+        {
+          "code": "REGRA_CAMPO_X350_ARB_NAO_PREENCHER",
+          "description": "Verifica se o campo está preenchido e o campo 0010.forma_trib é diferente de 2 ou 4 ou 6 ou 7. Erro Erro"
+        },
+        {
+          "code": "REGRA_LUC_LIQ_VALOR",
+          "description": "Verifica se X350.LUC_LIQ é igual ao resultado da subtração de X350.LUC_LIQ_ANT_IR por X350.IMP_DEV. Erro OBS. Na condição de erro, os campos que não devem ser preenchidos são desabilitados. Exemplo de Preenchimento: |X350|1000000,00|600000,00|400000,00|100000,00|0,00|40000,00|10000,00|450000,00|50000,00|0,00|0,00|500000,00|100000,00|400000,00| |X350|: Identificação do tipo do registro."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|X350|1000000,00|600000,00|400000,00|100000,00|0,00|40000,00|10000,00|450000,00|50000,00|0,00|0,00|500000,00|100000,00|400000,00| |X350|: Identificação do tipo do registro. |1000000,00|: Receita líquida de todas as atividades exploradas pela filial, sucursal, controlada ou coligada residente ou domiciliada no exterior (R$ 1.000.000,00). |600000,00|: Total dos custos das atividades exploradas pela filial, sucursal, controlada ou coligada domiciliada no exterior (R$ 600.000,00). |400000,00|: Lucro bruto (R$ 400.000,00 = R$ 1.000.000,00 – R$ 600.000,00). |100000,00|: Receitas financeiras auferidas pela filial, sucursal, controlada ou coligada residente ou domiciliada no exterior (R$ 100.000,00). |0,00|: Não há outras receitas operacionais. |40000,00|: Despesas financeiras pagas ou creditadas pela filial, sucursal, controlada ou coligada residente ou domiciliada no exterior (R$ 40.000,00).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X351": {
+      "block": "X",
+      "name": "Demonstrativo de Resultados e de Imposto Pago no Exterior",
+      "manualPage": 485,
+      "purpose": "Este registro deve ser preenchido pelas pessoas jurídicas para demonstrar os resultados e o imposto pago no exterior.",
+      "hierarchy": "3",
+      "occurrence": "0:1",
+      "keyFields": "REG",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (X351). C 4 - [X351] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "RES_INV_PER",
+          "description": "Resultado (positivo ou negativo) da Própria Investida em Moeda do País de Domicílio. Devem ser expurgados o valor do resultado positivo ou negativo de eventuais controladas indiretas. NS 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "RES_INV_PER_REAL",
+          "description": "Resultado (positivo ou negativo) da Própria Investida em Reais. Devem ser expurgados o valor do resultado positivo ou negativo de eventuais controladas indiretas. NS 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "RES_ISEN_PETR_PER",
+          "description": "Resultado da Investida em Operações que Gozem de Isenção Relacionada à Prospecção e Exploração de Petróleo e Gás: Resultado (positivo ou negativo) da própria investida em moeda do país de domicílio apenas em operações decorrentes de afretamento por tempo ou casco nu, arrendamento mercantil operacional, aluguel, empréstimo de bens ou prestação de serviços diretamente relacionados à prospecção e exploração de petróleo e gás, em território brasileiro, que gozem de isenção nos termos do art. 77, §3º",
+          "required": false
+        },
+        {
+          "number": 5,
+          "code": "RES_ISEN_PETR_PER_REAL",
+          "description": "Resultado da Investida em Operações que Gozem de Isenção Relacionada à Prospecção e Exploração de Petróleo e Gás em Reais (R$): Resultado (positivo ou negativo) da própria investida em Reais apenas em operações decorrentes de afretamento por tempo ou casco nu, arrendamento mercantil operacional, aluguel, empréstimo de bens ou prestação de serviços diretamente relacionados à prospecção e exploração de petróleo e gás, em território brasileiro, que gozem de isenção nos termos do art. 77, §3º, da Le",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "RES_NEG_ACUM",
+          "description": "Resultado Negativo Acumulado de Anos Anteriores: Resultado negativo acumulado de anos anteriores da própria investida utilizado na compensação, na moeda do país de domicílio. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 7,
+          "code": "RES_NEG_ACUM_REAL",
+          "description": "Resultado Negativo Acumulado de Anos Anteriores: Resultado negativo acumulado de anos anteriores da própria investida utilizado na compensação, em Reais (R$). N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 8,
+          "code": "RES_POS_TRIB",
+          "description": "Resultado Positivo a Tributar: Resultado positivo a tributar na moeda do país de domicílio (deve ser informado o valor de (X351. RES_INV_PER – X351.RES_ISEN_PETR_PER), caso seja resultado positivo e maior que o valor do campo do campo X351.RES_NEG_ACUM). N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 9,
+          "code": "RES_POS_TRIB_REAL",
+          "description": "Resultado Positivo a Tributar em Reais (R$). N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 10,
+          "code": "IMP_LUCR",
+          "description": "Imposto Efetivamente Pago: Imposto incidente sobre o lucro distribuído no país de domicílio na moeda do país de domicílio (Instrução Normativa RFB n o 1.520, art. 40, V). N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 11,
+          "code": "IMP_LUCR_REAL",
+          "description": "Imposto Efetivamente Pago em Reais (R$): Imposto incidente sobre o lucro distribuído no país de domicílio em reais (R$) (Instrução Normativa RFB n o 1.520, art. 40, V). N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 12,
+          "code": "IMP_PAG_REND",
+          "description": "Imposto Efetivamente Pago no Exterior Sobre Rendimentos Recebidos na Moeda do País de Domicílio (Instrução Normativa RFB n o 1.520, art. 36, X e art. 40, III). N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 13,
+          "code": "IMP_PAG_REND_REAL",
+          "description": "Imposto Efetivamente Pago no Exterior Sobre Rendimentos Recebidos em Reais (R$) (Instrução Normativa RFB n o 1.520, art. 36, X e art. 40, III). N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 14,
+          "code": "IMP_RET_EXT",
+          "description": "Imposto Retido na Fonte no Exterior: Imposto retido na fonte no exterior decorrente de rendimentos recebidos pela filial, sucursal ou controlada domiciliada no exterior, na moeda estrangeira (Instrução Normativa RFB n o 1.520, art. 40, IV). N 19 2 - Sim  Valores Válido",
+          "required": false
+        },
+        {
+          "number": 15,
+          "code": "IMP_RET_EXT_REAL",
+          "description": "Imposto Retido na Fonte no Exterior em Reais: Imposto retido na fonte no exterior decorrente de rendimentos recebidos pela filial, sucursal ou controlada domiciliada no exterior, em reais (Instrução Normativa RFB n o 1.520, art. 40, IV). N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 16,
+          "code": "IMP_RET_BR",
+          "description": "Imposto Retido na Fonte no Brasil: Imposto retido na fonte no Brasil decorrente de rendimentos recebidos pela filial, sucursal ou controlada domiciliada no exterior, em Reais (Instrução Normativa RFB n o 1.520, art. 40, IV). N 19 2 - Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_X351_PREENCHER",
+          "description": "Este registro só ser preenchido/habilitado quando X340.IND_CONTROLE for diferente de “6” (Coligada em Regime de Caixa)."
+        },
+        {
+          "code": "REGRA_RES_NEG_ACUM_VALOR_1",
+          "description": "Verifica quando (X351.RES_INV_PER_REAL - X351.RES_ISEN_PETR_PER_REAL) maior que 0 E (X351.RES_NEG_ACUM_REAL maior que (X351.RES_INV_PER_REAL - X351.RES_ISEN_PETR_PER_REAL))."
+        },
+        {
+          "code": "REGRA_RES_NEG_ACUM_VALOR_2",
+          "description": "Verifica quando X351.RES_NEG_ACUM_REAL é maior que X354.RES_NEG_ANT_REAL. Erro"
+        },
+        {
+          "code": "REGRA_POS_TRIB_VALOR",
+          "description": "Verifica,    quando (X351.RES_INV_PER - X351.RES_ISEN_PETR_PER) for    positivo e maior    que X351.RES_NEG_ACUM, se o resultado da subtração de (X351.RES_INV_PER - X351.RES_ISEN_PETR_PER) por X351.RES_NEG_ACUM é igual ao valor informado em X351.RES_POS_TRIB."
+        },
+        {
+          "code": "REGRA_POS_TRIB_NAO_PREENCHER",
+          "description": "Verifica,  quando (X351.RES_INV_PER - X351.RES_ISEN_PETR_PER) for  negativo ou  quando (X351.RES_INV_PER - X351.RES_ISEN_PETR_PER) for menor ou igual a X351.RES_NEG_ACUM, se valor informado em X351.RES_POS_TRIB é igual a zero. Aviso"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|X351|100000,00|250000,00|10000,00|90000,00|235000,00|50000,00|125000,00|20000,00|50000,00| |X351|: Identificação do tipo do registro. |100000,00|: Resultado do período da própria investida na moeda do país de domicílio (U$ 100.000,00). |250000,00|: Resultado do período da própria investida em reais (R$ 250.000,00). |10000,00|: Resultado negativo acumulado de anos anteriores na moeda do país de domicílio (U$ 10.000,00). |90000,00|: Resultado positivo a tributar na moeda do país de domicílio (U$ 90.000,00 = U$ 100.000,00 – U$ 10.000,00). |225000,00|: Resultado positivo a tributar em reais (R$ 225.000,00). |50000,00|: Imposto pago no país de domicílio na moeda do país de domicílio (U$ 50.000,00).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X352": {
+      "block": "X",
+      "name": "Demonstrativo de Resultados no Exterior Auferidos por Intermédio de Coligadas",
+      "manualPage": 489,
+      "purpose": "Este registro deve ser preenchido pelas pessoas jurídicas para demonstrar os resultados no exterior de coligadas.",
+      "hierarchy": "3",
+      "occurrence": "0:1",
+      "keyFields": "REG",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (X352). C 4 - [X352] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "RES_PER",
+          "description": "Resultado (positivo ou negativo) do Período na Moeda do País de Domicílio. NS 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "RES_PER_REAL",
+          "description": "Resultado (positivo ou negativo) do Período em Reais. NS 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "LUC_DISP",
+          "description": "Lucro Disponibilizado no Período na Moeda do País de Domicílio. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "LUC_DISP_REAL",
+          "description": "Lucro Disponibilizado no Período em Reais. N 19 2 - Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_X352_PREENCHER",
+          "description": "Este registro será obrigatório se X340.IND_CONTROLE for igual a “4” (Coligada em Regime de Competência) ou “6” (Coligada em Regime de Caixa) ou “10” Coligada em Regime de Competência por Opção) ou “11 (Coligada em regime misto)."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|X352|-100000,00|-250000,00|0,00|0,00| |X352|: Identificação do tipo do registro. |-100000,00|: Resultado do período na moeda do país de domicílio (- U$ 100.000,00 – resultado negativo). |-250000,00|: Resultado do período em reais (- R$ 250.000,00 – resultado negativo). |0,00|: Não houve lucro disponibilizado no período. |0,00|: Não houve lucro disponibilizado no período.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X353": {
+      "block": "X",
+      "name": "Demonstrativo de Consolidação",
+      "manualPage": 490,
+      "purpose": "Este registro deve ser preenchido pelas pessoas jurídicas para demonstrar os resultados consolidados no exterior de controladas, diretas ou indiretas, equiparadas.",
+      "hierarchy": "3",
+      "occurrence": "0:1",
+      "keyFields": "REG",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (X353). C 4 - [X353] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "RES_NEG_UTIL",
+          "description": "Resultado Negativo Utilizado na Consolidação na Moeda do País de Domicílio. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "RES_NEG_UTIL_REAL",
+          "description": "Resultado Negativo Utilizado na Consolidação em Reais. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "SALDO_RES_NEG_NAO_UTIL",
+          "description": "Saldo do Resultado Negativo Não Utilizado na Moeda do País de Domicílio. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "SALDO_RES_NEG_NAO_UTIL_REAL",
+          "description": "Saldo do Resultado Negativo Não Utilizado em Reais. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "RES_PROP",
+          "description": "Resultado (positivo ou negativo) Próprio da Controlada no Período na Moeda do País de Domicílio. NS 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 7,
+          "code": "RES_PROP_REAL",
+          "description": "Resultado (positivo ou negativo) Próprio da Controlada no Período em Reais. NS 19 2 - Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_X353_PREENCHER",
+          "description": "Este registro só ser preenchido/habilitado quando X340.IND_CONTROLE for igual a 1” (Controlada Direta), “2” (Controlada Indireta), “3” (Equiparada a Controlada e quando X340.IND_CONSOL igual a “S” (Sim)."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|X353|100000,00|250000,00|50000,00|125000,00|10000,00|50000,00| |X353|: Identificação do tipo do registro. |100000,00|: Resultado negativo utilizado na consolidação na moeda do país de domicílio (U$ 100.000,00). |250000,00|: Resultado negativo utilizado na consolidação em reais (R$ 250.000,00). |50000,00|: Resultado negativo não utilizado na moeda do país de domicílio (U$ 50.000,00). |125000,00|: Resultado negativo não utilizado em reais (R$ 125.000,00). |10000,00|: Resultado positivo próprio da controlada no período na moeda do país de domicílio. (R$ 10.000,00). |50000,00|: Resultado positivo próprio da controlada no período na moeda do país de domicílio. (R$ 50.000,00).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X354": {
+      "block": "X",
+      "name": "Demonstrativo de Prejuízos Acumulados",
+      "manualPage": 492,
+      "purpose": "Este registro deve ser preenchido pelas pessoas jurídicas para demonstrar os prejuízos acumulados no exterior de controladas, diretas ou indiretas, equiparadas ou coligadas em regime de competência.",
+      "hierarchy": "3",
+      "occurrence": "0:1",
+      "keyFields": "REG",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (X354). C 4 - [X354] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "RES_NEG_ANT",
+          "description": "Resultado Negativo de Períodos Anteriores em Moeda do País de Domicílio. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "RES_NEG_ANT_REAL",
+          "description": "Resultado Negativo de Períodos Anteriores em Reais (R$). N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "SALDO_NEG_ACUM",
+          "description": "Saldo do Resultado Negativo Acumulado em Moeda do País de Domicílio. N 19 2 - Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_X354_PREENCHER",
+          "description": "Este registro só ser preenchido/habilitado quando X340.IND_CONTROLE for diferente de “6” (Coligada em Regime de Caixa)."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|X354|100000,00|250000,00|50000,00| |X354|: Identificação do tipo do registro. |100000,00|: Resultado Negativo de Períodos Anteriores em Moeda do País de Domicílio (U$ 100.000,00). |250000,00|: Resultado Negativo de Períodos Anteriores em em Reais (R$) (U$ 250.000,00). |50000,00|: Saldo do Resultado Negativo Acumulado em Moeda do País de Domicílio (U$ 50.000,00).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X355": {
+      "block": "X",
+      "name": "Demonstrativo de Rendas Ativas e Passivas",
+      "manualPage": 494,
+      "purpose": "Este registro deve ser preenchido pelas pessoas jurídicas para demonstrar as rendas ativas e passivas no exterior provenientes de controladas, diretas ou indiretas, equiparadas ou coligadas.",
+      "hierarchy": "3",
+      "occurrence": "0:1",
+      "keyFields": "REG",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (X355). C 4 - [X355] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "REND_PASS_PROP",
+          "description": "Renda Passiva Própria do Ano-Calendário em Moeda do País de Domicílio. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "REND_PASS_PROP_REAL",
+          "description": "Renda Passiva Própria do Ano-Calendário em Reais (R$). N 19 2 - Sim  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "REND_TOTAL",
+          "description": "Renda Total: Renda total conforme definição do inciso II do art. 21 da Instrução Normativa RFB n o 1.520/2014, do ano-calendário em moeda do país de domicílio. N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "REND_TOTAL_REAL",
+          "description": "Renda Total em Reais: Renda total conforme definição do inciso II do art. 21 da Instrução Normativa RFB n o 1.520/2014, do ano-calendário em Reais (R$). N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "REND_ATIV_PROP",
+          "description": "Renda Ativa Própria em Moeda do País de Domicílio (corresponde ao resultado da subtração do X355.REND_TOTAL pelo X355.REND_PASS_PROP). N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 7,
+          "code": "REND_ATIV_PROP_REAL",
+          "description": "Renda Ativa Própria em Reais (corresponde ao resultado da subtração do X355. REND_TOTAL_REAL pelo X355.REND_PASS_PROP_REAL). N 19 2 - Sim",
+          "required": true
+        },
+        {
+          "number": 8,
+          "code": "PERCENTUAL",
+          "description": "Percentual: Valor do percentual obtido mediante a razão entre o valor do X355. REND_ATIV_PROP e do X355.REND_TOTAL. N 8 4 - Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_X355_PREENCHER",
+          "description": "Este registro só ser preenchido/habilitado quando X340.IND_CONTROLE for diferente de “6” (Coligada em Regime de Caixa) e 11 (Coligada em Regime Misto)."
+        },
+        {
+          "code": "REGRA_ATIV_PROP_VALOR",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_ATIV_PROP_REAL_VALOR",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_PERCENTUAL_VALOR",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|X355|100000,00|250000,00|1000000,00|2500000,00|900000,00|2250000,00|90,00| |X355|: Identificação do tipo do registro. |100000,00|: Renda passiva própria em moeda do país de domicílio (U$ 100.000,00). |250000,00|: Renda passiva própria em reais (R$ 250.000,00). |1000000,00|: Renda total em moeda do país de domicílio (U$ 1.000.000,00). |2500000,00|: Renda total em reais (R$ 2.500.000,00). |900000,00|: Renda ativa própria em moeda do país de domicílio (U$ 900.000,00 = U$ 1.000.000,0 – U$ 100.000,00). |2250000,00|: Renda ativa própria em reais (R$ 2.250.000,00 = R$ 2.500.000,00 – R$ 250.000,00).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X356": {
+      "block": "X",
+      "name": "Demonstrativo de Estrutura Societária",
+      "manualPage": 496,
+      "purpose": "Este registro deve ser preenchido pelas pessoas jurídicas para demonstrar a estrutura societária no exterior de controladas, diretas ou indiretas, equiparadas ou coligadas.",
+      "hierarchy": "3",
+      "occurrence": "0:1",
+      "keyFields": "REG",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (X356) C 4 - [X356] Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_X356_PREENCHER",
+          "description": "Este registro só ser preenchido/habilitado quando X340.IND_CONTROLE for diferente de “6” (Coligada em Regime de Caixa) e 11 (Coligada em Regime Misto)."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "3 ATIVO_TOTAL Ativo Total em Reais: Ativo total de cada controlada, direta ou indireta, equiparada ou coligada em regime de competência. N 19 2 - Sim 4 PAT_LIQUIDO Patrimônio Líquido em Reais: Patrimônio líquido de cada controlada, direta ou indireta, equiparada ou coligada em regime de competência. NS 19 2 - Sim",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X357": {
+      "block": "X",
+      "name": "Investidoras Diretas",
+      "manualPage": 497,
+      "purpose": "Este registro será preenchido para informar as investidoras diretas das participações informadas no registro X340 quando o campo indicador de controle do registro X340 (X340.IND_CONTROLE) for diferente de “5 – Filial ou Sucursal”. Quando só houver o declarante como investidora direta, o registro deve ser preenchido somente com as informações do declarante.",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "REG",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (X357) C 4 - [X357] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "PAIS",
+          "description": "País: País de cada investidora direta. Código do país, conforme tabela do Sped (Disponibilizada no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). N 3 - - Sim 3 NIF/CNPJ NIF: Número de identificação fiscal de cada investidora direta (“CNPJ” da investida no exterior) ou CNPJ. Observação: 1 – Caso a investidora direta não possua NIF, utilize “0000” 2 – Para investidoras diretas de um mesmo país diferente do Brasil que não possuam NIF, utilizar “0000",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "RAZAO_SOCIAL",
+          "description": "Razão Social: Razão social da investidora direta. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "PERCENTUAL",
+          "description": "Percentual: Valor do percentual de participação da investidora direta na investida informada no registro X340. N 8 4 - Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_X357_PREENCHER",
+          "description": "Este registro só ser preenchido/habilitado quando X340.IND_CONTROLE for diferente de “5” (Filial ou Sucursal)."
+        }
+      ],
+      "relatedRecordCodes": ["X340"],
+      "example": "|X357|756|1234567|INVESTIDORA DIRETA|30| |X357|: Identificação do tipo do registro. |756|: País: 756 – África do Sul. |1234567|: NIF: 1234567. |INVESTIDORA DIRETA|: Razão Social: INVESTIDORA DIRETA. |30|: Percentual: 30%.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X360": {
+      "block": "X",
+      "name": "Informações Gerais Sobre Preços de Transferência",
+      "manualPage": 499,
+      "purpose": "Os Registros X360, X365, X366, X370, X371, X375A, X375B, X375C, X375D e X375E devem ser preenchidos por todos os contribuintes que realizam transações sujeitas ao controle de preços de transferência nos termos da Lei nº 14.596/2023 e da Instrução Normativa RFB nº 2.161/2023 (“transações controladas”), inclusive aqueles que não estão obrigados à apresentação do “Arquivo Local” (art. 57, inciso III da IN RFB nº 2.161/2023) e aqueles que apresentam o “Arquivo Local Simplificado” (art. 57, inciso II da IN RFB nº 2.161/2023), conforme disposto no art. 57, § 3º da IN RFB nº 2.161/2023. A aplicação da Lei nº 14.596/2023 e da IN RFB nº 2.161/2023 é obrigatória para todos os contribuintes a partir do ano-calendário 2024. O contribuinte pode optar pela aplicação da legislação no ano-calendário 2023, desde que exerça a opção na forma prevista no art. 69 da IN RFB nº 2.161/2023 e, nesse caso, deverá preencher os Registros X360, X365, X366, X370, X371, X375A, X375B, X375C, X375D e X375E para o ano-calendário 2023 (0020.IND_PR_TRANSF = “S – Sim” – o campo IND_PR_TRANSF existiu apenas nos leiautes ",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "CODIGO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (X360). C 4 - [X360] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CODIGO",
+          "description": "Código, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C 6 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VALOR",
+          "description": "Valor C - - - Não  ",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_TIPO_DIFERENTE_R",
+          "description": "Verifica se o campo está preenchido quando o tipo da linha é diferente de “R”. Erro"
+        }
+      ],
+      "relatedRecordCodes": ["X370"],
+      "example": "|X360|1|Tipo de Arquivo Local|AC| |X360|: Identificação do tipo de registro. |1|: Código da linha. |Tipo de Arquivo Local|: Descrição da linha. |AC|: AC = Arquivo Local Completo.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X365": {
+      "block": "X",
+      "name": "Informações Sobre as Contrapartes nas Transações Controladas",
+      "manualPage": 501,
+      "purpose": "O Manual do Leiaute 12 identifica este registro como “Informações Sobre as Contrapartes nas Transações Controladas” no Bloco X; a ocorrência, os campos e as validações abaixo reproduzem a seção oficial do registro.",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "IDENTIFICADOR",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (X365). C 4 - [X365] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "IDENTIFICADOR",
+          "description": "Código da entidade (definido pela própria empresa que preenche a ECF). C 6 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "NOME_ENT",
+          "description": "Nome da Entidade C - - - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": [],
+      "example": "|X365|E1|Entidade 1| |X365|: Identificação do tipo de registro. |E1|: Código da entidade. |Entidade 1|: Nome da entidade.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X366": {
+      "block": "X",
+      "name": "Entidades Com as Quais Realiza Transações Controladas",
+      "manualPage": 502,
+      "purpose": "O Manual do Leiaute 12 identifica este registro como “Entidades Com as Quais Realiza Transações Controladas” no Bloco X; a ocorrência, os campos e as validações abaixo reproduzem a seção oficial do registro.",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "CODIGO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (X366). C 4 - [X366] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CODIGO",
+          "description": "Código, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C 6 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VALOR",
+          "description": "Valor C - - - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_TIPO_DIFERENTE_R",
+          "description": "Verifica se o campo está preenchido quando o tipo da linha é diferente de “R”. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|X366|5|Total de Pagamentos|100000,00| |X366|: Identificação do tipo de registro. |5|: Código da linha. |Total de Pagamentos|: Descrição da linha. |100000,00|: Valor (R$ 100.000,00).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X370": {
+      "block": "X",
+      "name": "Informações Sobre as Transações Controladas",
+      "manualPage": 504,
+      "purpose": "O Manual do Leiaute 12 identifica este registro como “Informações Sobre as Transações Controladas” no Bloco X; a ocorrência, os campos e as validações abaixo reproduzem a seção oficial do registro.",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "IDENTIFICADOR + TIPO_TRANSACAO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (X370). C 4 - [X370] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "IDENTIFICADOR",
+          "description": "Identificador da entidade com a qual o contribuinte realizou a transação controlada. C 6 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "TIPO_TRANSACAO",
+          "description": "Código do tipo de transação: 01 - Exportações de Bens - Commodities 02 - Importações de Bens - Commodities 03 - Exportações de Serviços 04 - Importações de Serviços 05 - Exportações de Direitos 06 - Importações de Direitos 07 - Operações Financeiras - Receitas Auferidas 08 - Operações Financeiras - Despesas incorridas 09 - Transações com Intangíveis - Receitas Auferidas 10 Transações com Intangíveis – Despesas Incorridas 11 - Contratos de Compartilhamento de Custos 12 - Exportações de Bens - Dem",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "NOME_ENT",
+          "description": "Nome da entidade com a qual o contribuinte realizou a transação controlada. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "PAIS",
+          "description": "País de residência da entidade com a qual o contribuinte realizou a transação controlada. C - - TABELA: PAIS_SISCOMEX Sim",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "COD_NCM",
+          "description": "Nomenclatura Comum do Mercosul (NCM) dos bens exportados ou importados, para os códigos 01, 02, 12 e 13 do tipo de transação. C - - TABELA_NCM Não",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "TIPO_DEMAIS",
+          "description": "Tipo de Serviço, Direito, Operações Financeiros, Intangível ou Composição de Custos: 101|Compras|S 102|Manufatura ou produção|S C 3 - [101 a 113;199 201; 202; 299 301 a 304; 399 401 a 406; 499 Não  103|Vendas, marketing ou distribuição|S 104|Serviços administrativos e",
+          "required": true
+        },
+        {
+          "number": 8,
+          "code": "DESCR_BSDI",
+          "description": "Descrição da transação controlada. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 9,
+          "code": "VL_TRANSACAO",
+          "description": "Valor da transação controlada. N 019 002 - Sim",
+          "required": true
+        },
+        {
+          "number": 10,
+          "code": "IND_AJUSTES",
+          "description": "Houve ajustes em função das regras de preços de transferência? S – Sim N – Não C - - [S;N] Sim",
+          "required": true
+        },
+        {
+          "number": 11,
+          "code": "VL_ESPONTANEO",
+          "description": "Valor do ajuste espontâneo. N 019 002 - Sim",
+          "required": true
+        },
+        {
+          "number": 12,
+          "code": "VL_COMPENSATORIO",
+          "description": "Valor do ajuste compensatório. N 019 002 - Sim",
+          "required": true
+        },
+        {
+          "number": 13,
+          "code": "TIP_AJ_COMPENSATORIO",
+          "description": "Tipo de ajuste compensatório: 01 – Aumento da receita 02 – Redução de custo 03 – Redução de despesas 99 - Outros C - - [01;02;03;99] Não",
+          "required": false
+        },
+        {
+          "number": 14,
+          "code": "METODO",
+          "description": "Método de preços de transferência utilizado: PIC – Preços Independentes Comparados PRL – Preço de Revenda Menos Lucro MCL – Custo Mais Lucro MLT – Margem Líquida da Transação MDL – Divisão do Lucro OUT – Outro Método C 3 - [PIC; PRL; MCL; MLT; MDL; OUT] Sim",
+          "required": true
+        },
+        {
+          "number": 15,
+          "code": "DESCRICAO",
+          "description": "Descrição do método de preços de transferência utilizado com uma breve justificativa do porquê os outros métodos previstos no art. 33 não se aplicam ou não produzem resultados confiáveis, quando selecionada a opção 'Outro Método' (art. 45 da IN RFB nº 2.161/2023) na linha anterior. C - - - Não",
+          "required": false
+        },
+        {
+          "number": 16,
+          "code": "COMP_INTENCIONAL",
+          "description": "Houve compensações intencionais (art. 27 da IN RFB nº 2.161/2023)? S – Sim N – Não C 1 - [S;N] Sim",
+          "required": true
+        },
+        {
+          "number": 17,
+          "code": "SINERGIA",
+          "description": "Houve efeitos de sinergia (art. 31 da IN RFB nº 2.161/2023)? S – Sim N – Não C 1 - [S;N] Sim",
+          "required": true
+        },
+        {
+          "number": 18,
+          "code": "IND_TRANS_COMBINADAS",
+          "description": "A transação foi avaliada combinadamente com outras transações (art. 25 da IN RFB nº 2.161/2023)? S – Sim N - Não C 1 - [S;N] Sim",
+          "required": true
+        },
+        {
+          "number": 19,
+          "code": "IND_DADOS_MULTIP",
+          "description": "Houve utilização de dados de múltiplos anos (art. 30 da IN RFB nº 2.161/2023)? S – Sim N – Não C 1 - [S;N] Sim  ",
+          "required": true
+        },
+        {
+          "number": 20,
+          "code": "IND_SIMPLIFIC",
+          "description": "O contribuinte adotou a medida de simplificação para serviços intragrupo de baixo valor agregado (art. 53 da IN RFB nº 2.161/2023)? S – Sim N – Não Observação: Esse campo apenas deve ser preenchido para transação controlada que envolva prestação de serviços. C 1 - [S;N] Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_COD_NCM_OBRIGATORIO",
+          "description": "Verifica se o campo está preenchido quando X370.TIPO_TRANSACAO for igual a “01 – Exportações de Bens - Commodities” ou “02 – Importações de Bens - Commodities” ou\"12 - Exportações de Bens - Demais\" ou \"13 - Importações de Bens - Demais'."
+        },
+        {
+          "code": "REGRA_COD_NCM_N",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_TIPO_DEMAIS_OBRIGATORIO",
+          "description": "Verifica  se  o campo está preenchido quando X370.TIPO_TRANSACAO  for diferente de “01 – Exportações de Bens” e “02 – Importações de Bens” e “12 – Exportações de Bens - Demais” e “13 – Importações de Bens - Demais”."
+        },
+        {
+          "code": "REGRA_VL_ESPONTANEO_OBRIGATORIO",
+          "description": "Verifica se o campo está preenchido quando X370.IND_AJUSTES for igual a “S – Sim”."
+        },
+        {
+          "code": "REGRA_VL_ESPONTANEO_NAO_PREENCHER",
+          "description": "Verifica se o campo não está preenchido quando X370.IND_AJUSTES for igual a “N – Não”. Erro"
+        },
+        {
+          "code": "REGRA_VL_COMPENSATORIO_OBRIGAT",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VL_COMPENSATORIO_NAO_PREENCHER",
+          "description": "Verifica se o campo não está preenchido quando X370.IND_AJUSTES for igual a “N – Não”."
+        },
+        {
+          "code": "REGRA_VL_COMPENSATORIO_MAPEADO",
+          "description": "Verifica se o valor do campo é igual ao somatório de X371.VALOR. Erro"
+        },
+        {
+          "code": "REGRA_AJ_COMPENSATORIO_OBRIGATORIO",
+          "description": "Verifica  se  o campo está preenchido quando X370.VL_COMPENSATORIO for maior que zero."
+        },
+        {
+          "code": "REGRA_AJ_COMPENSATORIO_NAO_PREENCHER",
+          "description": "Verifica se o campo não está preenchido quando X370.VL_COMPENSATORIO for igual a zero. Erro"
+        },
+        {
+          "code": "REGRA_DESCRICAO_OBRIGATORIO",
+          "description": "Verifica se o campo está preenchido quando X370.METODO for igual a “OUT – Outro Método”."
+        },
+        {
+          "code": "REGRA_DESCRICAO_NAO_PREENCHER",
+          "description": "Verifica  se  o  campo  não  está  preenchido  quando  X370.METODO  for  diferente  de “OUT – Outro Método”. Erro"
+        },
+        {
+          "code": "REGRA_COMP_INTENCIONAL_OBRIGATORIO",
+          "description": "Verifica se o campo está preenchido quando X370.METODO for diferente de “PIC – Preços Independentes Comparados”."
+        },
+        {
+          "code": "REGRA_IND_SINERGIA_OBRIGAT",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_IND_SINERGIA_NAO_PREENCHER",
+          "description": "Verifica se o campo não está preenchido quando X370.METODO for igual a “PIC – Preços Independentes Comparados”. Erro"
+        },
+        {
+          "code": "REGRA_TRANS_COMBINADAS_OBRIGATORIO",
+          "description": "Verifica se o campo está preenchido quando X370.METODO for diferente de “PIC – Preços Independentes Comparados”."
+        },
+        {
+          "code": "REGRA_DADOS_MULTIP_OBRIGATORIO",
+          "description": "Verifica se o campo está preenchido quando X370.METODO for diferente de “PIC – Preços Independentes Comparados” e “MDL – Divisão de Lucro”."
+        },
+        {
+          "code": "REGRA_SIMPLIFIC_OBRIGATORIO",
+          "description": "Verifica se o campo está preenchido quando X370.TIPO_TRANSACAO for igual a “03 – Exportações de Serviços” ou “04 – Importações de Serviços”."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|X370|E01|01|Entidade 01|1|11212121||TRANSACAO CONTROLADA XYZ|100000,00|N||||PIC||N|N|N|N|N| |X370|: Identificação do tipo de registro. |E01|: Identificador da entidade. |01|: Tipo de transação (01 – Exportações de Bens). |Entidade 01|: Nome da entidade. |1|: País (1 – Canadá). |11212121|: Nomenclatura Comum do Mercosul (NCM). ||: Tipo de serviço, direito, operações financeiras, intangível ou composição de custos.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X371": {
+      "block": "X",
+      "name": "Informações Sobre Ajustes Compensatórios",
+      "manualPage": 510,
+      "purpose": "Este registro deve ser preenchido quando X370.VL_COMPENSATORIO for maior que zero. Serão informadas as contas contábeis/centros de custos relacionados ao valor do ajuste compensatório, bem como os saldos utilizados.",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "COD_CTA + COD_CCUS",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (X371). C 4 - [X371] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_CTA",
+          "description": "Código da conta contábil. C - - Códigos existentes no registro J050 Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_CCUS",
+          "description": "Código do centro de custos C - - Códigos existentes no registro J100 Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VALOR",
+          "description": "Saldo utilizado N 019 002 - Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "IND_VALOR",
+          "description": "Indicador de saldo utilizado: D – Devedor C – Credor C 1 - [D;C] Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": ["J050", "J100"],
+      "example": "|X371|2328.2.0001||25000,00|D| |X371|: Identificação do tipo do registro. |2328.2.0001|: Código da conta contábil. ||: Código do centro de custos (Não há). |25000,00|: Saldo utilizado (R$ 25.000,00). |D|: Indicador do saldo utilizado (D = Devedor).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X375": {
+      "block": "X",
+      "name": "Informações Relacionadas aos Métodos",
+      "manualPage": 511,
+      "purpose": "O Manual do Leiaute 12 identifica este registro como “Informações Relacionadas aos Métodos” no Bloco X; a ocorrência, os campos e as validações abaixo reproduzem a seção oficial do registro.",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "CODIGO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (X375). C 4 - [X375] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CODIGO",
+          "description": "Código, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C 6 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VALOR",
+          "description": "Valor C - - - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_TIPO_DIFERENTE_R",
+          "description": "Verifica se o campo está preenchido quando o tipo da linha é diferente de “R”. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|X375|6|Preço da Cotação|100000,00| |X375|: Identificação do tipo de registro. |6|: Código da linha. |Preço da Cotação|: Descrição da linha. |100000,00|: Valor (R$ 100.000,00).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X390": {
+      "block": "X",
+      "name": "Origem e Aplicação de Recursos – Imunes e Isentas",
+      "manualPage": 514,
+      "purpose": "Este registro deve ser preenchido pelas pessoas jurídicas imunes ou isentas do imposto de renda. Neste registro, a pessoa jurídica discrimina a origem (receitas e demais entradas) e a aplicação (despesas e demais saídas) dos recursos auferidos e despendidos durante o ano-calendário.",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "CODIGO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (X390). C 4 - [X390] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CODIGO",
+          "description": "Código, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VALOR",
+          "description": "Valor C - - - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_TIPO_DIFERENTE_R",
+          "description": "Verifica se o campo está preenchido quando o tipo da linha é diferente de “R”. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|X390|1|ORIGEM DE RECURSOS|| |X390|: Identificação do tipo do registro. |1|: Código da linha. |ORIGEM DE RECURSOS|: Descrição da linha. ||: Valor da linha (como a linha corresponde a um rótulo – R – não há valor).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X400": {
+      "block": "X",
+      "name": "Comércio Eletrônico e Tecnologia da Informação – Informações das Vendas",
+      "manualPage": 516,
+      "purpose": "Este registro será habilitado somente para as pessoas jurídicas que efetuaram durante o ano-calendário vendas de bens (tangíveis ou intangíveis) ou prestado serviços, por meio da Internet, para pessoas físicas e jurídicas, residentes ou domiciliadas no Brasil ou no exterior (0020.IND_E-COM_TI = \"S\"), ou seja, que. As pessoas jurídicas que efetuaram vendas de bens tangíveis para órgãos da Administração Pública Direta, por meio da Internet, também deverão preencher este registro.",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "CODIGO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (X400). C 4 - [X400] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CODIGO",
+          "description": "Código, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C 6 - - Sim  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VALOR",
+          "description": "Valor C - - - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_TIPO_DIFERENTE_R",
+          "description": "Verifica se o campo está preenchido quando o tipo da linha é diferente de “R”. Erro"
+        }
+      ],
+      "relatedRecordCodes": ["X410"],
+      "example": "|X400|23|TRANSAÇÕES COM ÓRGÃOS DA ADMINISTRAÇÃO PÚBLICA|| |X400|: Identificação do tipo do registro. |23|: Código da linha. |TRANSAÇÕES COM ÓRGÃOS DA ADMINISTRAÇÃO PÚBLICA|: Descrição da linha. ||: Valor da linha (como a linha corresponde a um rótulo – R – não há valor). |X400|24|Vendas de Bens Tangíveis Realizadas para Órgãos da Administração Pública|100000,00| |X400|: Identificação do tipo do registro. |24|: Código da linha.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X410": {
+      "block": "X",
+      "name": "Comércio Eletrônico – Informação de Homepage/Servidor",
+      "manualPage": 519,
+      "purpose": "Este registro será habilitado somente para as pessoas jurídicas que efetuaram durante o ano-calendário, por meio da Internet, vendas de bens tangíveis (corpóreos), de bens intangíveis (incorpóreos) ou prestado serviços para pessoas físicas ou jurídicas, residentes ou domiciliadas no Brasil ou no exterior (0020.IND_E-COM_TI = \"S\").",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "PAIS",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (X410) C 4 - [X410] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "PAIS",
+          "description": "País: País em que disponibiliza homepage ou mantém servidor à sua disposição. Código do país, conforme tabela do Sped (Disponibilizada no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). N 3 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "IND_HOME_DISP",
+          "description": "Indicador de Homepage Disponível: S – Sim N – Não A pessoa jurídica deverá marcar “Sim” ou “Não”, para cada país selecionado, onde tenha o domínio de sua homepage registrado, caso disponibilize, ou não, efetivamente sua homepage. A disponibilização efetiva da homepage se dá por meio do conhecer ao público de seu conteúdo. Atenção: Deve assinalar “Não” neste campo, a pessoa jurídica que tenha efetuado somente o registro de sua homepage num determinado país e não tenha construído ou disponibilizad",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "IND_SERV_DISP",
+          "description": "Indicador de Disponibilidade de Servidor: S – Sim N – Não A pessoa jurídica que, por meio de sua homepage, aceite pedidos de compra, receba pagamentos, preste serviços ou efetue a entrega de bens digitais por meio de download deve selecionar “Sim” neste campo, para cada país selecionado, para informar o país onde mantém os servidores que estão à sua disposição. Para que um servidor seja considerado à sua disposição basta que ele seja o meio pelo qual a pessoa jurídica atue no comércio eletrônico",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_HOMEPAGE_SERVIDOR",
+          "description": "Verfica se,  para  cada  X410.PAIS, X410.IND_HOME_DISP igual a “S” e X410.IND_SERV_DISP igual a “N” ou    X410.IND_HOME_DISP igual a “N” e X410.IND_SERV_DISP igual a “S”. Caso a regra não seja cumprida, o sistema gera um erro."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|X410|105|S|N| |X410|: Identificação do tipo do registro. |105|: Código do país (105 = “Brasil”). |S|: Homepage disponível (S = Sim). |N|: Servidor não disponível (N = Não).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X420": {
+      "block": "X",
+      "name": "Royalties Recebidos ou Pagos a Beneficiários do Brasil e do Exterior",
+      "manualPage": 521,
+      "purpose": "Este registro será habilitado somente para as pessoas jurídicas que, durante o ano-calendário, tiveram recebimentos ou pagamentos de pessoas físicas ou jurídicas, residentes ou domiciliadas no Brasil ou no exterior, a título de royalties (0020.IND_ROY_REC = “S” (Sim) ou 0020.IND_ROY_PAG = “S”) relativos a:",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "TIP_ROY + PAIS",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (X420) C 4 - [X420] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "TIP_ROY",
+          "description": "Indicar se são royalties recebidos ou pagos a beneficiários no Brasil e no exterior. Tipo dos royalties: R - Recebido P – Pago C 1 - [R; P] Sim  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 3,
+          "code": "PAIS",
+          "description": "País: País ou a dependência de país de residência ou de domicílio da pessoa física ou jurídica que efetuou o pagamento ou a remessa do valor recebido ou pago pela pessoa",
+          "required": null
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_ROYALTIES_BRASIL",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_ROYALTIES_EXTERIOR",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_X420_OBRIGATORIO_R",
+          "description": "Verifica, quando 0020.IND_ROY_REC igual a “S”, se existe X420.TIP_ROY igual a “R”. Se a regra não for cumprida, o sistema gera um erro."
+        },
+        {
+          "code": "REGRA_X420_OBRIGATORIO_P",
+          "description": "Verifica, quando 0020.IND_ROY_PAG igual a “S”, se existe X420.TIP_ROY igual a “P”. Se a regra não for cumprida, o sistema gera um erro."
+        },
+        {
+          "code": "REGRA_X420_PREENCHIDO",
+          "description": "Verifica se, pelo menos, um campo de valor foi informado. Se a regra não for cumprida, o sistema gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["X430"],
+      "example": "Exemplos: 1) Pessoa jurídica domiciliada na França possui conta corrente no Canadá e a partir desta remete royalties para a pessoa jurídica declarante. Nesse caso, o país a ser selecionado é a França. 2) Pessoa jurídica declarante efetua remessa, por conta e ordem do beneficiário do pagamento que é residente no Japão, para conta corrente localizada nos Estados Unidos da América. Nesse caso, o país a ser selecionado é o Japão. Código do país, conforme tabela do Sped (Disponibilizada no programa da ECF no",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X430": {
+      "block": "X",
+      "name": "Rendimentos Relativos a Serviços, Juros e Dividendos Recebidos do Brasil e do Exterior",
+      "manualPage": 527,
+      "purpose": "Este registro será habilitado somente para as pessoas jurídicas, durante o ano-calendário, com rendimentos relativos a (0020.IND_REND_SERV = \"S\"):",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "PAIS",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (X430) C 4 - [X430] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "PAIS",
+          "description": "País: País ou a dependência de país de residência ou de domicílio da pessoa física ou jurídica que efetuou o pagamento ou a remessa dos valores recebidos pela",
+          "required": null
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_CAMPOS_X430",
+          "description": "Verifica se, pelo menos, um dos campos 3 a 8 está preenchido, quando os campos 1 e 2 estiverem preenchidos. Se a regra não cumprida, o sistema gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["X420"],
+      "example": "Exemplo: Pessoa jurídica domiciliada na França possui conta corrente no Canadá e a partir desta remete valor pela prestação de serviço de assistência técnica para a pessoa jurídica declarante. Nesse caso, o país a ser selecionado é a França. Código do país, conforme tabela do Sped (Disponibilizada no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). N 3 - - Sim",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X450": {
+      "block": "X",
+      "name": "Pagamentos ou Remessas a Título de Serviços, Juros e Dividendos a Beneficiários do Brasil e do Exterior",
+      "manualPage": 534,
+      "purpose": "Este registro será habilitado somente para as pessoas jurídicas que, durante o ano-calendário, realizaram pagamentos/remessas, a residentes ou domiciliados no exterior ou a pessoas físicas ou jurídicas residentes ou domiciliadas no Brasil ou no exterior (0020. IND_PGTO_REM = “S”).",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "PAIS",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (X450) C 4 - [X450] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "PAIS",
+          "description": "País: País ou a dependência de país de residência ou domicílio da pessoa física ou jurídica destinatária do pagamento ou da remessa efetuados pela pessoa jurídica",
+          "required": null
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": [],
+      "example": "Exemplo: Pessoa jurídica declarante efetua remessa, por conta e ordem do beneficiário do pagamento que é residente no Japão, para conta corrente localizada nos Estados Unidos da América. Nesse caso, o país a ser selecionado é o Japão. Código do país, conforme tabela do Sped (Disponibilizada no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). N 3 - - Sim",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X451": {
+      "block": "X",
+      "name": "Pagamentos ou Remessas a Título de Serviços, Juros e Dividendos a Beneficiários do Brasil e do Exterior – Demais Informações",
+      "manualPage": 535,
+      "purpose": "Este registro será habilitado somente para as pessoas jurídicas que, durante o ano-calendário, realizaram pagamentos/remessas, a residentes ou domiciliados no exterior ou a pessoas físicas ou jurídicas residentes ou domiciliadas no Brasil ou no exterior (0020. IND_PGTO_REM = “S”), de valores relativos a:",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "CODIGO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (X451). C 4 - [X451] Sim  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 2,
+          "code": "CODIGO",
+          "description": "Código, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C 6 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VALOR",
+          "description": "Valor C - - - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_TIPO_DIFERENTE_R",
+          "description": "Verifica se o campo está preenchido quando o tipo da linha é diferente de “R”. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|X451|1|Despesas - Produtos e Serviços Brasileiros|100000,00| |X451|: Identificação do tipo do registro. |1|: Código da linha. |Despesas - Produtos e Serviços Brasileiros |: Descrição da linha. |100000,00|: Valor da linha (R$ 100.000,00).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X460": {
+      "block": "X",
+      "name": "Inovação Tecnológica e Desenvolvimento Tecnológico",
+      "manualPage": 539,
+      "purpose": "Este registro deverá ser preenchido pela pessoa jurídica que realizou, durante o ano-calendário, atividades de pesquisa tecnológica e desenvolvimento de inovação tecnológica para os fins de que trata o Decreto n o 5.798, de 7 de junho de 2006, com redação dada pelo art. 1 o do Decreto n o 6.909, de 22 de julho de 2009, ou o Decreto n o 6.260, de 20 de novembro de 2007, com redação dada pelo art. 2º do Decreto n o 6.909, de 2009, ou, ainda, pela pessoa jurídica que tenha executado, direta ou indiretamente, programas de desenvolvimento tecnológico industrial ou agropecuário (PDTI/PDTA) de que trata o Decreto n o 949, de 5 de outubro de 1993.",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "CODIGO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (X460). C 4 - [X460] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CODIGO",
+          "description": "Código, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C 6 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VALOR",
+          "description": "Valor C - - - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_TIPO_DIFERENTE_R",
+          "description": "Verifica se o campo está preenchido quando o tipo da linha é diferente de “R”. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|X460|17|PROGRAMA DE DESENVOLVIMENTO TECNOLÓGICO INDUSTRIAL E AGROPECUÁRIO (PDTI / PDTA - LEI Nº 8.661/1993)|| |X460|: Identificação do tipo do registro. |17|: Código da linha. |PROGRAMA DE DESENVOLVIMENTO TECNOLÓGICO INDUSTRIAL E AGROPECUÁRIO (PDTI / PDTA - LEI Nº 8.661/1993)|: Descrição da linha. ||: Valor da linha (como a linha corresponde a um rótulo – R – não há valor).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X470": {
+      "block": "X",
+      "name": "Capacitação de Informática e Inclusão Digital",
+      "manualPage": 541,
+      "purpose": "Este registro deverá ser preenchido pela pessoa jurídica que tiver investido em atividades de pesquisa e desenvolvimento em tecnologias da informação no âmbito dos programas de capacitação e competitividade dos setores de informática e automação e tecnologias da informação de que tratam a Lei nº 8.248, de 23 de outubro de 1991, a Lei nº 10.176, de 11 de janeiro de 2001, a Lei nº 11.077, de 30 de dezembro de 2004, a Lei nº 12.249, de 11 de junho de 2010, e a Lei nº 12.431, de 24 de junho de 2011, regulamentadas pelo Decreto nº 5.906, de 26 de setembro de 2006, ou ter efetuado venda a varejo nos termos dos arts. 28 a 30 da Lei nº 11.196, de 2005, com redação dada pelo art. 17 da Lei nº 12.249, de 2010, que dispõem sobre o programa de inclusão digital.",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "CODIGO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (X470). C 4 - [X470] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CODIGO",
+          "description": "Código, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C 6 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VALOR",
+          "description": "Valor C - - - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_TIPO_DIFERENTE_R",
+          "description": "Verifica se o campo está preenchido quando o tipo da linha é diferente de “R”. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|X470|12|PROGRAMA DE INCLUSÃO DIGITAL - LEI Nº 11.196/2005|| |X470|: Identificação do tipo do registro. |12|: Código da linha. |PROGRAMA DE INCLUSÃO DIGITAL - LEI Nº 11.196/2005|: Descrição da linha. ||: Valor da linha (como a linha corresponde a um rótulo – R – não há valor).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X480": {
+      "block": "X",
+      "name": "Benefícios Fiscais – Parte I",
+      "manualPage": 543,
+      "purpose": "Este registro deverá ser preenchido pela pessoa jurídica:",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "CODIGO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (X480). C 4 - [X480] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CODIGO",
+          "description": "Código, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C 6 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VALOR",
+          "description": "Valor NS 19 2 - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_TIPO_DIFERENTE_R",
+          "description": "Verifica se o campo está preenchido quando o tipo da linha é diferente de “R”. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|X480|166|Aquisições, no Mercado Interno, de Óleo Combustível do Tipo Bunker (art. 2°)|100000,00| |X480|: Identificação do tipo do registro. |166|: Código da linha. |Aquisições, no Mercado Interno, de Óleo Combustível do Tipo Bunker (art. 2°) |: Descrição da linha. |100000,00|: Valor da linha (R$ 100.000,00).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X485": {
+      "block": "X",
+      "name": "Benefícios Fiscais – Parte II",
+      "manualPage": 546,
+      "purpose": "O Manual do Leiaute 12 identifica este registro como “Benefícios Fiscais – Parte II” no Bloco X; a ocorrência, os campos e as validações abaixo reproduzem a seção oficial do registro.",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "CODIGO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (X485). C 4 - [X485] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "TIPO_BENEF",
+          "description": "Tipo do Benefício: 1 – REPES 2 – RECAP 3 – PADIS 4 – REIDI 5 – RECINE 6 – RETID 7 – ÓLEO BUNKER 8 – REPORTO 9 – RET II 10 - RET - PMCMV e/ou RET – PCVA 11 – RET - EEI 12 – ENTIDADE BENEFICENTE DE ASSISTÊNCIA SOCIAL IMUNE DE CONTRIBUIÇÕES SOCIAIS 13 – REPETRO – INDUSTRIALIZAÇÃO 14 – REPETRO - NACIONAL 15 – REPETRO – PERMANENTE 16 – REPETRO - TEMPORÁRIO C 2 - [1;2;3;4;5;6; 7;8;9;10;11; 12;13;14;15; 16] Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "ATO_DECL",
+          "description": "Número do Ato Declaratório: Número do Ato Declaratório Executivo (ADE) emitido pela RFB, que habilitou a pessoa jurídica no: - Repes (Lei nº 11.196, de 2005, art. 1º, § único; Decreto nº 5.712, de 2006, art. 3º, caput; IN SRF nº 630, de 2006, art. 7º, caput). - Recap (Lei nº 11.196, de 2005, art. 12, § único; Decreto nº 5.649, de 2005, art. 2º, caput; IN RFB nº 1911, de 2019, art. 569, caput). - Padis (Decreto nº 10.615, de 2021, art. 8º, caput; IN RFB nº 1976, de 2020, art. 6º, caput). - Reidi",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "CNPJ_INCORP",
+          "description": "Inscrição da “Incorporação Afetada” no Cadastro Nacional da Pessoa Jurídica (CNPJ) Inscrição no CNPJ (formato CC.CCC.CCC/CCCC-CC - deverá ser preenchido sem pontos ou barra) de cada incorporação, quantas forem vinculadas ao evento “109 - Inscrição de Incorporação Imobiliária - Patrimônio de Afetação\", consoante art. 3º, II, da IN RFB nº 1.435, de 2013. Somente preencher quando X485.TIPO_BENEF for igual a “9 – RET-II”. C 014 - Não",
+          "required": false
+        },
+        {
+          "number": 5,
+          "code": "ID_OBRA_2018",
+          "description": "Identificação da Obra/Construção - CONTRATO FIRMADO OU OBRAS INICIADAS ATÉ 31 DE DEZEMBRO DE 2018. N 018 - Não  Somente preencher quando X485.TIPO_BENEF for igual a “10 - RET - PMCMV e/ou RET – PCVA”.",
+          "required": false
+        },
+        {
+          "number": 6,
+          "code": "ID_OBRA_2020",
+          "description": "Identificação da Obra/Construção - CONTRATO FIRMADO OU OBRAS INICIADAS A PARTIR DE 1º DE JANEIRO DE 2020. Somente preencher quando X485.TIPO_BENEF for igual a “10 - RET - PMCMV e/ou RET – PCVA”. N 018 - Não",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "ID_OBRA_EEI",
+          "description": "Identificação da Obra/Construção. Somente preencher quando X485.TIPO_BENEF for igual a “11 – RET-EEI”. N 018 - Não",
+          "required": false
+        },
+        {
+          "number": 8,
+          "code": "PORT_CEBAS",
+          "description": "Número da Portaria que concedeu o CEBAS Atual Número da Portaria, publicada no Diário Oficial da União (DOU) que concedeu o Certificado de Entidade Beneficente de Assistência Social (CEBAS) vigente, emitido pela autoridade executiva federal responsável pela área de saúde, educação ou assistência social, conforme a área de atuação preponderante da entidade (Lei Complementar nº 187, de 2021, art. 35). O campo deve ser preenchido no seguinte formato: NNN/AAAA. Somente preencher quando X485.TIPO_BEN",
+          "required": false
+        },
+        {
+          "number": 10,
+          "code": "DT_INI_PORT_CEBAS",
+          "description": "Data de Início de Vigência da Portaria que concedeu o CEBAS Atual Data de início de vigência da Portaria, publicada no Diário Oficial da União (DOU) que concedeu/renovou o Certificado de Entidade Beneficente de Assistência Social (CEBAS) atual, emitido pela autoridade executiva federal responsável pela área de saúde, educação ou assistência social, conforme a área de atuação preponderante da entidade (Lei Complementar nº 187, de 2021, arts. 35 a 37). O campo deve ser preenchido no seguinte forma",
+          "required": false
+        },
+        {
+          "number": 11,
+          "code": "DT_FIN_PORT_CEBAS",
+          "description": "Data de Fim de Vigência da Portaria que concedeu o CEBAS Atual N 008 DDMMAAAA Não  Data de fim de vigência da Portaria, publicada no Diário Oficial da União (DOU) que concedeu/renovou o Certificado de Entidade Beneficente de Assistência Social (CEBAS) atual, emitido pe",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_NAO_PREENCHER_INCORP",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_INCORP_OBRIGAT",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CNPJ_DIFERENTE",
+          "description": "Verifica se X485.CNPJ é diferente do 0000.CNPJ."
+        },
+        {
+          "code": "REGRA_VALIDA_CNPJ",
+          "description": "Verifica se a regra de formação do código é válida. Erro"
+        },
+        {
+          "code": "REGRA_NAO_PREENCHER_ID_OBRA_2018",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_ID_OBRA_2018_OBRIGAT",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_NAO_PREENCHER_ID_OBRA_2020",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_ID_OBRA_2020_OBRIGAT",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_NAO_PREENCHER_ID_OBRA_EEI",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_ID_OBRA_EEI_OBRIGAT",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_NAO_PREENCHER_PORT_CEBAS",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_PORT_CEBAS_OBRIGAT",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_PORT_CEBAS_DT_FIN_MENOR",
+          "description": "Verifica se a data informada neste campo é maior que a data informada no campo X485.DT_INI_PORT_CEBAS. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|X485|1|1111111112023||||||||| |X485|: Identificação do tipo do registro. |1|: Tipo do Benefício (1 = REPES). |11111111 |: Número do ato declaratório. ||: Incorporação Afetada no CNPJ (Não aplicável). ||: Identificação da Obra/Construção até 31/12/2018 (Não aplicável). ||: Identificação da Obra/Construção a partir de 01/01/2020 (Não aplicável). ||: Identificação da Obra/Construção (Não aplicável).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X490": {
+      "block": "X",
+      "name": "Polo Industrial de Manaus e Amazônia Ocidental",
+      "manualPage": 552,
+      "purpose": "Este registro deverá ser preenchido pela pessoa jurídica localizada na área de atuação da Superintendência da Zona Franca de Manaus (Suframa) beneficiária dos incentivos de que tratam o Decreto- lei nº 288, de 28 de fevereiro de 1967, e alterações posteriores; e a Lei nº 8.387, de 30 de dezembro de 1991, com as alterações e introduções posteriores; ou beneficiária dos incentivos de que trata o Decreto-lei nº 356, de 15 de agosto de 1968, e alterações posteriores.",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "CODIGO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (X490). C 4 - [X490] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CODIGO",
+          "description": "Código, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C 6 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VALOR",
+          "description": "Valor C - - - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_TIPO_DIFERENTE_R",
+          "description": "Verifica se o campo está preenchido quando o tipo da linha é diferente de “R”. Erro"
+        }
+      ],
+      "relatedRecordCodes": ["X470"],
+      "example": "|X490|1|PÓLO INDUSTRIAL DE MANAUS (ZFM)|| |X490|: Identificação do tipo do registro. |1|: Código da linha. |PÓLO INDUSTRIAL DE MANAUS (ZFM)|: Descrição da linha. ||: Valor da linha (como a linha corresponde a um rótulo – R – não há valor).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X500": {
+      "block": "X",
+      "name": "Zonas de Processamento de Exportação (ZPE)",
+      "manualPage": 554,
+      "purpose": "Este registro deverá ser preenchido pela pessoa jurídica autorizada a operar em Zonas de Processamento de Exportação, voltadas para a produção de bens a serem comercializados no exterior, de acordo com o estabelecido pela Lei n o 11.508, de 20 de julho de 2007, com alterações introduzidas pela Lei n o 11.732, de 30 de junho de 2008, pela Lei n o 12.507, de 11 de outubro de 2011, e pela Lei n o",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "CODIGO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (X500). C 4 - [X500] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CODIGO",
+          "description": "Código, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VALOR",
+          "description": "Valor C - - - Não  ",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_TIPO_DIFERENTE_R",
+          "description": "Verifica se o campo está preenchido quando o tipo da linha é diferente de “R”. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|X500|1|ZPE (LEI Nº 11.508/2007, ALTERADA PELA LEI Nº 11.732/2008)|| |X500|: Identificação do tipo do registro. |1|: Código da linha. |ZPE (LEI Nº 11.508/2007, ALTERADA PELA LEI Nº 11.732/2008)|: Descrição da linha. ||: Valor da linha (como a linha corresponde a um rótulo – R – não há valor).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X510": {
+      "block": "X",
+      "name": "Áreas de Livre Comércio (ALC)",
+      "manualPage": 556,
+      "purpose": "Este registro deverá ser preenchido pelas pessoas jurídicas autorizadas a operar nas Áreas de Livre Comércio (ALC) de Boa Vista, Bonfim, Tabatinga, Macapá e Santana, Brasiléia, Cruzeiro do Sul ou Guajará-Mirim, beneficiárias dos incentivos de que tratam a Lei n o 8.256, de 25 de novembro de 1991, a Lei n o 11.732, de 30 de junho de 2008, a Lei n o 7.965, de 22 de dezembro de 1989, a Lei n o",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "CODIGO",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (X510). C 4 - [X510] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "CODIGO",
+          "description": "Código, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCRICAO",
+          "description": "Descrição, conforme tabela dinâmica do Sped (Disponibilizada no item III deste registro e no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas). C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VALOR",
+          "description": "Valor C - - - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DUPLICIDADE_DESPREZADA",
+          "description": "Verifica se o registro já foi importado anteriormente, de acordo com a chave e os registros pais. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_DESPREZADA",
+          "description": "Verifica  se  o  registro  existe  na  importação,  mas  não  será  importado  por  não  existir  na  tabela  dinâmica  devido  às  configurações  do  bloco  0  ou  da  tabela dinâmica. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_LINHA_ATUALIZADA",
+          "description": "Verifica se o registro está desatualizado em relação à tabela da RFB. Se a regra não for cumprida, a ECF gera um aviso."
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_TIPO_DIFERENTE_R",
+          "description": "Verifica se o campo está preenchido quando o tipo da linha é diferente de “R”. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|X510|1|ALC (Lei nº 7.965/1989, Lei nº 8.210/1991, Lei nº 8.256/1991, alterada pela Lei nº 11.732/2008, Lei nº 8.387/1991, 8.857/1994 e Decreto nº 517/1992)|| |X510|: Identificação do tipo do registro. |1|: Código da linha. |ALC (Lei nº 7.965/1989, Lei nº 8.210/1991, Lei nº 8.256/1991, alterada pela Lei nº 11.732/2008, Lei nº 8.387/1991, 8.857/1994 e Decreto nº 517/1992)|: Descrição da linha. ||: Valor da linha (como a linha corresponde a um rótulo – R – não há valor).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "X990": {
+      "block": "X",
+      "name": "Encerramento do Bloco X",
+      "manualPage": 558,
+      "purpose": "O Manual do Leiaute 12 identifica este registro como “Encerramento do Bloco X” no Bloco X; a ocorrência, os campos e as validações abaixo reproduzem a seção oficial do registro.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (X990). C 4 - [X990] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "QTD_LIN",
+          "description": "Quantidade total de registros do Bloco X. N - - - Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": [],
+      "example": "|X990|: Identificação do tipo do registro. |212|: A quantidade total de registros do Bloco X é 212 (duzentos e doze registros).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    }
+  }
+}

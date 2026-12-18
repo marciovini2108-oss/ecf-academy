@@ -1,0 +1,133 @@
+/*
+ * Design tokens — ECF/ECD Academy
+ * Fonte única das cores, tipografia, espaçamento e layout. Os valores espelham
+ * design-tokens.json (importável no Figma via Tokens Studio).
+ * Tema: escuro (padrão) e claro, via [data-theme] (definido por useTheme).
+ */
+:root {
+  color-scheme: dark;
+
+  --ds-bg-page: #101511;
+  --ds-surface-1: #171d18;
+  --ds-surface-2: #1e271f;
+  --ds-surface-3: #222a24;
+  --ds-surface-sunken: #0d120e;
+  --ds-tint-brand: #202d1e;
+  --ds-tint-brand-strong: #2a3c27;
+
+  --ds-border-default: #354039;
+  --ds-border-medium: #48554c;
+  --ds-border-control: #708077;
+  --ds-border-brand: #5e7549;
+  --ds-border-brand-strong: #78965a;
+
+  --ds-text: #f2f6f3;
+  --ds-text-body: #d0dad4;
+  --ds-text-muted: #a9b8af;
+  --ds-text-faint: #8b9a91;
+
+  --ds-link: #a8c987;
+  --ds-link-hover: #c1d7a8;
+
+  --ds-action: #789b4a;
+  --ds-on-action: #0f1411;
+  --ds-accent: #8ba969;
+  --ds-accent-2: #6f8f47;
+  --ds-focus: #a8c987;
+
+  --ds-warning: #e2b65d;
+  --ds-warning-text: #ecd39a;
+  --ds-warning-tint: #211e14;
+  --ds-warning-border: #7a6732;
+  --ds-info: #8bc6ff;
+  --ds-info-text: #c5dcf4;
+  --ds-info-border: #52749a;
+  --ds-danger: #ff8a80;
+  --ds-danger-tint: #2a1716;
+  --ds-violet: #c4a0ff;
+
+  --ds-shadow: 0 16px 36px rgb(0 0 0 / 0.36);
+
+  --ds-font-sans: "Inter Variable", Inter, "Segoe UI", system-ui, sans-serif;
+  --ds-font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace,
+    "Cascadia Mono", Consolas, monospace;
+
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 24px;
+  --ds-space-6: 32px;
+  --ds-space-7: 48px;
+  --ds-space-8: 64px;
+
+  --ds-radius-sm: 6px;
+  --ds-radius-md: 10px;
+  --ds-radius-lg: 14px;
+  --ds-radius-pill: 999px;
+
+  --ds-sidebar-width: 264px;
+  --ds-sidebar-rail: 68px;
+  --ds-topbar-height: 60px;
+  --ds-toc-width: 224px;
+  --ds-reading-max: 760px;
+  --ds-wide-max: 1120px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --ds-bg-page: #ffffff;
+  --ds-surface-1: #f6f8f7;
+  --ds-surface-2: #eef3f0;
+  --ds-surface-3: #e8efeb;
+  --ds-surface-sunken: #ffffff;
+  --ds-tint-brand: #e3f4ea;
+  --ds-tint-brand-strong: #cfeadb;
+
+  --ds-border-default: #d5ddd8;
+  --ds-border-medium: #c3cec8;
+  --ds-border-control: #7c8b83;
+  --ds-border-brand: #9fd0b5;
+  --ds-border-brand-strong: #00704a;
+
+  --ds-text: #0f1a14;
+  --ds-text-body: #26332b;
+  --ds-text-muted: #4a5a51;
+  --ds-text-faint: #5f6f66;
+
+  --ds-link: #00704a;
+  --ds-link-hover: #004d33;
+
+  --ds-action: #00704a;
+  --ds-on-action: #ffffff;
+  --ds-accent: #00704a;
+  --ds-accent-2: #005c3d;
+  --ds-focus: #00704a;
+
+  --ds-warning: #8a5a00;
+  --ds-warning-text: #6b4500;
+  --ds-warning-tint: #fff4d6;
+  --ds-warning-border: #d9b45a;
+  --ds-info: #0b5cad;
+  --ds-info-text: #0a4a8a;
+  --ds-info-border: #7aa7d6;
+  --ds-danger: #b3261e;
+  --ds-danger-tint: #fdecea;
+  --ds-violet: #6b3fb5;
+
+  --ds-shadow: 0 16px 36px rgb(15 26 20 / 0.16);
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --ds-border-default: #5b6e63;
+    --ds-border-medium: #5b6e63;
+    --ds-text-muted: #d0dad4;
+  }
+  :root[data-theme="light"] {
+    --ds-border-default: #7c8b83;
+    --ds-border-medium: #7c8b83;
+    --ds-text-muted: #26332b;
+  }
+}

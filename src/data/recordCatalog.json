@@ -1,0 +1,1582 @@
+{
+  "schemaVersion": 1,
+  "extractedAt": "2026-11-30",
+  "ecf": {
+    "layout": "12",
+    "scope": "AC 2025 e situações especiais do AC 2026",
+    "manualTitle": "Manual de Orientação do Leiaute 12 da ECF — atualização indicada no portal em 23/07/2026",
+    "legalAct": "ADE Cofis nº 2/2026",
+    "manualUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file",
+    "records": [
+      {
+        "code": "0000",
+        "block": "0",
+        "name": "Abertura do Arquivo Digital e Identificação da Pessoa Jurídica",
+        "manualPage": 60
+      },
+      {
+        "code": "0001",
+        "block": "0",
+        "name": "Abertura do Bloco 0",
+        "manualPage": 69
+      },
+      {
+        "code": "0010",
+        "block": "0",
+        "name": "Parâmetros de Tributação",
+        "manualPage": 70
+      },
+      {
+        "code": "0020",
+        "block": "0",
+        "name": "Parâmetros Complementares",
+        "manualPage": 79
+      },
+      {
+        "code": "0021",
+        "block": "0",
+        "name": "Parâmetros de Identificação dos Tipos de Programa",
+        "manualPage": 94
+      },
+      {
+        "code": "0030",
+        "block": "0",
+        "name": "Dados Cadastrais",
+        "manualPage": 99
+      },
+      {
+        "code": "0035",
+        "block": "0",
+        "name": "Identificação das SCP",
+        "manualPage": 101
+      },
+      {
+        "code": "0930",
+        "block": "0",
+        "name": "Identificação dos Signatários da ECF",
+        "manualPage": 102
+      },
+      {
+        "code": "0990",
+        "block": "0",
+        "name": "Encerramento do Bloco 0",
+        "manualPage": 106
+      },
+      {
+        "code": "C001",
+        "block": "C",
+        "name": "Abertura do Bloco C",
+        "manualPage": 107
+      },
+      {
+        "code": "C040",
+        "block": "C",
+        "name": "Identificador da ECD",
+        "manualPage": 108
+      },
+      {
+        "code": "C050",
+        "block": "C",
+        "name": "Plano de Contas da ECD",
+        "manualPage": 110
+      },
+      {
+        "code": "C051",
+        "block": "C",
+        "name": "Plano de Contas Referencial",
+        "manualPage": 111
+      },
+      {
+        "code": "C053",
+        "block": "C",
+        "name": "Subcontas Correlatas",
+        "manualPage": 112
+      },
+      {
+        "code": "C100",
+        "block": "C",
+        "name": "Centro de Custos",
+        "manualPage": 113
+      },
+      {
+        "code": "C150",
+        "block": "C",
+        "name": "Identificação do Período dos Saldos Periódicos das Contas",
+        "manualPage": 114
+      },
+      {
+        "code": "C155",
+        "block": "C",
+        "name": "Detalhes dos Saldos Contábeis das Contas",
+        "manualPage": 115
+      },
+      {
+        "code": "C157",
+        "block": "C",
+        "name": "Transferência de Saldos do Plano de Contas Anterior",
+        "manualPage": 116
+      },
+      {
+        "code": "C350",
+        "block": "C",
+        "name": "Identificação da Data dos Saldos das Contas de Resultado Antes do Encerramento",
+        "manualPage": 117
+      },
+      {
+        "code": "C355",
+        "block": "C",
+        "name": "Detalhes dos Saldos das Contas de Resultado Antes do Encerramento",
+        "manualPage": 118
+      },
+      {
+        "code": "C990",
+        "block": "C",
+        "name": "Encerramento do Bloco C",
+        "manualPage": 119
+      },
+      {
+        "code": "E001",
+        "block": "E",
+        "name": "Abertura do Bloco E",
+        "manualPage": 120
+      },
+      {
+        "code": "E010",
+        "block": "E",
+        "name": "Saldos Finais Recuperados da ECF Anterior",
+        "manualPage": 121
+      },
+      {
+        "code": "E015",
+        "block": "E",
+        "name": "Contas Contábeis Mapeadas",
+        "manualPage": 122
+      },
+      {
+        "code": "E020",
+        "block": "E",
+        "name": "Saldos Finais das Contas na Parte B do e-Lalur da ECF Imediatamente Anterior",
+        "manualPage": 124
+      },
+      {
+        "code": "E030",
+        "block": "E",
+        "name": "Identificação do Período",
+        "manualPage": 125
+      },
+      {
+        "code": "E155",
+        "block": "E",
+        "name": "Detalhes dos Saldos Contábeis Calculados com Base nas ECD",
+        "manualPage": 127
+      },
+      {
+        "code": "E355",
+        "block": "E",
+        "name": "Detalhes dos Saldos das Contas de Resultado Antes do Encerramento",
+        "manualPage": 128
+      },
+      {
+        "code": "E990",
+        "block": "E",
+        "name": "Encerramento do Bloco E",
+        "manualPage": 129
+      },
+      {
+        "code": "J001",
+        "block": "J",
+        "name": "Abertura do Bloco J",
+        "manualPage": 130
+      },
+      {
+        "code": "J050",
+        "block": "J",
+        "name": "Plano de Contas do Contribuinte",
+        "manualPage": 131
+      },
+      {
+        "code": "J051",
+        "block": "J",
+        "name": "Plano de Contas Referencial",
+        "manualPage": 134
+      },
+      {
+        "code": "J053",
+        "block": "J",
+        "name": "Subcontas Correlatas",
+        "manualPage": 136
+      },
+      {
+        "code": "J100",
+        "block": "J",
+        "name": "Centro de Custos",
+        "manualPage": 139
+      },
+      {
+        "code": "J990",
+        "block": "J",
+        "name": "Encerramento do Bloco J",
+        "manualPage": 140
+      },
+      {
+        "code": "K001",
+        "block": "K",
+        "name": "Abertura do Bloco K",
+        "manualPage": 141
+      },
+      {
+        "code": "K030",
+        "block": "K",
+        "name": "Identificação dos Períodos e Formas de Apuração do IRPJ e da CSLL no Ano-Calendário",
+        "manualPage": 142
+      },
+      {
+        "code": "K155",
+        "block": "K",
+        "name": "Detalhes dos Saldos Contábeis (Depois do Encerramento do Resultado do Período)",
+        "manualPage": 145
+      },
+      {
+        "code": "K156",
+        "block": "K",
+        "name": "Mapeamento Referencial do Saldo",
+        "manualPage": 148
+      },
+      {
+        "code": "K355",
+        "block": "K",
+        "name": "Saldos Finais das Contas Contábeis de Resultado Antes do Encerramento",
+        "manualPage": 150
+      },
+      {
+        "code": "K356",
+        "block": "K",
+        "name": "Mapeamento Referencial dos Saldos Finais das Contas Contábeis de Resultado Antes do Encerramento",
+        "manualPage": 152
+      },
+      {
+        "code": "K915",
+        "block": "K",
+        "name": "Justificativa para Divergência de Saldos Contábeis das Contas Patrimoniais Recuperados da ECD",
+        "manualPage": 154
+      },
+      {
+        "code": "K935",
+        "block": "K",
+        "name": "Justificativa para Divergência de Saldos Contábeis das Contas de Resultado Recuperados da ECD",
+        "manualPage": 158
+      },
+      {
+        "code": "K990",
+        "block": "K",
+        "name": "Encerramento do Bloco K",
+        "manualPage": 161
+      },
+      {
+        "code": "L001",
+        "block": "L",
+        "name": "Abertura do Bloco L",
+        "manualPage": 219
+      },
+      {
+        "code": "L030",
+        "block": "L",
+        "name": "Identificação dos Períodos e Formas de Apuração do IRPJ e da CSLL no Ano-Calendário",
+        "manualPage": 220
+      },
+      {
+        "code": "L100",
+        "block": "L",
+        "name": "Balanço Patrimonial",
+        "manualPage": 223
+      },
+      {
+        "code": "L200",
+        "block": "L",
+        "name": "Método de Avaliação do Estoque Final",
+        "manualPage": 228
+      },
+      {
+        "code": "L210",
+        "block": "L",
+        "name": "Informativo da Composição de Custos",
+        "manualPage": 229
+      },
+      {
+        "code": "L300",
+        "block": "L",
+        "name": "Demonstração do Resultado Líquido no Período Fiscal",
+        "manualPage": 231
+      },
+      {
+        "code": "L990",
+        "block": "L",
+        "name": "Encerramento do Bloco L",
+        "manualPage": 234
+      },
+      {
+        "code": "M001",
+        "block": "M",
+        "name": "Abertura do Bloco M",
+        "manualPage": 235
+      },
+      {
+        "code": "M010",
+        "block": "M",
+        "name": "Identificação da Conta na Parte B do e-Lalur e do e-Lacs",
+        "manualPage": 236
+      },
+      {
+        "code": "M030",
+        "block": "M",
+        "name": "Identificação dos Períodos e Formas de Apuração do IRPJ e da CSLL das Empresas Tributadas pelo Lucro Real",
+        "manualPage": 240
+      },
+      {
+        "code": "M300",
+        "block": "M",
+        "name": "Demonstração do Lucro Real – Lançamentos da Parte A do e-Lalur",
+        "manualPage": 243
+      },
+      {
+        "code": "M305",
+        "block": "M",
+        "name": "Conta da Parte B do e-Lalur",
+        "manualPage": 249
+      },
+      {
+        "code": "M310",
+        "block": "M",
+        "name": "Contas Contábeis Relacionadas ao Lançamento da Parte A do e-Lalur",
+        "manualPage": 251
+      },
+      {
+        "code": "M312",
+        "block": "M",
+        "name": "Números dos Lançamentos Relacionados à Conta Contábil",
+        "manualPage": 253
+      },
+      {
+        "code": "M315",
+        "block": "M",
+        "name": "Identificação de Processos Judiciais e Administrativos Referentes ao Lançamento",
+        "manualPage": 254
+      },
+      {
+        "code": "M350",
+        "block": "M",
+        "name": "Demonstração da Base de Cálculo da CSLL – Lançamentos da Parte A do e-Lacs",
+        "manualPage": 255
+      },
+      {
+        "code": "M355",
+        "block": "M",
+        "name": "Conta da Parte B do e-Lacs",
+        "manualPage": 261
+      },
+      {
+        "code": "M360",
+        "block": "M",
+        "name": "Contas Contábeis Relacionadas ao Lançamento da Parte A do e-Lacs",
+        "manualPage": 263
+      },
+      {
+        "code": "M362",
+        "block": "M",
+        "name": "Números dos Lançamentos Relacionados à Conta Contábil",
+        "manualPage": 265
+      },
+      {
+        "code": "M365",
+        "block": "M",
+        "name": "Identificação de Processos Judiciais e Administrativos Referentes ao Lançamento",
+        "manualPage": 266
+      },
+      {
+        "code": "M410",
+        "block": "M",
+        "name": "Lançamento na Conta da Parte B do e-Lalur e do e-Lacs sem Reflexo na Parte A",
+        "manualPage": 267
+      },
+      {
+        "code": "M415",
+        "block": "M",
+        "name": "Identificação de Processos Judiciais e Administrativos Referentes ao Lançamento",
+        "manualPage": 269
+      },
+      {
+        "code": "M500",
+        "block": "M",
+        "name": "Controle de Saldos das Contas da Parte B do e-Lalur e do e-Lacs",
+        "manualPage": 270
+      },
+      {
+        "code": "M510",
+        "block": "M",
+        "name": "Controle de Saldos das Contas Padrão da Parte B do e-Lalur e do e-Lacs",
+        "manualPage": 272
+      },
+      {
+        "code": "M990",
+        "block": "M",
+        "name": "Encerramento do Bloco M",
+        "manualPage": 274
+      },
+      {
+        "code": "N001",
+        "block": "N",
+        "name": "Abertura do Bloco N",
+        "manualPage": 275
+      },
+      {
+        "code": "N030",
+        "block": "N",
+        "name": "Identificação dos Períodos e Formas de Apuração do IRPJ e da CSLL das Empresas Tributadas pelo Lucro Real",
+        "manualPage": 276
+      },
+      {
+        "code": "N500",
+        "block": "N",
+        "name": "Base de Cálculo do IRPJ Sobre o Lucro Real Após as Compensações de Prejuízos",
+        "manualPage": 279
+      },
+      {
+        "code": "N600",
+        "block": "N",
+        "name": "Demonstração do Lucro da Exploração",
+        "manualPage": 281
+      },
+      {
+        "code": "N605",
+        "block": "N",
+        "name": "Contas Contábeis Utilizadas na Apuração do Lucro da Exploração",
+        "manualPage": 284
+      },
+      {
+        "code": "N610",
+        "block": "N",
+        "name": "Cálculo da Isenção e Redução do Imposto Sobre o Lucro Real",
+        "manualPage": 286
+      },
+      {
+        "code": "N615",
+        "block": "N",
+        "name": "Informações da Base de Cálculo dos Incentivos Fiscais",
+        "manualPage": 290
+      },
+      {
+        "code": "N620",
+        "block": "N",
+        "name": "Apuração do IRPJ Mensal por Estimativa",
+        "manualPage": 295
+      },
+      {
+        "code": "N630",
+        "block": "N",
+        "name": "Apuração do IRPJ Com Base no Lucro Real",
+        "manualPage": 297
+      },
+      {
+        "code": "N650",
+        "block": "N",
+        "name": "Base de Cálculo da CSLL Após as Compensações da Base de Cálculo Negativa",
+        "manualPage": 300
+      },
+      {
+        "code": "N660",
+        "block": "N",
+        "name": "Apuração da CSLL Mensal por Estimativa",
+        "manualPage": 302
+      },
+      {
+        "code": "N670",
+        "block": "N",
+        "name": "Apuração da CSLL Com Base no Lucro Real",
+        "manualPage": 306
+      },
+      {
+        "code": "N990",
+        "block": "N",
+        "name": "Encerramento do Bloco N",
+        "manualPage": 308
+      },
+      {
+        "code": "P001",
+        "block": "P",
+        "name": "Abertura do Bloco P",
+        "manualPage": 325
+      },
+      {
+        "code": "P030",
+        "block": "P",
+        "name": "Identificação dos Períodos e Formas de Apuração do IRPJ e da CSLL das Empresas Tributadas pelo Lucro Presumido",
+        "manualPage": 326
+      },
+      {
+        "code": "P100",
+        "block": "P",
+        "name": "Balanço Patrimonial",
+        "manualPage": 328
+      },
+      {
+        "code": "P130",
+        "block": "P",
+        "name": "Demonstração das Receitas Incentivadas do Lucro Presumido",
+        "manualPage": 332
+      },
+      {
+        "code": "P150",
+        "block": "P",
+        "name": "Demonstrativo do Resultado Líquido no Período Fiscal",
+        "manualPage": 335
+      },
+      {
+        "code": "P200",
+        "block": "P",
+        "name": "Apuração da Base de Cálculo do IRPJ com Base no Lucro Presumido",
+        "manualPage": 338
+      },
+      {
+        "code": "P230",
+        "block": "P",
+        "name": "Cálculo da Isenção e Redução do Lucro Presumido",
+        "manualPage": 340
+      },
+      {
+        "code": "P300",
+        "block": "P",
+        "name": "Cálculo do IRPJ com Base no Lucro Presumido",
+        "manualPage": 342
+      },
+      {
+        "code": "P400",
+        "block": "P",
+        "name": "Apuração da Base de Cálculo da CSLL com Base no Lucro Presumido",
+        "manualPage": 344
+      },
+      {
+        "code": "P500",
+        "block": "P",
+        "name": "Cálculo da CSLL com Base no Lucro Presumido",
+        "manualPage": 346
+      },
+      {
+        "code": "P990",
+        "block": "P",
+        "name": "Encerramento do Bloco P",
+        "manualPage": 348
+      },
+      {
+        "code": "Q001",
+        "block": "Q",
+        "name": "Abertura do Bloco Q",
+        "manualPage": 349
+      },
+      {
+        "code": "Q100",
+        "block": "Q",
+        "name": "Demonstrativo do Livro Caixa",
+        "manualPage": 350
+      },
+      {
+        "code": "Q990",
+        "block": "Q",
+        "name": "Encerramento do Bloco Q",
+        "manualPage": 352
+      },
+      {
+        "code": "S001",
+        "block": "S",
+        "name": "Abertura do Bloco S",
+        "manualPage": 353
+      },
+      {
+        "code": "S030",
+        "block": "S",
+        "name": "Identificação dos Períodos e Formas de Apuração do IRPJ e da CSLL das Empresas Tributadas como TEF",
+        "manualPage": 355
+      },
+      {
+        "code": "S100",
+        "block": "S",
+        "name": "Balanço Patrimonial",
+        "manualPage": 357
+      },
+      {
+        "code": "S150",
+        "block": "S",
+        "name": "Demonstrativo do Resultado Líquido no Período Fiscal",
+        "manualPage": 360
+      },
+      {
+        "code": "S200",
+        "block": "S",
+        "name": "Apuração dos Tributos a Pagar Incidentes em TEF/SAF",
+        "manualPage": 363
+      },
+      {
+        "code": "S300",
+        "block": "S",
+        "name": "Cálculo do IRPJ",
+        "manualPage": 365
+      },
+      {
+        "code": "S500",
+        "block": "S",
+        "name": "Cálculo da CSLL",
+        "manualPage": 367
+      },
+      {
+        "code": "S700",
+        "block": "S",
+        "name": "Cálculo dos Demais Tributos",
+        "manualPage": 369
+      },
+      {
+        "code": "T001",
+        "block": "T",
+        "name": "Abertura do Bloco T",
+        "manualPage": 382
+      },
+      {
+        "code": "T030",
+        "block": "T",
+        "name": "Identificação dos Períodos e Formas de Apuração do IRPJ e da CSLL das Empresas Tributadas pelo Lucro Arbitrado",
+        "manualPage": 383
+      },
+      {
+        "code": "T120",
+        "block": "T",
+        "name": "Apuração da Base de Cálculo do IRPJ com Base no Lucro Arbitrado",
+        "manualPage": 385
+      },
+      {
+        "code": "T150",
+        "block": "T",
+        "name": "Cálculo do IRPJ com Base no Lucro Arbitrado",
+        "manualPage": 387
+      },
+      {
+        "code": "T170",
+        "block": "T",
+        "name": "Apuração da Base de Cálculo da CSLL com Base no Lucro Arbitrado",
+        "manualPage": 389
+      },
+      {
+        "code": "T181",
+        "block": "T",
+        "name": "Cálculo da CSLL com Base no Lucro Arbitrado",
+        "manualPage": 391
+      },
+      {
+        "code": "T990",
+        "block": "T",
+        "name": "Encerramento do Bloco T",
+        "manualPage": 393
+      },
+      {
+        "code": "U001",
+        "block": "U",
+        "name": "Abertura do Bloco U",
+        "manualPage": 399
+      },
+      {
+        "code": "U030",
+        "block": "U",
+        "name": "Identificação dos Períodos e Formas de Apuração do IRPJ e da CSLL das Empresas Imunes e Isentas",
+        "manualPage": 400
+      },
+      {
+        "code": "U100",
+        "block": "U",
+        "name": "Balanço Patrimonial",
+        "manualPage": 402
+      },
+      {
+        "code": "U150",
+        "block": "U",
+        "name": "Demonstração do Resultado",
+        "manualPage": 407
+      },
+      {
+        "code": "U180",
+        "block": "U",
+        "name": "Cálculo do IRPJ das Empresas Imunes e Isentas",
+        "manualPage": 411
+      },
+      {
+        "code": "U182",
+        "block": "U",
+        "name": "Cálculo da Contribuição Social sobre o Lucro Líquido (CSLL) das Empresas Imunes e Isentas",
+        "manualPage": 413
+      },
+      {
+        "code": "U990",
+        "block": "U",
+        "name": "Encerramento do Bloco U",
+        "manualPage": 415
+      },
+      {
+        "code": "V001",
+        "block": "V",
+        "name": "Abertura do Bloco V",
+        "manualPage": 418
+      },
+      {
+        "code": "V010",
+        "block": "V",
+        "name": "DEREX - Instituição",
+        "manualPage": 419
+      },
+      {
+        "code": "V020",
+        "block": "V",
+        "name": "Responsável pela Movimentação",
+        "manualPage": 420
+      },
+      {
+        "code": "V030",
+        "block": "V",
+        "name": "DEREX – Período - Mês",
+        "manualPage": 421
+      },
+      {
+        "code": "V100",
+        "block": "V",
+        "name": "Demonstrativo dos Recursos em Moeda Estrangeira Decorrentes do Recebimento de Exportações",
+        "manualPage": 422
+      },
+      {
+        "code": "V990",
+        "block": "V",
+        "name": "Encerramento do Bloco V",
+        "manualPage": 424
+      },
+      {
+        "code": "W001",
+        "block": "W",
+        "name": "Abertura do Bloco W",
+        "manualPage": 429
+      },
+      {
+        "code": "W100",
+        "block": "W",
+        "name": "Informações sobre o Grupo Multinacional e a Entidade Declarante – Declaração País-a-País",
+        "manualPage": 430
+      },
+      {
+        "code": "W200",
+        "block": "W",
+        "name": "Declaração País-a-País",
+        "manualPage": 442
+      },
+      {
+        "code": "W250",
+        "block": "W",
+        "name": "Declaração País-a-País – Entidades Integrantes",
+        "manualPage": 453
+      },
+      {
+        "code": "W300",
+        "block": "W",
+        "name": "Observações Adicionais – Declaração País-a-País",
+        "manualPage": 459
+      },
+      {
+        "code": "W990",
+        "block": "W",
+        "name": "Encerramento do Bloco W",
+        "manualPage": 462
+      },
+      {
+        "code": "X001",
+        "block": "X",
+        "name": "Abertura do Bloco X",
+        "manualPage": 463
+      },
+      {
+        "code": "X280",
+        "block": "X",
+        "name": "Atividades Incentivadas – PJ em Geral",
+        "manualPage": 464
+      },
+      {
+        "code": "X292",
+        "block": "X",
+        "name": "Operações com o Exterior – Pessoa Não Vinculada/Não Interposta/País sem Tributação Favorecida",
+        "manualPage": 475
+      },
+      {
+        "code": "X340",
+        "block": "X",
+        "name": "Identificação da Participação no Exterior",
+        "manualPage": 477
+      },
+      {
+        "code": "X350",
+        "block": "X",
+        "name": "Participações no Exterior – Resultado do Período de Apuração",
+        "manualPage": 481
+      },
+      {
+        "code": "X351",
+        "block": "X",
+        "name": "Demonstrativo de Resultados e de Imposto Pago no Exterior",
+        "manualPage": 485
+      },
+      {
+        "code": "X352",
+        "block": "X",
+        "name": "Demonstrativo de Resultados no Exterior Auferidos por Intermédio de Coligadas",
+        "manualPage": 489
+      },
+      {
+        "code": "X353",
+        "block": "X",
+        "name": "Demonstrativo de Consolidação",
+        "manualPage": 490
+      },
+      {
+        "code": "X354",
+        "block": "X",
+        "name": "Demonstrativo de Prejuízos Acumulados",
+        "manualPage": 492
+      },
+      {
+        "code": "X355",
+        "block": "X",
+        "name": "Demonstrativo de Rendas Ativas e Passivas",
+        "manualPage": 494
+      },
+      {
+        "code": "X356",
+        "block": "X",
+        "name": "Demonstrativo de Estrutura Societária",
+        "manualPage": 496
+      },
+      {
+        "code": "X357",
+        "block": "X",
+        "name": "Investidoras Diretas",
+        "manualPage": 497
+      },
+      {
+        "code": "X360",
+        "block": "X",
+        "name": "Informações Gerais Sobre Preços de Transferência",
+        "manualPage": 499
+      },
+      {
+        "code": "X365",
+        "block": "X",
+        "name": "Informações Sobre as Contrapartes nas Transações Controladas",
+        "manualPage": 501
+      },
+      {
+        "code": "X366",
+        "block": "X",
+        "name": "Entidades Com as Quais Realiza Transações Controladas",
+        "manualPage": 502
+      },
+      {
+        "code": "X370",
+        "block": "X",
+        "name": "Informações Sobre as Transações Controladas",
+        "manualPage": 504
+      },
+      {
+        "code": "X371",
+        "block": "X",
+        "name": "Informações Sobre Ajustes Compensatórios",
+        "manualPage": 510
+      },
+      {
+        "code": "X375",
+        "block": "X",
+        "name": "Informações Relacionadas aos Métodos",
+        "manualPage": 511
+      },
+      {
+        "code": "X390",
+        "block": "X",
+        "name": "Origem e Aplicação de Recursos – Imunes e Isentas",
+        "manualPage": 514
+      },
+      {
+        "code": "X400",
+        "block": "X",
+        "name": "Comércio Eletrônico e Tecnologia da Informação – Informações das Vendas",
+        "manualPage": 516
+      },
+      {
+        "code": "X410",
+        "block": "X",
+        "name": "Comércio Eletrônico – Informação de Homepage/Servidor",
+        "manualPage": 519
+      },
+      {
+        "code": "X420",
+        "block": "X",
+        "name": "Royalties Recebidos ou Pagos a Beneficiários do Brasil e do Exterior",
+        "manualPage": 521
+      },
+      {
+        "code": "X430",
+        "block": "X",
+        "name": "Rendimentos Relativos a Serviços, Juros e Dividendos Recebidos do Brasil e do Exterior",
+        "manualPage": 527
+      },
+      {
+        "code": "X450",
+        "block": "X",
+        "name": "Pagamentos ou Remessas a Título de Serviços, Juros e Dividendos a Beneficiários do Brasil e do Exterior",
+        "manualPage": 534
+      },
+      {
+        "code": "X451",
+        "block": "X",
+        "name": "Pagamentos ou Remessas a Título de Serviços, Juros e Dividendos a Beneficiários do Brasil e do Exterior – Demais Informações",
+        "manualPage": 535
+      },
+      {
+        "code": "X460",
+        "block": "X",
+        "name": "Inovação Tecnológica e Desenvolvimento Tecnológico",
+        "manualPage": 539
+      },
+      {
+        "code": "X470",
+        "block": "X",
+        "name": "Capacitação de Informática e Inclusão Digital",
+        "manualPage": 541
+      },
+      {
+        "code": "X480",
+        "block": "X",
+        "name": "Benefícios Fiscais – Parte I",
+        "manualPage": 543
+      },
+      {
+        "code": "X485",
+        "block": "X",
+        "name": "Benefícios Fiscais – Parte II",
+        "manualPage": 546
+      },
+      {
+        "code": "X490",
+        "block": "X",
+        "name": "Polo Industrial de Manaus e Amazônia Ocidental",
+        "manualPage": 552
+      },
+      {
+        "code": "X500",
+        "block": "X",
+        "name": "Zonas de Processamento de Exportação (ZPE)",
+        "manualPage": 554
+      },
+      {
+        "code": "X510",
+        "block": "X",
+        "name": "Áreas de Livre Comércio (ALC)",
+        "manualPage": 556
+      },
+      {
+        "code": "X990",
+        "block": "X",
+        "name": "Encerramento do Bloco X",
+        "manualPage": 558
+      },
+      {
+        "code": "Y001",
+        "block": "Y",
+        "name": "Abertura do Bloco Y",
+        "manualPage": 559
+      },
+      {
+        "code": "Y520",
+        "block": "Y",
+        "name": "Pagamentos/Recebimentos do Exterior ou de Não Residentes",
+        "manualPage": 560
+      },
+      {
+        "code": "Y570",
+        "block": "Y",
+        "name": "Demonstrativo do Imposto de Renda e CSLL Retidos na Fonte",
+        "manualPage": 563
+      },
+      {
+        "code": "Y590",
+        "block": "Y",
+        "name": "Ativos no Exterior",
+        "manualPage": 567
+      },
+      {
+        "code": "Y600",
+        "block": "Y",
+        "name": "Identificação e Remuneração de Sócios, Titulares, Dirigentes e Conselheiros",
+        "manualPage": 569
+      },
+      {
+        "code": "Y612",
+        "block": "Y",
+        "name": "Identificação e Rendimentos de Dirigentes e Conselheiros – Imunes ou Isentas",
+        "manualPage": 575
+      },
+      {
+        "code": "Y620",
+        "block": "Y",
+        "name": "Participações Avaliadas Pelo Método de Equivalência Patrimonial",
+        "manualPage": 577
+      },
+      {
+        "code": "Y630",
+        "block": "Y",
+        "name": "Fundos/Clubes de Investimento",
+        "manualPage": 581
+      },
+      {
+        "code": "Y640",
+        "block": "Y",
+        "name": "Participações em Consórcios de Empresas",
+        "manualPage": 583
+      },
+      {
+        "code": "Y650",
+        "block": "Y",
+        "name": "Participantes do Consórcio",
+        "manualPage": 585
+      },
+      {
+        "code": "Y660",
+        "block": "Y",
+        "name": "Dados de Sucessoras",
+        "manualPage": 586
+      },
+      {
+        "code": "Y672",
+        "block": "Y",
+        "name": "Outras Informações (Lucro Presumido ou Lucro Arbitrado)",
+        "manualPage": 588
+      },
+      {
+        "code": "Y680",
+        "block": "Y",
+        "name": "Mês das Informações de Optantes pelo Refis (Lucro Real, Presumido e Arbitrado)",
+        "manualPage": 593
+      },
+      {
+        "code": "Y681",
+        "block": "Y",
+        "name": "Informações de Optantes pelo Refis (Lucros Real, Presumido e Arbitrado)",
+        "manualPage": 594
+      },
+      {
+        "code": "Y682",
+        "block": "Y",
+        "name": "Informações de Optantes pelo Refis – Imunes ou Isentas",
+        "manualPage": 596
+      },
+      {
+        "code": "Y720",
+        "block": "Y",
+        "name": "Informações de Períodos Anteriores",
+        "manualPage": 598
+      },
+      {
+        "code": "Y730",
+        "block": "Y",
+        "name": "Identificação de donatários/destinatários de deduções do IRPJ/CSLL",
+        "manualPage": 601
+      },
+      {
+        "code": "Y750",
+        "block": "Y",
+        "name": "Informações da ECF Calculadas pelo PGE",
+        "manualPage": 605
+      },
+      {
+        "code": "Y800",
+        "block": "Y",
+        "name": "Outras Informações",
+        "manualPage": 607
+      },
+      {
+        "code": "Y990",
+        "block": "Y",
+        "name": "Encerramento do Bloco Y",
+        "manualPage": 610
+      },
+      {
+        "code": "9001",
+        "block": "9",
+        "name": "Abertura do Bloco 9",
+        "manualPage": 611
+      },
+      {
+        "code": "9100",
+        "block": "9",
+        "name": "Avisos da Escrituração",
+        "manualPage": 612
+      },
+      {
+        "code": "9900",
+        "block": "9",
+        "name": "Registros do Arquivo",
+        "manualPage": 614
+      },
+      {
+        "code": "9990",
+        "block": "9",
+        "name": "Encerramento do Bloco 9",
+        "manualPage": 616
+      },
+      {
+        "code": "9999",
+        "block": "9",
+        "name": "Encerramento do Arquivo Digital",
+        "manualPage": 617
+      }
+    ]
+  },
+  "ecd": {
+    "layout": "9",
+    "scope": "Manual de Orientação do Leiaute 9; portal informa ausência de alteração de leiaute no AC 2025",
+    "manualTitle": "Manual de Orientação do Leiaute 9 da ECD — atualização janeiro/2026",
+    "legalAct": "ADE Cofis nº 1/2026",
+    "manualUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file",
+    "records": [
+      {
+        "code": "0000",
+        "block": "0",
+        "name": "Abertura do Arquivo Digital e Identificação do Empresário ou da Sociedade Empresária.",
+        "manualPage": 64
+      },
+      {
+        "code": "0001",
+        "block": "0",
+        "name": "Abertura do Bloco 0",
+        "manualPage": 75
+      },
+      {
+        "code": "0007",
+        "block": "0",
+        "name": "Outras Inscrições Cadastrais da Pessoa Jurídica",
+        "manualPage": 76
+      },
+      {
+        "code": "0020",
+        "block": "0",
+        "name": "Escrituração Contábil Descentralizada",
+        "manualPage": 78
+      },
+      {
+        "code": "0035",
+        "block": "0",
+        "name": "Identificação das SCP",
+        "manualPage": 81
+      },
+      {
+        "code": "0150",
+        "block": "0",
+        "name": "Tabela de Cadastro do Participante",
+        "manualPage": 82
+      },
+      {
+        "code": "0180",
+        "block": "0",
+        "name": "Identificação do Relacionamento com o Participante",
+        "manualPage": 85
+      },
+      {
+        "code": "0990",
+        "block": "0",
+        "name": "Encerramento do Bloco 0",
+        "manualPage": 88
+      },
+      {
+        "code": "C001",
+        "block": "C",
+        "name": "Abertura do Bloco C",
+        "manualPage": 88
+      },
+      {
+        "code": "C040",
+        "block": "C",
+        "name": "Identificação da ECD Recuperada",
+        "manualPage": 89
+      },
+      {
+        "code": "C050",
+        "block": "C",
+        "name": "Plano de Contas Recuperado",
+        "manualPage": 92
+      },
+      {
+        "code": "C051",
+        "block": "C",
+        "name": "Plano de Contas Referencial Recuperado",
+        "manualPage": 93
+      },
+      {
+        "code": "C052",
+        "block": "C",
+        "name": "Indicação dos Códigos de Aglutinação Recuperados",
+        "manualPage": 94
+      },
+      {
+        "code": "C150",
+        "block": "C",
+        "name": "Saldos Periódicos Recuperados – Identificação do Período.",
+        "manualPage": 95
+      },
+      {
+        "code": "C155",
+        "block": "C",
+        "name": "Detalhe dos Saldos Periódicos Recuperados",
+        "manualPage": 96
+      },
+      {
+        "code": "C600",
+        "block": "C",
+        "name": "Demonstrações Contábeis Recuperadas",
+        "manualPage": 98
+      },
+      {
+        "code": "C650",
+        "block": "C",
+        "name": "Demonstração do Resultado do Exercício Recuperada",
+        "manualPage": 99
+      },
+      {
+        "code": "C990",
+        "block": "C",
+        "name": "Encerramento do Bloco C",
+        "manualPage": 101
+      },
+      {
+        "code": "I001",
+        "block": "I",
+        "name": "Abertura do Bloco I",
+        "manualPage": 101
+      },
+      {
+        "code": "I010",
+        "block": "I",
+        "name": "Identificação da Escrituração Contábil",
+        "manualPage": 102
+      },
+      {
+        "code": "I012",
+        "block": "I",
+        "name": "Livros Auxiliares ao Diário ou Livro Principal",
+        "manualPage": 104
+      },
+      {
+        "code": "I015",
+        "block": "I",
+        "name": "Identificação das Contas da Escrituração Resumida a que se Refere a Escrituração Auxiliar",
+        "manualPage": 107
+      },
+      {
+        "code": "I020",
+        "block": "I",
+        "name": "Campos Adicionais",
+        "manualPage": 109
+      },
+      {
+        "code": "I030",
+        "block": "I",
+        "name": "Termo de Abertura do Livro",
+        "manualPage": 113
+      },
+      {
+        "code": "I050",
+        "block": "I",
+        "name": "Plano de Contas",
+        "manualPage": 235
+      },
+      {
+        "code": "I051",
+        "block": "I",
+        "name": "Plano de Contas Referencial",
+        "manualPage": 122
+      },
+      {
+        "code": "I052",
+        "block": "I",
+        "name": "Indicação dos Códigos de Aglutinação",
+        "manualPage": 124
+      },
+      {
+        "code": "I053",
+        "block": "I",
+        "name": "Subcontas Correlatas",
+        "manualPage": 126
+      },
+      {
+        "code": "I075",
+        "block": "I",
+        "name": "Tabela de Histórico Padronizado",
+        "manualPage": 129
+      },
+      {
+        "code": "I100",
+        "block": "I",
+        "name": "Centro de Custos",
+        "manualPage": 130
+      },
+      {
+        "code": "I150",
+        "block": "I",
+        "name": "Saldos Periódicos – Identificação do Período",
+        "manualPage": 131
+      },
+      {
+        "code": "I155",
+        "block": "I",
+        "name": "Detalhe dos Saldos Periódicos",
+        "manualPage": 133
+      },
+      {
+        "code": "I157",
+        "block": "I",
+        "name": "Transferência de Saldos de Plano de Contas Anterior",
+        "manualPage": 140
+      },
+      {
+        "code": "I200",
+        "block": "I",
+        "name": "Lançamento Contábil",
+        "manualPage": 142
+      },
+      {
+        "code": "I250",
+        "block": "I",
+        "name": "Partidas do Lançamento",
+        "manualPage": 147
+      },
+      {
+        "code": "I300",
+        "block": "I",
+        "name": "Balancetes Diários – Identificação da Data",
+        "manualPage": 152
+      },
+      {
+        "code": "I310",
+        "block": "I",
+        "name": "Detalhes do Balancete Diário",
+        "manualPage": 153
+      },
+      {
+        "code": "I350",
+        "block": "I",
+        "name": "Saldo das Contas de Resultado Antes do Encerramento – Identificação da Data",
+        "manualPage": 155
+      },
+      {
+        "code": "I355",
+        "block": "I",
+        "name": "Detalhes dos Saldos das Contas de Resultado Antes do Encerramento",
+        "manualPage": 157
+      },
+      {
+        "code": "I500",
+        "block": "I",
+        "name": "Parâmetros de Impressão e Visualização do Razão Auxiliar com Leiaute Parametrizável",
+        "manualPage": 160
+      },
+      {
+        "code": "I510",
+        "block": "I",
+        "name": "Definição de Campos do Livro Razão Auxiliar com Leiaute Parametrizável",
+        "manualPage": 161
+      },
+      {
+        "code": "I550",
+        "block": "I",
+        "name": "Detalhes do Livro Razão Auxiliar com Leiaute Parametrizável",
+        "manualPage": 163
+      },
+      {
+        "code": "I555",
+        "block": "I",
+        "name": "Totais no Livro Razão Auxiliar com Leiaute Parametrizável",
+        "manualPage": 166
+      },
+      {
+        "code": "I990",
+        "block": "I",
+        "name": "Encerramento do Bloco I",
+        "manualPage": 169
+      },
+      {
+        "code": "J001",
+        "block": "J",
+        "name": "Abertura do Bloco J",
+        "manualPage": 169
+      },
+      {
+        "code": "J005",
+        "block": "J",
+        "name": "Demonstrações Contábeis",
+        "manualPage": 171
+      },
+      {
+        "code": "J100",
+        "block": "J",
+        "name": "Balanço Patrimonial",
+        "manualPage": 174
+      },
+      {
+        "code": "J150",
+        "block": "J",
+        "name": "Demonstração do Resultado do Exercício (DRE)",
+        "manualPage": 180
+      },
+      {
+        "code": "J210",
+        "block": "J",
+        "name": "DLPA – Demonstração de Lucros ou Prejuízos Acumulados/DMPL – Demonstração de Mutações do Patrimônio Líquido",
+        "manualPage": 186
+      },
+      {
+        "code": "J215",
+        "block": "J",
+        "name": "Fato Contábil que Altera a Conta Lucros Acumulados ou a Conta Prejuízos Acumulados ou Todo o Patrimônio Líquido",
+        "manualPage": 189
+      },
+      {
+        "code": "J800",
+        "block": "J",
+        "name": "Outras Informações",
+        "manualPage": 190
+      },
+      {
+        "code": "J801",
+        "block": "J",
+        "name": "Termo de Verificação para Fins de Substituição da ECD",
+        "manualPage": 192
+      },
+      {
+        "code": "J900",
+        "block": "J",
+        "name": "Termo de Encerramento",
+        "manualPage": 195
+      },
+      {
+        "code": "J930",
+        "block": "J",
+        "name": "Signatários da Escrituração",
+        "manualPage": 197
+      },
+      {
+        "code": "J932",
+        "block": "J",
+        "name": "Signatários do Termo de Verificação para Fins de Substituição da ECD",
+        "manualPage": 203
+      },
+      {
+        "code": "J935",
+        "block": "J",
+        "name": "Identificação dos Auditores Independentes",
+        "manualPage": 206
+      },
+      {
+        "code": "J990",
+        "block": "J",
+        "name": "Encerramento do Bloco J",
+        "manualPage": 208
+      },
+      {
+        "code": "K001",
+        "block": "K",
+        "name": "Abertura do Bloco K",
+        "manualPage": 208
+      },
+      {
+        "code": "K030",
+        "block": "K",
+        "name": "Período da Escrituração Contábil Consolidada",
+        "manualPage": 209
+      },
+      {
+        "code": "K100",
+        "block": "K",
+        "name": "Relação das Empresas Consolidadas",
+        "manualPage": 211
+      },
+      {
+        "code": "K110",
+        "block": "K",
+        "name": "Relação dos Eventos Societários",
+        "manualPage": 215
+      },
+      {
+        "code": "K115",
+        "block": "K",
+        "name": "Empresas Participantes do Evento Societário",
+        "manualPage": 217
+      },
+      {
+        "code": "K200",
+        "block": "K",
+        "name": "Plano de Contas Consolidado",
+        "manualPage": 219
+      },
+      {
+        "code": "K210",
+        "block": "K",
+        "name": "Mapeamento para Planos de Contas das Empresas Consolidadas",
+        "manualPage": 222
+      },
+      {
+        "code": "K300",
+        "block": "K",
+        "name": "Saldos das Contas Consolidadas",
+        "manualPage": 223
+      },
+      {
+        "code": "K310",
+        "block": "K",
+        "name": "Empresas Detentoras das Parcelas do Valor Eliminado Total",
+        "manualPage": 225
+      },
+      {
+        "code": "K315",
+        "block": "K",
+        "name": "Empresas Contrapartes das Parcelas do Valor Eliminado Total",
+        "manualPage": 235
+      },
+      {
+        "code": "K990",
+        "block": "K",
+        "name": "Encerramento do Bloco K",
+        "manualPage": 229
+      },
+      {
+        "code": "9001",
+        "block": "9",
+        "name": "Abertura do Bloco 9",
+        "manualPage": 229
+      },
+      {
+        "code": "9900",
+        "block": "9",
+        "name": "Registros do Arquivo",
+        "manualPage": 230
+      },
+      {
+        "code": "9990",
+        "block": "9",
+        "name": "Encerramento do Bloco 9",
+        "manualPage": 231
+      },
+      {
+        "code": "9999",
+        "block": "9",
+        "name": "Encerramento do Arquivo Digital",
+        "manualPage": null
+      }
+    ]
+  }
+}

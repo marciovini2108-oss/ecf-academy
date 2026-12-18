@@ -1,0 +1,1040 @@
+{
+  "records": {
+    "0000": {
+      "block": "0",
+      "name": "Abertura do Arquivo Digital e Identificação da Pessoa Jurídica",
+      "manualPage": 60,
+      "purpose": "Este registro identifica unicamente uma escrituração no PGE por meio dos seguintes campos: - 0000.CNPJ – Campo CNPJ (CNPJ BÁSICO – 8 primeiras posições); - 0000.COD_SCP – Campo CNPJ da SCP; e - 0000.DT_FIN – Campo data fim da ECF.",
+      "hierarchy": "0",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (0000). C 4 - [0000] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "NOME_ESC",
+          "description": "Texto fixo contendo a identificação do tipo de Sped (LECF). C 4 - [LECF] Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_VER",
+          "description": "Código da versão do leiaute. Observação: Para o ano-calendário 2025 e situações especiais de 2026, o leiaute é o 0012. C 4 - - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "CNPJ",
+          "description": "Preencher este campo com o número de inscrição no Cadastro Nacional da Pessoa Jurídica (CNPJ) do declarante. Observação: No caso de arquivo de Sociedade em Conta de Participação (SCP), deve ser informado neste campo o CNPJ do sócio ostensivo. O CNPJ da SCP, no caso de arquivo da SCP, será informado no campo 0000.COD_SCP. C 14 - - Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "NOME",
+          "description": "Nome empresarial da pessoa jurídica ou da Sociedade em Conta de Participação (SCP). C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "IND_SIT_INI_PER",
+          "description": "Indicador do Início do Período: 0 – Regular (Início no primeiro dia do ano). 1 – Abertura (Início de atividades no ano-calendário). 2 – Resultante de fusão ou cisão total. 3 – Resultante de Mudança de Qualificação da Pessoa Jurídica. 4 – Início de obrigatoriedade da entrega no curso do ano calendário - Exclusão do Simples. 5 – Resultante de desenquadramento como imune ou isenta do IRPJ). 6 – Realizou incorporação ou remanescente de cisão parcial. 7 – Retorno às atividades de empresas inativas 8",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "SIT_ESPECIAL",
+          "description": "Indicador de Situação Especial e Outros Eventos: 0 – Normal (Sem ocorrência de situação especial ou evento) 1 – Extinção 2 – Fusão 3 – Incorporação \\ Incorporada 4 – Incorporação \\ Incorporadora 5 – Cisão Total 6 – Cisão Parcial 7 – Mudança de Qualificação da Pessoa Jurídica 8 – Desenquadramento de Imune/Isenta; 9 – Inclusão no Simples Nacional C 1 - [0; 1; 2; 3; 4; 5; 6; 7; 8; 9] Sim",
+          "required": true
+        },
+        {
+          "number": 8,
+          "code": "PAT_REMAN_CIS",
+          "description": "Patrimônio Remanescente em Caso de Cisão (%). Observação: Necessário para o controle de saldos na conta da parte B do LALUR. N 8 4 [0 a 100] Não",
+          "required": false
+        },
+        {
+          "number": 9,
+          "code": "DT_SIT_ESP",
+          "description": "Data da Situação Especial ou Evento: Informar a data da deliberação do evento ou, em caso de extinção da pessoa jurídica, a data em que se ultimou a sua liquidação. N 8 - - Não",
+          "required": false
+        },
+        {
+          "number": 10,
+          "code": "DT_INI",
+          "description": "Data do Início do Período: Data inicial das informações contidas no arquivo. Este campo deve ser preenchido com a data inicial do período correspondente ao ano- calendário a que se referir a ECF. N 8 - - Sim",
+          "required": true
+        },
+        {
+          "number": 11,
+          "code": "DT_FIN",
+          "description": "Data do Fim do Período: Data final das informações contidas no arquivo. A data correspondente ao período final é 31 de dezembro, no caso de situação normal. Nos demais casos, o período final é deve ser com base na data do evento. Atenção: Considera-se período final, nos casos de situação especial, as seguintes datas: a) Extinção: A data em que se ultimou a liquidação da pessoa jurídica; b) Fusão, Incorporação/Incorporada, Incorporação/Incorporadora, Cisão Total, Cisão Parcial e Inclusão no Simpl",
+          "required": false
+        },
+        {
+          "number": 12,
+          "code": "RETIFICADORA",
+          "description": "A pessoa jurídica deve assinalar este campo no caso de escrituração retificadora ou escrituração com mudança de forma de tributação: S – ECF retificadora N – ECF original F – ECF original com mudança de forma de tributação (Art. 7º, § 2º, da Instrução Normativa RFB nº 2.004/2021). A pessoa jurídica poderá efetuar a remessa de arquivo em retificação ao arquivo anteriormente remetido, observando-se a permissão, as regras e prazos estabelecidos pela Secretaria da Receita Federal do Brasil (RFB). At",
+          "required": true
+        },
+        {
+          "number": 13,
+          "code": "NUM_REC",
+          "description": "Número do Recibo da ECF Anterior (hashcode): Este campo deve ser preenchido com o número constante no recibo de entrega da ECF a ser retificada, nos casos de 0000.RETIFICADORA = “S” ou “F”. C 40 - - Não",
+          "required": false
+        },
+        {
+          "number": 14,
+          "code": "TIP_ECF",
+          "description": "Indicador do Tipo da ECF: 0 – ECF de empresa não participante de SCP como sócio ostensivo. 1 – ECF de empresa participante de SCP como sócio ostensivo. 2 – ECF da SCP. N 1 - [0; 1; 2] Sim",
+          "required": true
+        },
+        {
+          "number": 15,
+          "code": "COD_SCP",
+          "description": "CNPJ da SCP (ANEXOS I e VIII, da Instrução Normativa RFB nº 2.119, de 08 de dezembro de 2022). Observação: Só deve ser preenchido pela própria SCP (Não é preenchido pelo sócio ostensivo). C 14 - - Não",
+          "required": false
+        },
+        {
+          "number": 16,
+          "code": "EVENTO_SCP",
+          "description": "Situações de eventos, sem ser especial, que envolvem as SCPs. Indicador de Eventos de ECP: 0 – Normal (Sem ocorrência de evento de SCP) 1 – Alteração do Sócio Ostensiva N 1 - [0;1] Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_LEIAUTE_VIGENTE",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDA_CNPJ",
+          "description": "Verifica se a regra de formação do código é válida. Erro"
+        },
+        {
+          "code": "REGRA_PAT_REMAN_CIS_OBRIGATORIO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_NAO_PREENCHER_SIT_ESP_CISAO_PARCIAL",
+          "description": "Verifica se o campo está em branco quando 0000.SIT_ESPECIAL for diferente de “6” (Cisão Parcial). Erro"
+        },
+        {
+          "code": "REGRA_DT_SIT_OBRIGATORIO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_NAO_PREENCHER_SIT_ESP_NORMAL",
+          "description": "Verifica se campo está em branco quando 0000.SIT_ESPECIAL for igual a “0” (Normal = Sem situação especial no período). Erro"
+        },
+        {
+          "code": "REGRA_DATA_MINIMA",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_DT_INICIO_ESCRITURACAO",
+          "description": "Verifica,  quando  o  0000.IND_SIT_INI_PER  é  igual  a  “0”  (Normal),  se  0000.DT_INI  é  igual  a 01/01/XXXX."
+        },
+        {
+          "code": "REGRA_SEM_LEIAUTE",
+          "description": "Verifica se, para o ano informado, há leiaute disponível."
+        },
+        {
+          "code": "REGRA_INTERPOLACAO_PGE",
+          "description": "Verifica se existe no programa da ECF outra escrituração que compreende ou está compreendicda no período da escrituração a ser criada ou importada."
+        },
+        {
+          "code": "REGRA_DATA_INI_MAIOR",
+          "description": "Verifica se 0000.DT_FIN foi preenchido com a data maior que a data informada em 0000.DT_INI."
+        },
+        {
+          "code": "REGRA_ANO_DIFERENTE",
+          "description": "Verifica se o ano informado em 0000.DT_FIN é igual ao ano informado em 0000.DT_INI."
+        },
+        {
+          "code": "REGRA_DT_FINAL_ESCRITURACAO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_EVENTO_ACONTECIMENTO",
+          "description": "Verifica: - Quando 0000.SIT_ESPECIAL for igual a “1” (Extinção), “2” (Fusão), “3” (Incorporação/Incorporada), “4” (Incorporação/Incorporadora), “5” (Cisão Total) ou “6” (Cisão Parcial), se 0000.DT_FIN é igual a 0000.DT_SIT_ESP. - Quando 0000.SIT_ESPECIAL for “7” (Transformação), “8” (Desenquadramento de Imune e Isenta” ou “9” (Inclusão no Simples Nacional), se 0000.DT_FIN é igual a 0000.DT_SIT_ESP – 1. Erro"
+        },
+        {
+          "code": "REGRA_REC_ANTERIOR_OBRIGATORIO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_DV_RECIBO",
+          "description": "Verifica se o número do recibo informado é válido."
+        },
+        {
+          "code": "REGRA_NRO_REC_ANTERIOR_NAO_SE_APLICA",
+          "description": "Verifica,  quando  0000.RETIFICADORA  é  igual  a  “N”  (ECF  Original),  se 0000.NUM_REC não está preenchido. Erro"
+        },
+        {
+          "code": "REGRA_SCP_OBRIGATORIO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_SCP_NAO_PREENCHER",
+          "description": "Verifica, quando 0000.TIP_ECF é igual a “0” (ECF de empresa não participante de SCP como sócio ostensivo) ou “1” (ECF de empresa participante de SCP como sócio ostensivo), se 0000.COD_SCP não está preenchido."
+        },
+        {
+          "code": "REGRA_VALIDA_TAM_SCP",
+          "description": "O campo 0000.COD_SCP da SCP deve conter exatamente 14 números."
+        },
+        {
+          "code": "REGRA_CNPJ_DIFERENTE_SCP",
+          "description": "Verifica se 0000.COD_SCP é diferente de 0000.CNPJ."
+        },
+        {
+          "code": "REGRA_EVENTO_SCP_OBRIGATORIO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_EVENTO_SCP_NAO_PREENCHER",
+          "description": "Verifica 0000.EVENTO_SCP está   preenchido E (0000.TIP_ECF   é   diferente   de   2 OU 0000.SIT_ESPECIAL diferente de zero)."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|0000|LECF|0011|11111111000191|EMPRESA TESTE|0|0|||01012025|31122025|N||0|| |0000|: Identificação do tipo do registro. |LECF|: Identificação do tipo de Sped (LECF = Escrituração Contábil Fiscal). |0009|: Código da versão do leiaute (Versão 0011). |11111111000191|: CNPJ: (11.111.111/0001-91). |EMPRESA TESTE|: Nome empresarial. |0|: Indicador de início do período (0 = Regular – início no primeiro dia do ano). |0|: Situação especial (0 = Normal – sem ocorrência de situação especial ou evento).",
+      "observation": "O exemplo impresso neste trecho usa COD_VER 0011; a definição do próprio campo COD_VER para o escopo do Manual indica 0012. Confira a versão vigente ao gerar o arquivo.",
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "0001": {
+      "block": "0",
+      "name": "Abertura do Bloco 0",
+      "manualPage": 69,
+      "purpose": "O Manual do Leiaute 12 identifica este registro como “Abertura do Bloco 0” no Bloco 0; a ocorrência, os campos e as validações abaixo reproduzem a seção oficial do registro.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (0001). C 4 - [0001] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "IND_DAD",
+          "description": "Indicador de movimento: 0 – Bloco com dados informados. 1 – Bloco sem dados informados. N 1 - [0;1] Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OCORRENCIA_UNITARIA_ARQ",
+          "description": "Verifica se registro ocorreu apenas uma vez por arquivo, considerando a chave “0001” (REG). Se a regra não for cumprida, a ECF gera um erro."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|0001|0| |0001|: Identificação do tipo do registro. |0|: Indica que o bloco possui dados informados.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "0010": {
+      "block": "0",
+      "name": "Parâmetros de Tributação",
+      "manualPage": 70,
+      "purpose": "Apresenta os parâmetros fiscais que identificam quais blocos e registros serão preenchidos.",
+      "hierarchy": "2",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (0010). C 4 - [0010] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "HASH_ECF_ANTERIOR",
+          "description": "Hashcode da ECF do período imediatamente anterior a ser recuperado. Campo preenchido automaticamente pelo sistema. C 40 - - Não",
+          "required": false
+        },
+        {
+          "number": 3,
+          "code": "OPT_REFIS",
+          "description": "Indicador de Optante pelo Refis: S - Sim N – Não A pessoa jurídica deve assinalar este campo quando for optante pelo Programa de Recuperação Fiscal (Refis). Atenção: Este campo só deve ser assinalado pela pessoa jurídica optante pelo Programa de Recuperação Fiscal (Refis), instituído pela Lei nº 9.964, de 10 de abril de 2000, e que dele não tenha sido excluída. A pessoa jurídica que for apenas optante pelo Parcelamento Especial (Paes) de que trata a Lei nº 10.684, de 30 de maio de 2003, e outros",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "FORMA_TRIB",
+          "description": "Forma de Tributação: 1 – Lucro Real. 2 – Lucro Real/Arbitrado. 3 – Lucro Presumido/Real. N 1 - [1;2;3;4;5;6;7;8;9; 10] Sim  4 – Lucro Presumido/Real/Arbitrado. 5 – Lucro Presumido. 6 – Lucro Arbitrado. 7 – Lucro Presumido/Arbitrado. 8 – Imune do IRPJ. 9 – Isenta do IRPJ",
+          "required": false
+        },
+        {
+          "number": 5,
+          "code": "FORMA_APUR",
+          "description": "Indicador do Período de Apuração do IRPJ e da CSLL: T – Trimestral A – Anual C 1 - [T;A] Não",
+          "required": false
+        },
+        {
+          "number": 6,
+          "code": "COD_QUALIF_PJ",
+          "description": "Qualificação da Pessoa Jurídica: 01 – PJ em Geral 02 – PJ Componente do Sistema Financeiro 03 – Sociedades Seguradoras, de Capitalização ou Entidade Aberta de Previdência Complementar 04 – SAF – Sociedade Anônima de Futebol Atenção: Não preencher no caso de imunes e isentas (preencher o 0010.TIP_ENT). C 2 - [01;02;03;04] Não",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "FORMA_TRIB_PER",
+          "description": "Forma de Tributação no Período: Forma de tributação no período considerando para cada trimestre no formato XXXX onde X é igual a: 0 – ZERO – Não informado – trimestre não compreendido no período de apuração. R – Real P – Presumido A – Arbitrado E – Real Estimativa (somente utilizado no caso da observação abaixo). S – TEF/SAF Observação: Caso 0010.FORMA_TRIB seja igual “3” (Presumido/Real) ou “4” (Presumido/Real/Arbitrado) e houver opção pelo REFIS (0010.OPT_REFIS), o período tributado pelo lucro",
+          "required": false
+        },
+        {
+          "number": 8,
+          "code": "MES_BAL_RED",
+          "description": "Forma de Apuração da Estimativa Mensal: Indicação da forma de apuração da estimativa mensal, quando 0010.FORMA_APUR = “A”, considerando o formato XXXXXXXXXXXX onde X é referente a um mês e é igual a: 0 – Fora do Período: Fora do período de apuração/ Forma de tributação diferente de “R” ou “E”. E – Receita Bruta: Estimativa com base na receita bruta e acréscimos. B – Balanço ou Balancete: Estimativa com base no balanço ou balancete de suspensão/redução. Os meses correspondentes a trimestres marca",
+          "required": false
+        },
+        {
+          "number": 9,
+          "code": "TIP_ESC_PRE",
+          "description": "Escrituração: C – Obrigada a entregar a ECD ou entrega facultativa (haverá recuperação dos dados). L – Não obrigada a entregar a ECD/Livro Caixa (Opção do Lucro Presumido - parágrafo único do art. 45 da Lei nº 8.981, de 1995). Atenção: - Este campo deve ser preenchido pelas pessoas jurídicas tributadas pelo lucro presumido e as imunes ou isentas. - Caso a pessoa jurídica entregue a ECD facultativamente e não queira recuperar os dados da ECD, deve utilizar a opção “L”. C 1 - [L;C] Não Anexo ao At",
+          "required": false
+        },
+        {
+          "number": 10,
+          "code": "TIP_ENT",
+          "description": "Tipo de Pessoa Jurídica Imune ou Isenta: 01 – Assistência Social 02 – Educacional 03 – Sindicato de Trabalhadores 04 – Associação Civil 05 – Cultural 06 – Entidade Fechada de Previdência Complementar 07 – Filantrópica 08 – Sindicato 09 – Recreativa 10 – Científica 11 – Associação de Poupança e Empréstimo 12 – Entidade Aberta de Previdência Complementar (Sem Fins Lucrativos) 13 – Fifa e Entidades Relacionadas 14 – CIO e Entidades Relacionadas 15 – Partidos Políticos 99 – Outras. Observação: Este",
+          "required": false
+        },
+        {
+          "number": 11,
+          "code": "FORMA_APUR_I",
+          "description": "Apuração do IRPJ para Imunes ou Isentas: Existência ou não de atividade não abrangida pela imunidade ou isenção e tributada pelo IRPJ (para imunes ou isentas): A – Anual T – Trimestral D – Desobrigada C 1 - [A;T;D] Não",
+          "required": false
+        },
+        {
+          "number": 12,
+          "code": "APUR_CSLL",
+          "description": "Apuração da CSLL para Imunes ou Isentas: A – Anual, se optou pela apuração da CSLL sobre a base de cálculo estimada, facultada a opção pelo levantamento de balanço ou balancete de suspensão ou redução. T – Trimestral, no caso de ter adotado a apuração trimestral da CSLL. D – Desobrigada, na hipótese de pessoa jurídica imune ou isenta da CSLL. Atenção: 1) As entidades sem fins lucrativos de que trata o inciso I do art. 12 do Decreto nº 3.048, de 6 de maio de 1999, que não se enquadram na imunidad",
+          "required": false
+        },
+        {
+          "number": 13,
+          "code": "IND_REC_RECEITA",
+          "description": "Critério de reconhecimento de receitas para empresas tributadas pelo Lucro Presumido (Art. 215, § 9º, Instrução Normativa RFB nº 1.700/2017): 1. Regime de caixa 2. Regime de competência Em relação aos fatos contábeis ocorridos a partir de 1º de janeiro de 2016, a obrigatoriedade de adotar a ECD alcança todas as pessoas jurídicas tributadas com base no lucro presumido que utilizem o regime de competência. Então, caso a empresa tenha o reconhecimento de receitas pelo regime de competência, deve in",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DESENQUADRAMENTO_IMUNE_ISENTA",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_FORMA_APUR_VALIDA",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_NAO_PREENCHER_IMUNE",
+          "description": "Verifica,   quando 0010.FORMA_TRIB igual  a  “8”  (Imune  do IRPJ)  ou  “9”  (Isento  do  IPRJ),  se 0010.FORMA_APUR não foi preenchido. Erro"
+        },
+        {
+          "code": "REGRA_COD_QUALIF_PJ",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_COD_QUALIF_PJ_OBRIGATORIO",
+          "description": "Verifica, quando se 0010.FORMA_TRIB igual a “1” (Lucro Real) ou “2” (Lucro Real/Arbitrado) ou “3” (Lucro Presumido/Real) ou “4” (Lucro Presumido/Real/Arbitrado) ou “5” (Lucro Presumido) ou “6” (Lucro Arbitrado) ou “7” (Lucro Presumido/Arbitrado), se 0010.COD_QUALIF_PJ foi preenchido. Erro"
+        },
+        {
+          "code": "REGRA_TRIBUT_INVALIDA",
+          "description": "Verifica se 0010.FORMA_TRIB_PER está preenchido conforme regras abaixo relacionadas: Se 0010.FORMA_TRIB é igual a “1” (Lucro Real), então 0010.FORMA_TRIB_PER deve ser igual a “0” ou “R”. Se 0010.FORMA_TRIB é igual a “2” (Lucro Real/Arbitrado), então 0010.FORMA_TRIB_PER deve ser igual a “0”, “R”, ou “A”. Se 0010.FORMA_TRIB é igual a “3” (Lucro Presumido/Real) e 0010.OPT_REFIS é igual a \"N”, então 0010.FORMA_TRIB_PER deve ser igual a “0”, “P” ou “R”. Se 0010.FORMA_TRIB é igual a “3” (Lucro Presumido/Real) e 0010.OPT_REFIS é igual a \"S\" e 0010.FORMA_APUR é igual a “A”, então"
+        },
+        {
+          "code": "REGRA_TRIBUT_PER_R_E",
+          "description": "Verifica se os valores “R” e “E” aparecem simultaneamente em 0010.FORMA_TRIB_PER."
+        },
+        {
+          "code": "REGRA_PRESUMIDO_PRIMEIRO",
+          "description": "Verifica, quando aparecerem “R”, “E” ou “P” em 0010.FORMA_TRIB_PER, se o “P” aparece primeiro."
+        },
+        {
+          "code": "REGRA_FORMA_TRIB_EXISTENTE",
+          "description": "Verifica as regras abaixo: 0010.FORMA_TRIB é igual a “2” (Lucro Real/Arbitrado) e 0010.FORMA_TRIB_PER não possui “R” ou não possui “A”. Ou 0010.FORMA_TRIB é igual a “3” (Lucro Presumido/Real) e 0010.FORMA_TRIB_PER não possui “P” ou não possui “R”. Ou 0010.FORMA_TRIB é igual a “4” (Lucro Presumido/Real/Arbitrado) e 0010.FORMA_TRIB_PER não possui “P” ou não possui “R” ou não possui “A”."
+        },
+        {
+          "code": "REGRA_FORM_TRIB_FORA_PERIODO",
+          "description": "Verifica se os trimestres fora do período de escrituração são do tipo “0”."
+        },
+        {
+          "code": "REGRA_FORMA_TRIB_PER_OBRIGATORIO",
+          "description": "Verifica se 0010.FORMA_TRIB_PER está preenchido quando 0010.FORMA_TRIB é diferente de “8” (Imune do IRPJ) ou “9” (Isenta do IRPJ)."
+        },
+        {
+          "code": "REGRA_MES_BAL_RED_OBRIGATORIO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_NAO_PREENCHER_TRIMESTRAL",
+          "description": "Verifica se 0010.MES_BAL_RED não foi preenchido, no caso de 0010.FORMA_APUR igual a “T”."
+        },
+        {
+          "code": "REGRA_MES_BAL_RED_INVALIDO",
+          "description": "Verifica  se  os  meses  correspondentes  a  trimestres  marcados  em  0010.FORMA_TRIB_PER estão  preenchidos conforme as regras abaixo: Se 0010.FORMA_TRIB_PER for diferente de “R” e “E”, então 0010.MES_BAL_RED deve ser igual a “0”. Se 0010.FORMA_TRIB_PER é igual a “R” e “E”, então 0010.MES_BAL_RED debe ser igual a “0”, “E” ou “B”."
+        },
+        {
+          "code": "REGRA_MES_BAL_RED",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_PREENCHER_TIP_ESC",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_PREENCHER_TIP_ESC_SAF",
+          "description": "Verifica,  quando  0010.FORMA_TRIB  é  igual  a  “10”  (TEF – Tributação   Específica   do   Futebol),   se 0010.TIP_ESC_PRE está com o valor “C” – Obrigadas a entregar a ECD ou entrega facultativa da ECD com recuperação de dados. As SAFs têm que entregar ECD. Erro 10 TIP_ENT REGRA_PREENCHER_IMUNE: Verifica, quando 0010.FORMA_TRIB é igual a “8” (Imune de IRPJ) ou “9” (Isento do IPRJ), se 0010.TIP_ENT foi preenchido."
+        },
+        {
+          "code": "REGRA_PREENCHER_IMUNE",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_NAO_PREENCHER_SAF",
+          "description": "Verifica, quando 0010.FORMA_TRIB é igual a “10” (TEF – Tributação Específica do Futebol), se 0010.TIP_ENT foi preenchido. Erro"
+        },
+        {
+          "code": "REGRA_APUR_IGUAL",
+          "description": "Verifica se 00010.FORMA_APUR_I  é igual a 0010.APUR_CSLL, quando 0010.APUR_CSLL for diferente de “D” (Desobrigado)."
+        },
+        {
+          "code": "REGRA_IND_RECEITA_SAF",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|0010||N|1|T|01|RRRR||||||1| |0010|: Identificação do tipo do registro. ||: Hashcode da ECF do período imediatamente anterior (Não há). |N|: Indicador de optante pelo Refis (N = Não). |1|: Forma de tributação do lucro (1 = Lucro Real). |T|: Forma de apuração do IRPJ e da CSLL (T = Trimestral). |01|: Qualificação da pessoa jurídica (01 = PJ em Geral). |RRRR|: Forma de tributação no período (RRRR = Lucro Real nos quatro trimestres).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "0020": {
+      "block": "0",
+      "name": "Parâmetros Complementares",
+      "manualPage": 79,
+      "purpose": "Apresenta os parâmetros que identificam quais blocos e registros a serem preenchidos.",
+      "hierarchy": "2",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (0020). C 4 - [0020] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "IND_ALIQ_CSLL",
+          "description": "PJ Sujeita à Alíquota da CSLL de 9%; 15% ou 20%: 1 – Alíquota de 9% 3 – Alíquota de 20% 4 – Alíquota de 15% 7 – Alíquota de 9% - 12% 8 – Alíquota de 15% - 17,5% N 1 - [1;3;4] Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "IND_QTE_SCP",
+          "description": "Quantidade total de SCP do Sócio Ostensivo de SCP. N 3 - - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "IND_ADM_FUN_CLU",
+          "description": "Administradora de Fundos e Clubes de Investimento: S – Sim N – Não C 1 - [S;N] Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "IND_PART_CONS",
+          "description": "Participações em Consórcios de Empresas: S – Sim N – Não A pessoa jurídica participante de consórcio constituído nos termos do disposto nos arts. 278 e 279 da Lei nº 6.404, de 15 de dezembro de 1976, deve assinalar este campo. Atenção: Somente deve ser assinalado este campo quando houver receita de pelo menos uma consorciada. C 1 - [S;N] Sim",
+          "required": false
+        },
+        {
+          "number": 6,
+          "code": "IND_OP_EXT",
+          "description": "Operações com o Exterior: S – Sim N – Não A pessoa jurídica, inclusive instituição financeira ou companhia seguradora, conforme relacionadas no § 1º do art. 22 da Lei nº 8.212, de 1991, e no inciso II do art. 14 da Lei nº 9.718, de 1998, que realizou exportação/importação de bens, serviços ou direitos ou auferiu receitas financeiras ou incorreu em despesas financeiras em operações efetuadas com pessoa física ou jurídica residente ou domiciliada no exterior, ainda que essas operações não tenham s",
+          "required": true
+        },
+        {
+          "number": 7,
+          "code": "IND_OP_VINC",
+          "description": "Operações com Pessoa Vinculada/Interposta Pessoa / País com Tributação Favorecida. S – Sim N – Não Deve assinalar este campo, a pessoa jurídica, inclusive instituição financeira ou companhia seguradora, conforme relacionadas no § 1º do art. 22 da Lei nº 8.212, de 1991, e no inciso II do art. 14 da Lei nº 9.718, de 1998, que realizou exportação/importação de bens, serviços ou direitos ou auferiu receitas financeiras ou incorreu em despesas financeiras em operações efetuadas com pessoa física ou j",
+          "required": true
+        },
+        {
+          "number": 8,
+          "code": "IND_PJ_ENQUAD",
+          "description": "PJ Enquadrada nos artigos 48 ou 49 da Instrução Normativa RFB nº 1.312/2012: S – Sim N – Não C 1 - [S;N] Sim  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 9,
+          "code": "IND_PART_EXT",
+          "description": "Participações no Exterior: A pessoa jurídica deve assinalar este campo, caso tenha participações no exterior. S – Sim N – Não C 1 - [S;N] Sim",
+          "required": true
+        },
+        {
+          "number": 10,
+          "code": "IND_ATIV_RURAL",
+          "description": "Atividade Rural: A pessoa jurídica deve assinalar este campo, caso explore atividade rural. S – Sim N – Não C 1 - [S;N] Sim",
+          "required": true
+        },
+        {
+          "number": 11,
+          "code": "IND_LUC_EXP",
+          "description": "Existência de Lucro da Exploração: S – Sim N – Não Este campo deve ser assinalado pelas pessoas jurídicas que adotam a forma de tributação pelo lucro real, inclusive se optantes pelo Refis, que gozem de benefícios fiscais calculados com base no lucro da exploração. C 1 - [S;N] Sim",
+          "required": true
+        },
+        {
+          "number": 12,
+          "code": "IND_RED_ISEN",
+          "description": "Isenção e Redução do Imposto para Lucro Presumido: S – Sim N – Não A pessoa jurídica tributada pelo lucro presumido e optante pelo Refis deve assinalar este campo caso usufrua benefícios fiscais relativos a isenção ou redução do imposto de renda. C 1 - [S;N] Sim",
+          "required": true
+        },
+        {
+          "number": 13,
+          "code": "IND_FIN",
+          "description": "Indicativo da Existência de FINOR/FINAM: S – Sim N – Não Este campo deve ser assinalado pelas pessoas jurídicas ou grupos de empresas coligadas de que trata o art. 9º da Lei nº 8.167, de 1991, alterado pela Medida Provisória nº 2.199- 14, de 24 de agosto de 2001, titulares de empreendimento de setor da economia considerado, em ato do Poder Executivo, prioritário para o desenvolvimento regional, aprovado ou protocolizado até 2 de maio de 2001 nas áreas da Sudam e da Sudene ou do Grupo Executivo p",
+          "required": false
+        },
+        {
+          "number": 14,
+          "code": "IND_PART_COLIG",
+          "description": "Participação Avaliada pelo Método de Equivalência Patrimonial: S – Sim N – Não A pessoa jurídica domiciliada no Brasil, que teve participações permanentes, no ano- calendário, em capital de pessoa jurídica domiciliada no Brasil ou no exterior, considerada, pela legislação brasileira, avaliada pelo método de equivalência patrimonial, deve assinalar este campo. C 1 - [S;N] Sim",
+          "required": true
+        },
+        {
+          "number": 15,
+          "code": "IND_",
+          "description": "REC_EXT Recebimentos do Exterior ou de Não Residentes: S – Sim N – Não Deve assinalar este campo, a pessoa jurídica que recebeu, durante o ano-calendário, de pessoas físicas ou jurídicas, residentes ou domiciliadas no exterior ou de não-residentes: - quaisquer valores mediante operações de câmbio de qualquer natureza; - quaisquer valores por intermédio de transferências internacionais em reais (TIR), ou seja, provenientes de conta bancária em reais (R$) titulada por não-residente; - valores igua",
+          "required": true
+        },
+        {
+          "number": 16,
+          "code": "IND_ATIV_EXT",
+          "description": "Ativos no Exterior: S – Sim N – Não Preenchida por todas as pessoas jurídicas (Sim), salvo quando o valor contábil total dos ativos a declarar, convertido para Reais no final do período abrangido pela ECF, for inferior a R$ 100.000,00 (cem mil reais) (Não). C 1 - [S;N] Sim",
+          "required": true
+        },
+        {
+          "number": 17,
+          "code": "IND_PGTO_EXT",
+          "description": "Pagamentos ao Exterior ou a Não Residentes: S – Sim N – Não Deve assinalar este campo, a pessoa jurídica que tiver pagado, creditado, entregado, empregado ou remetido, durante o ano-calendário, a pessoas físicas ou jurídicas, residentes ou domiciliadas no exterior ou a não-residentes: - quaisquer valores mediante operações de câmbio de qualquer natureza; - quaisquer valores por intermédio de transferências internacionais em reais (TIR), ou seja, pela utilização de reais (R$) para crédito de cont",
+          "required": true
+        },
+        {
+          "number": 19,
+          "code": "IND_ROY_REC",
+          "description": "Royalties Recebidos do Brasil e do Exterior: S – Sim N – Não A pessoa jurídica que tiver recebido, durante o ano-calendário, de pessoas físicas ou jurídicas, residentes ou domiciliadas no Brasil ou no exterior, rendimentos a título de royalties relativos a: exploração econômica dos direitos patrimoniais do autor, de marcas, de patentes e de desenho industrial; exploração de know-how; exploração de franquias e exploração dos direitos relativos à propriedade intelectual referente a cultivares, dev",
+          "required": true
+        },
+        {
+          "number": 20,
+          "code": "IND_ROY_PAG",
+          "description": "Royalties Pagos a Beneficiários do Brasil e do Exterior: S – Sim N – Não A pessoa jurídica que tiver efetuado pagamento ou remessa, durante o ano-calendário, a pessoas físicas ou jurídicas, residentes ou domiciliadas no Brasil ou no exterior, a título de royalties relativos a: exploração econômica dos direitos patrimoniais do autor, de marcas, de patentes e de desenho industrial; exploração de know-how; exploração de franquias e exploração dos direitos relativos à propriedade intelectual referen",
+          "required": false
+        },
+        {
+          "number": 21,
+          "code": "IND_REND_SERV",
+          "description": "Rendimentos Relativos a Serviços, Juros e Dividendos Recebidos do Brasil e do Exterior: S – Sim N – Não A pessoa jurídica que tiver recebido, durante o ano-calendário, de pessoas físicas ou jurídicas, residentes ou domiciliadas no Brasil ou no exterior, rendimentos relativos a: serviços de assistência técnica, científica, administrativa e semelhantes que impliquem transferência de tecnologia; serviços técnicos e de assistência que não impliquem transferência de tecnologia; juros sobre capital pr",
+          "required": true
+        },
+        {
+          "number": 22,
+          "code": "IND_PGTO_REM",
+          "description": "Pagamentos ou Remessas a Título de Serviços, Juros e Dividendos a Beneficiários do Brasil e do Exterior: S – Sim N – Não A pessoa jurídica que tiver pagado ou remetido, durante o ano-calendário, a pessoas físicas ou jurídicas, residentes ou domiciliadas no Brasil ou no exterior, valores relativos a: serviços de assistência técnica, científica, administrativa e semelhantes que impliquem transferência de tecnologia; serviços técnicos e de assistência que não impliquem transferência de tecnologia;",
+          "required": true
+        },
+        {
+          "number": 23,
+          "code": "IND_INOV_TEC",
+          "description": "Inovação Tecnológica e Desenvolvimento Tecnológico: S – Sim N – Não A pessoa jurídica beneficiária de incentivos fiscais relativos às atividades de pesquisa tecnológica e desenvolvimento de inovação tecnológica de que tratam os arts. 17 a 26 da Lei nº 11.196, de 21 de novembro de 2005, ou a pessoa jurídica executora dos programas de desenvolvimento tecnológico industrial ou agropecuário (PDTI/PDTA) de que trata a Lei nº 8.661, de 1993, aprovados até 31 de dezembro de 2005, que não tenha migrado",
+          "required": false
+        },
+        {
+          "number": 24,
+          "code": "IND_CAP_INF",
+          "description": "Capacitação de Informática e Inclusão Digital: S – Sim N – Não A pessoa jurídica que tiver investido em atividades de pesquisa e desenvolvimento em tecnologia da informação no âmbito dos programas de capacitação e competitividade dos setores de informática e automação e tecnologias da informação de que trata a Lei nº 8.248, de 23 de outubro de 1991, a Lei nº 10.176, de 11 de janeiro de 2001, e a Lei nº 11.077, de 30 de dezembro de 2004, regulamentadas pelo Decreto nº 5.906, de 26 de setembro de",
+          "required": true
+        },
+        {
+          "number": 25,
+          "code": "IND_PJ_HAB",
+          "description": "PJ Habilitada ao Repes, Recap, Padis, Reidi, Recine, Retid, Óleo Bunker, Reporto, RET II, RET PMCMV/PCVA, RET EEI, EBAS Imune, Repetro-Industrialização, Repetro- Nacional, Repetro-Permanente e Repetro-Temporário: S – Sim N – Não Este registro deverá ser preenchido pela pessoa jurídica: a) habilitada ao Regime Especial de Tributação para a Plataforma de Exportação de Serviços de Tecnologia da Informação (Repes), instituído pela Lei nº 11.196, de 2005, com as alterações introduzidas pela Lei nº 11",
+          "required": false
+        },
+        {
+          "number": 26,
+          "code": "IND_POLO_AM",
+          "description": "Pólo Industrial de Manaus e Amazônia Ocidental: S – Sim N – Não A pessoa jurídica que estiver localizada na área de atuação da Superintendência da Zona Franca de Manaus (Suframa) que seja beneficiária dos incentivos de que trata o Decreto- lei nº 288, de 28 de fevereiro de 1967, e alterações posteriores; a Lei nº 8.387, de 30 de dezembro de 1991, e alterações posteriores; ou o Decreto-lei nº 356, de 15 de agosto de 1968, e alterações posteriores (Amazônia Ocidental), deve preencher este campo co",
+          "required": false
+        },
+        {
+          "number": 27,
+          "code": "IND_ZON_EXP",
+          "description": "Zonas de Processamento de Exportação: S – Sim N – Não A pessoa jurídica autorizada a operar em Zonas de Processamento de Exportação, voltadas para a produção de bens a serem comercializados no exterior, de acordo com o estabelecido pela Lei nº 11.508, de 20 de julho de 2007 e pela Lei nº 11.732, de 30 de junho de 2008, deve preencher este campo com “Sim”. C 1 - [S;N] Sim",
+          "required": true
+        },
+        {
+          "number": 28,
+          "code": "IND_AREA_COM",
+          "description": "Áreas de Livre Comércio: S – Sim N – Não A pessoa jurídica autorizada a operar nas Áreas de Livre Comércio de Boa Vista, Bonfim, Tabatinga, Macapá e Santana, Brasiléia, Cruzeiro do Sul ou Guajará-Mirim, beneficiária dos incentivos de que tratam a Lei nº 8.256, de 25 de novembro de 1991, a Lei nº 11.732, de 30 de junho de 2008, a Lei nº 7.965, de 22 de dezembro de 1989, a Lei nº 8.387, de 30 de dezembro de 1991, o Decreto nº 517, de 8 de maio de 1992, a Lei nº 8.857, de 8 de março de 1994, e a Le",
+          "required": true
+        },
+        {
+          "number": 29,
+          "code": "IND_PAIS_A_PAIS",
+          "description": "Entidade Integrante de Grupo Multinacional: A pessoa jurídica é entidade integrante de grupo multinacional, nos termos da Instrução Normativa RFB nº 1.681/2016? S - Sim N – Não C 1 - [S;N] Sim",
+          "required": true
+        },
+        {
+          "number": 30,
+          "code": "IND_DEREX",
+          "description": "Declaração sobre utilização dos recursos em moeda estrangeira decorrentes do recebimento de exportações (DEREX) S – Sim N – Não C 1 - [S;N] Sim",
+          "required": true
+        },
+        {
+          "number": 31,
+          "code": "POSSUI_CEBRAS",
+          "description": "Entidades isentas e imunes que possuem CEBAS – Certificado de Entidade Beneficente de Assistência Social: S – Sim N – Não Entidades nas áreas de assistência social, saúde ou educação que atendam aos requisitos de possuírem CEBAS e o possuem, devem indicar SIM neste campo. C 1 - [S;N] Sim",
+          "required": true
+        },
+        {
+          "number": 32,
+          "code": "CEBAS",
+          "description": "Número CEBAS que a entidade possui. C 255 - OC Deve ser preenchido caso  Valores Válidos o campo POSSUI_CEBAS for igual a “S – Sim”",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_PREENCHIMENTO_IMUNE_ISENTA_DESOBRIGADA",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_PREENCHIMENTO_IND_ALIQ_CSSL",
+          "description": "Verifica, quando o ano da ECF for maior ou igual a 2019, se o campo 0020.IND_ALIQ_CSLL é igual a “1” (9%) ou “4” (15%). Erro"
+        },
+        {
+          "code": "REGRA_SCP_NAO_PREENCHER_QTD",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_SCP_OBRIGATORIO_QTD",
+          "description": "Verifica,  quando  0000.TIP_ECF é  igual  a “1” (ECF  de  empresa  participante  de  SCP  como  sócio  ostensivo),  se 0020.IND_QTE_SCP está preenchido."
+        },
+        {
+          "code": "REGRA_QTD_SCP",
+          "description": "Verifica se 0020.IND_QTE_SCP é igual ao número de registros 0035 informados. Erro"
+        },
+        {
+          "code": "REGRA_PREENCHIMENTO_IND_ADM_FUN_CLU",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_PREENCHIMENTO_ATIV_13",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_PREENCHIMENTO_IMUNE_ISENTA",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_PREENCHIMENTO_IND_OP_VINC",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_PREENCHIMENTO_IND_PART_EXT",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_PREENCHIMENTO_IND_ATIV_RURAL",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_PREENCHIMENTO_IND_LUC_EXP",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_PREENCHIMENTO_IND_RED_ISEN",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_PREENCHIMENTO_IND_FIN",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_PREENCHIMENTO_PJ",
+          "description": "Verifica, quando 0010.COD_QUALIF_PJ diferente de “01” (PJ em Geral), se 0020.IND_ATIV_EXT é igual a “N”. Erro"
+        },
+        {
+          "code": "REGRA_PREENCHIMENTO_PAIS_A_PAIS",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_HABILITA",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_PREENCHIMENTO_CEBAS",
+          "description": "Verifica, quando 0020.POSSUI_CEBAS é igual a “S”, se 0020.CEBAS não está preenchido. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|0020|1|0|N|N|S|N|N|S|N|N|N|N|S|N|S|N|N|N|N|N|N|N|N|N|N|N|N|N|N|S|123456789| |0020|: Identificação do tipo do registro. |2|: PJ sujeita à alíquota da CSLL de 9%. |0|: Quantidade de SCP da PJ (Não há SCP). |N|: Administração de fundos e clubes de investimento (N = Não). |N|: Participações em consórcio de empresa (N = Não). |S|: Operações com o exterior (S = Sim). |N|: Operações com pessoa vinculada/interposta pessoa/país com tributação favorecida (N = Não).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "0021": {
+      "block": "0",
+      "name": "Parâmetros de Identificação dos Tipos de Programa",
+      "manualPage": 94,
+      "purpose": "Identifica se a pessoa jurídica é:",
+      "hierarchy": "2",
+      "occurrence": "0:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (0021). C 4 - [0021] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "IND_REPES",
+          "description": "Regime Especial de Tributação para a Plataforma de Exportação de Serviços de Tecnologia da Informação (Repes): S - Sim N – Não C 1 - [S;N] Não",
+          "required": false
+        },
+        {
+          "number": 3,
+          "code": "IND_RECAP",
+          "description": "Regime Especial de Aquisição de Bens de Capital para Empresas Exportadoras (Recap): S - Sim N – Não C 1 - [S;N] Não  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "IND_PADIS",
+          "description": "Programa de Apoio ao Desenvolvimento Tecnológico da Indústria de Semicondutores (Padis): S - Sim N – Não C 1 - [S;N] Não",
+          "required": false
+        },
+        {
+          "number": 5,
+          "code": "IND_REIDI",
+          "description": "Regime Especial de Incentivos para o Desenvolvimento da Infraestrutura (Reidi): S - Sim N – Não C 1 - [S;N] Não",
+          "required": false
+        },
+        {
+          "number": 6,
+          "code": "IND_RECINE",
+          "description": "Regime Especial de Tributação para Desenvolvimento da Atividade de Exibição Cinematográfica (Recine): S - Sim N – Não C 1 - [S;N] Não",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "IND_RETID",
+          "description": "Regime Especial Tributário para a Indústria de Defesa (Retid): S - Sim N – Não C 1 - [S;N] Não",
+          "required": false
+        },
+        {
+          "number": 8,
+          "code": "IND_OLEO_BUNKER",
+          "description": "Regime de Suspensão de Óleo Bunker: S - Sim N – Não C 1 - [S;N] Não",
+          "required": false
+        },
+        {
+          "number": 9,
+          "code": "IND_REPORTO",
+          "description": "Regime Tributário para o Incentivo à Modernização e à Ampliação da Estrutura Portuária (Reporto): S - Sim N – Não C 1 - [S;N] Não",
+          "required": false
+        },
+        {
+          "number": 10,
+          "code": "IND_RET_II",
+          "description": "Regime Especial de Tributação Aplicável às Incorporações Imobiliárias Objeto de Patrimônio de Afetação (RET-II): S - Sim N – Não C 1 - [S;N] Não",
+          "required": false
+        },
+        {
+          "number": 11,
+          "code": "IND_RET_PMCMV",
+          "description": "Regime Especial de Tributação Aplicável às Construções de Unidades Habitacionais Contratadas no Âmbito do Programa Minha Casa, Minha Vida (RET-PMCMV): S - Sim N – Não C 1 - [S;N] Não",
+          "required": false
+        },
+        {
+          "number": 12,
+          "code": "IND_RET_EEI",
+          "description": "Regime Especial de Tributação Aplicável às Construções ou Reformas de Estabelecimentos de Educação Infantil (RET-EEI): S - Sim N – Não C 1 - [S;N] Não  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 13,
+          "code": "IND_EBAS",
+          "description": "Entidade Beneficente de Assistência Social (EBAS): S - Sim N – Não C 1 - [S;N] Não 14 IND_REPETRO_ INDUSTRIALIZACAO Regime Especial de Industrialização de Bens Destinados às Atividades de Exploração, de Desenvolvimento e de Produção de Petróleo, de Gás Natural e de Outros Hidrocarbonetos Fluidos (REPETRO-INDUSTRIALIZAÇÃO): S - Sim N – Não C 1 - [S;N] Não 15 IND_REPETRO_ NACIONAL Regime Tributário e Aduaneiro Especial de Utilização Econômica de Bens Destinados às Atividades de Exploração, Desenvo",
+          "required": false
+        },
+        {
+          "number": 18,
+          "code": "IND_REDATA",
+          "description": "Regime Especial de Tributação para Serviços de Datacenter – REDATA: S – Sim N – Não C 1 - [S;N] Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_0021_PREENCHIDO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|0021|S|N|N|N|N|N|N|N|N|N|N|N|N|N|N|N| |0021|: Identificação do tipo do registro. |S|: Repes (S = Sim). |N|: Recap (S = Sim). |N|: Padis (S = Sim). |N|: Reidi (N = Não). |N|: Recine (N = Não). |N|: Retid (N = Não).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "0030": {
+      "block": "0",
+      "name": "Dados Cadastrais",
+      "manualPage": 99,
+      "purpose": "Apresenta os dados cadastrais da pessoa jurídica.",
+      "hierarchy": "2",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (0030). C 4 - [0030] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_NAT",
+          "description": "Código da natureza jurídica, conforme tabela do Sped (Disponibilizada no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas/SPEDECF_LOCAL$SPEDECF_NATUREZA_JURIDICA). N 4 - Código da Natureza Jurídica Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "CNAE_FISCAL",
+          "description": "Código da atividade econômica (CNAE-Fiscal), conforme tabela do Sped (Disponibilizada no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas/SPEDECF_LOCAL$SPEDECF_CNAE). Atenção: Se houver mais de uma atividade, indicar a de maior faturamento. N 7 - CNAE Fiscal Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "ENDERECO",
+          "description": "Endereço da pessoa jurídica. C 150 - - Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "NUM",
+          "description": "Número C 6 - - Sim",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "COMPL",
+          "description": "Complemento C 50 - - Não",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "BAIRRO",
+          "description": "Bairro/Distrito C 50 - - Sim",
+          "required": true
+        },
+        {
+          "number": 8,
+          "code": "UF",
+          "description": "UF, conforme tabela do Sped (Disponibilizada no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas/SPEDECF_GLOBAL$UF_SIG_NOM). C 2 - Sigla da UF Sim",
+          "required": true
+        },
+        {
+          "number": 9,
+          "code": "COD_MUN",
+          "description": "Código do Município, conforme tabela do Sped (Disponibilizada no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas/SPEDECF_GLOBAL$SPEDCONTABIL_MUNICIPIOS). C 7 - Código do Município Sim",
+          "required": true
+        },
+        {
+          "number": 10,
+          "code": "CEP",
+          "description": "Código de Endereçamento Postal (CEP) C 8 - - Sim",
+          "required": true
+        },
+        {
+          "number": 11,
+          "code": "NUM_TEL",
+          "description": "DDD + Número do Telefone N 15 - - Não",
+          "required": false
+        },
+        {
+          "number": 12,
+          "code": "EMAIL",
+          "description": "Correio eletrônico C 115 - - Sim  ",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_VALIDA_EMAIL",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|0030|2046|6204000|RUA TESTE|1234|BLOCO Z SALA 301|BAIRRO ECF|DF|5300108|71000000|6133333333|testeecf@ecf.gov.br| |0030|: Identificação do tipo do registro. |2046|: Código da natureza jurídica (2046 = Sociedade Anônima Aberta). |6204000|: Código da atividade econômica (6204000 = Consultoria em tecnologia da informação). |RUA TESTE|: Endereço. |1234|: Número. |BLOCO Z SALA 301|: Complemento. |BAIRRO ECF|: Bairro.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "0035": {
+      "block": "0",
+      "name": "Identificação das SCP",
+      "manualPage": 101,
+      "purpose": "O registro só deve ser utilizado nas ECF das pessoas jurídicas sócias ostensivas que possuem Sociedades em Conta de Participação (SCP), para identificação das SCP da pessoa jurídica no período da escrituração.",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (0035). C 4 - [0035] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_SCP",
+          "description": "CNPJ da SCP (ANEXOS I, VIII e XV, da Instrução Normativa RFB nº 2.119, de 08 de dezembro de 2022). C 14 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "NOME_SCP",
+          "description": "Descrição da SCP C - - - Não",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_VALIDA_TAM_SCP",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CNPJ_DIFERENTE_SCP",
+          "description": "Verifica se o campo 0035.COD_SCP é diferente do campo 0000.CNPJ. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|0035|11111111000291|SCP TESTE 1| |0035|: Identificação do tipo do registro. |111111111000291|: CNPJ da SCP (11.111.111/0001-91). |SCP TESTE 1|: Nome da SCP.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "0930": {
+      "block": "0",
+      "name": "Identificação dos Signatários da ECF",
+      "manualPage": 102,
+      "purpose": "Informa os dados dos signatários da escrituração. São obrigatórias duas assinaturas: uma do contabilista e uma da pessoa jurídica, podendo ser utilizado certificado na nuvem, desde de que respeitadas as demais regras apresentadas a seguir.",
+      "hierarchy": "2",
+      "occurrence": "1:N",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (0930). C 4 - [0930] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "IDENT_NOM",
+          "description": "Nome do Signatário C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "IDENT_CPF_CNPJ",
+          "description": "CPF/CNPJ: O tamanho do campo deve ser exatamente o informado na coluna “Tamanho”. C CPF (11) CNPJ(14) - - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "IDENT_QUALIF",
+          "description": "Código de qualificação do assinante, conforme tabela do Sped (Disponibilizada no programa da ECF no diretório Arquivos de Programas/Programas Sped/ECf/SpedEcf/Recursos/Tabelas/SPEDECF_LOCAL$SPEDECF_QUALIF_ASSINANTE). C 3 - - Sim 5 IND_CRC Número de inscrição do contabilista no Conselho Regional de Contabilidade. C - - - Não",
+          "required": false
+        },
+        {
+          "number": 6,
+          "code": "EMAIL",
+          "description": "E-mail do signatário C 60 - - Sim 7 FONE DDD e telefone do signatário C 14 - - Sim  Código de Qualificação do Assinante Código Descrição 1 203 Diretor 204 Conselheiro de Administração 205 Administrador 206 Administrador do Grupo 207 Administrador de Sociedade Filiada 2",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OBRIGATORIO_ASSIN_CONTADOR",
+          "description": "Verifica se existe, no mínimo, um registro 0930, cujo 0930.IDENT_QUALIF seja igual a 900 (Contador ou Contabilista), no caso de forma de tributação diferente de imunes/isentas (0010.FORMA_TRIB diferente de “8” ou “9”) ou 0010.TIP_ESC_PRE igual a “C” – Obrigada a entregar a ECD ou entrega facultativa) e, no mínimo, um registro 0930, cujo 0930.IDENT_QUALIF seja diferente de 900. Se a regra não for cumprida, o programa da ECF gera um erro."
+        },
+        {
+          "code": "REGRA_OCORRENCIA_0930_2",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_OCORRENCIA_0930_1",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_OCORRENCIA_0930",
+          "description": "Verifica se o registro 0930 possui, no máximo, duas ocorrências. Se a regra não for cumprida, o programa da ECF gera um erro."
+        },
+        {
+          "code": "REGRA_CONTADOR_CPF",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDA_CPF_CNPJ",
+          "description": "Verifica se a regra de formação do 0930.IDENT_CPF_CNPJ é válida. Erro"
+        },
+        {
+          "code": "REGRA_OBRIGATORIO_CONTADOR",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|0930|FULANO BELTRANO|12345678900|900|1SP123456|fulanobeltrano@email.com|61333344444| |0930|: Identificação do tipo do registro. |FULANO BELTRANO|: Nome do Signatário. |12345678900|: CPF (123.456.789-00). |900|: Código de Qualificação do Assinante (900 = Contador). |1SP123456|: Número de Inscrição do Contabilista no Conselho Regional de Contabilidade. |fulanobeltrano@email.com|: Email do signatário. |6133334444|: DDD com telefone do signatário (61-3333-4444).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "0990": {
+      "block": "0",
+      "name": "Encerramento do Bloco 0",
+      "manualPage": 106,
+      "purpose": "O Manual do Leiaute 12 identifica este registro como “Encerramento do Bloco 0” no Bloco 0; a ocorrência, os campos e as validações abaixo reproduzem a seção oficial do registro.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (0990). C 4 - [0990] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "QTD_LIN",
+          "description": "Quantidade total de registros do Bloco 0 N - - - Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": [],
+      "example": "|0990|50| |0990|: Identificação do tipo do registro. |50|: A quantidade total de registros do Bloco 0 é 50 (cinquenta registros).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    }
+  }
+}

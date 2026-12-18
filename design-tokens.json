@@ -1,0 +1,111 @@
+{
+  "$description": "ECF/ECD Academy — proposta de design tokens (formato Tokens Studio / W3C Design Tokens). Importar no Figma via Tokens Studio. Valores de contraste validados contra WCAG 2.2 (ver UX_REDESIGN_REPORT.md, seção 5).",
+  "core": {
+    "brand": {
+      "400": { "$type": "color", "$value": "#8BA969" },
+      "500": { "$type": "color", "$value": "#789B4A" },
+      "700": { "$type": "color", "$value": "#00704A" }
+    },
+    "neutral-dark": {
+      "bg": { "$type": "color", "$value": "#101511" },
+      "surface": { "$type": "color", "$value": "#171D18" },
+      "surface-raised": { "$type": "color", "$value": "#1E271F" },
+      "border-subtle": { "$type": "color", "$value": "#354039" },
+      "border-strong": { "$type": "color", "$value": "#708077" },
+      "text": { "$type": "color", "$value": "#F2F6F3" },
+      "text-muted": { "$type": "color", "$value": "#A9B8AF" }
+    },
+    "neutral-light": {
+      "bg": { "$type": "color", "$value": "#FFFFFF" },
+      "surface": { "$type": "color", "$value": "#F6F8F7" },
+      "border-subtle": { "$type": "color", "$value": "#D5DDD8" },
+      "border-strong": { "$type": "color", "$value": "#7C8B83" },
+      "text": { "$type": "color", "$value": "#0F1A14" },
+      "text-muted": { "$type": "color", "$value": "#4A5A51" }
+    },
+    "status-dark": {
+      "info": { "$type": "color", "$value": "#8BC6FF" },
+      "warning": { "$type": "color", "$value": "#E2B65D" },
+      "danger": { "$type": "color", "$value": "#FF8A80" },
+      "success": { "$type": "color", "$value": "#8FCF9F" }
+    },
+    "status-light": {
+      "info": { "$type": "color", "$value": "#0B5CAD" },
+      "warning-text": { "$type": "color", "$value": "#8A5A00" },
+      "warning-bg": { "$type": "color", "$value": "#FFF4D6" },
+      "danger": { "$type": "color", "$value": "#B3261E" },
+      "success": { "$type": "color", "$value": "#00704A" }
+    }
+  },
+  "semantic-dark": {
+    "bg-page": { "$type": "color", "$value": "{core.neutral-dark.bg}" },
+    "bg-surface": { "$type": "color", "$value": "{core.neutral-dark.surface}" },
+    "bg-raised": { "$type": "color", "$value": "{core.neutral-dark.surface-raised}" },
+    "border-default": { "$type": "color", "$value": "{core.neutral-dark.border-subtle}" },
+    "border-control": { "$type": "color", "$value": "{core.neutral-dark.border-strong}" },
+    "text-primary": { "$type": "color", "$value": "{core.neutral-dark.text}" },
+    "text-secondary": { "$type": "color", "$value": "{core.neutral-dark.text-muted}" },
+    "action-bg": { "$type": "color", "$value": "{core.brand.500}" },
+    "action-text": { "$type": "color", "$value": "#0F1411" },
+    "link": { "$type": "color", "$value": "#A8C987" },
+    "focus-ring": { "$type": "color", "$value": "#A8C987" }
+  },
+  "semantic-light": {
+    "bg-page": { "$type": "color", "$value": "{core.neutral-light.bg}" },
+    "bg-surface": { "$type": "color", "$value": "{core.neutral-light.surface}" },
+    "border-default": { "$type": "color", "$value": "{core.neutral-light.border-subtle}" },
+    "border-control": { "$type": "color", "$value": "{core.neutral-light.border-strong}" },
+    "text-primary": { "$type": "color", "$value": "{core.neutral-light.text}" },
+    "text-secondary": { "$type": "color", "$value": "{core.neutral-light.text-muted}" },
+    "action-bg": { "$type": "color", "$value": "{core.brand.700}" },
+    "action-text": { "$type": "color", "$value": "#FFFFFF" },
+    "link": { "$type": "color", "$value": "{core.brand.700}" },
+    "focus-ring": { "$type": "color", "$value": "{core.brand.700}" }
+  },
+  "typography": {
+    "font-family-sans": { "$type": "fontFamilies", "$value": "Inter" },
+    "font-family-mono": { "$type": "fontFamilies", "$value": "JetBrains Mono" },
+    "display": { "$type": "typography", "$value": { "fontSize": "40", "lineHeight": "48", "fontWeight": "600", "letterSpacing": "-0.02em" } },
+    "h1": { "$type": "typography", "$value": { "fontSize": "32", "lineHeight": "40", "fontWeight": "600", "letterSpacing": "-0.015em" } },
+    "h2": { "$type": "typography", "$value": { "fontSize": "24", "lineHeight": "32", "fontWeight": "600" } },
+    "h3": { "$type": "typography", "$value": { "fontSize": "20", "lineHeight": "28", "fontWeight": "600" } },
+    "h4": { "$type": "typography", "$value": { "fontSize": "16", "lineHeight": "24", "fontWeight": "600" } },
+    "body": { "$type": "typography", "$value": { "fontSize": "16", "lineHeight": "26", "fontWeight": "400" } },
+    "body-dense": { "$type": "typography", "$value": { "fontSize": "14", "lineHeight": "22", "fontWeight": "400" } },
+    "label": { "$type": "typography", "$value": { "fontSize": "14", "lineHeight": "20", "fontWeight": "500" } },
+    "caption": { "$type": "typography", "$value": { "fontSize": "12", "lineHeight": "16", "fontWeight": "500" } },
+    "code": { "$type": "typography", "$value": { "fontSize": "14", "lineHeight": "20", "fontWeight": "500", "fontFamily": "JetBrains Mono" } }
+  },
+  "spacing": {
+    "1": { "$type": "spacing", "$value": "4" },
+    "2": { "$type": "spacing", "$value": "8" },
+    "3": { "$type": "spacing", "$value": "12" },
+    "4": { "$type": "spacing", "$value": "16" },
+    "5": { "$type": "spacing", "$value": "24" },
+    "6": { "$type": "spacing", "$value": "32" },
+    "7": { "$type": "spacing", "$value": "48" },
+    "8": { "$type": "spacing", "$value": "64" }
+  },
+  "radius": {
+    "sm": { "$type": "borderRadius", "$value": "6" },
+    "md": { "$type": "borderRadius", "$value": "10" },
+    "lg": { "$type": "borderRadius", "$value": "14" },
+    "pill": { "$type": "borderRadius", "$value": "999" }
+  },
+  "layout": {
+    "sidebar-width": { "$type": "sizing", "$value": "264" },
+    "sidebar-rail-width": { "$type": "sizing", "$value": "64" },
+    "topbar-height": { "$type": "sizing", "$value": "56" },
+    "toc-width": { "$type": "sizing", "$value": "224" },
+    "content-reading-max": { "$type": "sizing", "$value": "760" },
+    "content-wide-max": { "$type": "sizing", "$value": "1120" },
+    "bp-sm": { "$type": "sizing", "$value": "480" },
+    "bp-md": { "$type": "sizing", "$value": "768" },
+    "bp-lg": { "$type": "sizing", "$value": "1024" },
+    "bp-xl": { "$type": "sizing", "$value": "1280" }
+  },
+  "motion": {
+    "fast": { "$type": "duration", "$value": "120ms" },
+    "base": { "$type": "duration", "$value": "200ms" }
+  }
+}

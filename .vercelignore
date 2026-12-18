@@ -1,0 +1,9 @@
+.env*
+.git
+.github
+.vercel
+node_modules
+dist
+coverage
+src/tests
+*.md

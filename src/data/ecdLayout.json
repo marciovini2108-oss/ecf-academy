@@ -1,0 +1,27 @@
+{
+  "version": "9",
+  "calendarYear": "2025",
+  "contentVersion": "0.3.0",
+  "manualUpdatedAt": "01/2026",
+  "consultedAt": "30/11/2026",
+  "review": {
+    "status": "in_review",
+    "scope": {
+      "layout": "9",
+      "calendarYear": "2025"
+    },
+    "author": null,
+    "reviewer": null,
+    "reviewedAt": null,
+    "changeSummary": "Orientações de 72 registros, campos, regras localizadas, exemplos e referências de páginas extraídas do Manual oficial; revisão técnica humana permanece pendente.",
+    "sources": [
+      {
+        "title": "Manual de Orientação do Leiaute 9 da ECD",
+        "url": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file",
+        "reference": "ADE Cofis nº 1/2026",
+        "sourceVersion": "Atualização de janeiro/2026",
+        "checkedAt": "2026-11-30"
+      }
+    ]
+  }
+}

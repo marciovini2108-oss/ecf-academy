@@ -1,0 +1,2169 @@
+{
+  "records": {
+    "I001": {
+      "block": "I",
+      "name": "Abertura do Bloco I",
+      "manualPage": 101,
+      "purpose": "O registro I001 abre o bloco I e indica se há ou não há dados informados no bloco.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “I001”. C 004 - “I001” Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "IND_DAD",
+          "description": "Indicador de movimento: 0- Bloco com dados informados; 1- Bloco sem dados informados. N 001 - [0,1] Sim -",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OCORRENCIA_UNITARIA_ARQ",
+          "description": "Verifica  se  o  registro  ocorreu  apenas  uma  vez  por  arquivo, considerando a chave “I001” (REG). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|I001|0| Campo 01 – Tipo de Registro: I001 Campo 02 – Indicador de Movimento: 0 (bloco com dados informados)",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "I010": {
+      "block": "I",
+      "name": "Identificação da Escrituração Contábil",
+      "manualPage": 102,
+      "purpose": "Registro que identifica a escrituração contábil do arquivo.",
+      "hierarchy": "2",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “I010”. C 004 - \"I010\" Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "IND_ESC",
+          "description": "Indicador da forma de escrituração contábil: G - Livro Diário (Completo sem escrituração auxiliar). R - Livro Diário com Escrituração Resumida (com escrituração auxiliar). A - Livro Diário Auxiliar ao Diário com Escrituração Resumida. B - Livro Balancetes Diários e Balanços. Z – Razão Auxiliar (Livro Contábil Auxiliar conforme leiaute definido nos registros I500 a I555). C 001 - [“G”,”R”, ”A”,”B”, ”Z”] Sim -",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_VER_LC",
+          "description": "Código da Versão do Leiaute Contábil. C - - [9.00] Sim [REGRA_VERSAO_LC]",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OCORRENCIA_UNITARIA_ARQ",
+          "description": "Verifica  se  o  registro  ocorreu  apenas  uma  vez  por  arquivo, considerando a chave “I010” (REG). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VERSAO_LC",
+          "description": "Verifica se a versão do leiaute informada é válida. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|I010|G|9.00| Campo 01 – Tipo de Registro: I010 Campo 02 – Indicador da Forma de Escrituração Contábil: G (Livro Diário Completo, sem escrituração auxiliar) Campo 03 – Código da Versão do Leiaute Contábil: 9.00",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "I012": {
+      "block": "I",
+      "name": "Livros Auxiliares ao Diário ou Livro Principal",
+      "manualPage": 104,
+      "purpose": "Este registro deve ser preenchido:",
+      "hierarchy": "3",
+      "occurrence": "1:N",
+      "keyFields": "",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “I012”. C 004 - \"I012\" Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "NUM_ORD",
+          "description": "Número de ordem do instrumento associado. N - - - Sim [REGRA_MAIOR_QUE_ZERO]",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "NAT_LIVR",
+          "description": "Natureza do livro associado; finalidade a que se destina o instrumento. C 80 - - Sim -",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "TIPO",
+          "description": "Tipo de escrituração do livro associado: 0 – digital (incluído no Sped). 1 – outros. N 001 [0,1] Sim [REGRA_VALIDA_TIPO_LIVRO _AUXILIAR]",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "COD_HASH",
+          "description": "_AUX Código Hash do arquivo correspondente ao livro auxiliar utilizado na assinatura digital. C 40 - - Não [REGRA_CAMPO_COD_HASH_ AUX_OBRIGATORIO] [REGRA_VALIDA_ HEXADECIMAL]",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OCORRENCIA_UNITARIA_I012",
+          "description": "Verifica se o registro ocorreu apenas uma vez por arquivo, no caso de o tipo da escrituração ser “A” ou “Z”. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_MAIOR_QUE_ZERO",
+          "description": "Verifica  se  o  campo  número  de  ordem  do  instrumento  associado – a NUM_ORD (Campo 02) – é maior que zero. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_TIPO_LIVRO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CAMPO_COD_HASH_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDA_TIPO_LIVRO_AUXILIAR",
+          "description": "Verifica, caso o campo indicador de existência de NIRE – IND_NIRE (Campo 13 do Registro 0000) – seja igual a 1 (possui registro na Junta Comercial), se o campo tipo de escrituração do livro associado – TIPO (Campo 04) – é igual a “0 – Digital (incluído no Sped)”, ou seja, se o livro principal for digital e a empresa possuir registro na Junta Comercial, seus livros auxiliares devem ser digitais. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CAMPO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDA_HEXADECIMAL",
+          "description": "Verifica se o campo código Hash do arquivo correspondente ao livro auxiliar – COD_HASH_AUX (Campo 05) – só contém algarismos (de 0 a 9) e os caracteres de A até F (em maiúsculas). Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        }
+      ],
+      "relatedRecordCodes": ["I010", "0000"],
+      "example": "apenas o registro I010 será preenchido (o registro I012 não será necessário, tendo em vista que não há livros auxiliares).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "I015": {
+      "block": "I",
+      "name": "Identificação das Contas da Escrituração Resumida a que se Refere a Escrituração Auxiliar",
+      "manualPage": 107,
+      "purpose": "Este registro deve ser preenchido com a identificação das contas da escrituração resumida a que se refere a escrituração auxiliar. O preenchimento será obrigatório somente quando indicador da forma de escrituração contábil (Campo 02) do registro I010 for igual a “R” (livro diário com escrituração resumida), “A” (livro diário auxiliar ao diário com escrituração resumida) ou “Z” (razão auxiliar).",
+      "hierarchy": "4",
+      "occurrence": "0:N",
+      "keyFields": "",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “I015”. C 004 - \"I015\" Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_CTA_RES",
+          "description": "Código da(s) conta(s) analítica(s) do Livro Diário com Escrituração Resumida (R) que recebe os lançamentos globais (deve corresponder a uma conta sintética no livro auxiliar). C - - - Sim [REGRA_VALIDA_CONTA_ RESUMIDA_AUXILIAR] [REGRA_VALIDA_CONTA_ AUXILIAR_RESUMIDA]",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_VALIDA_CONTA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDA_CONTA_RESUMIDA_AUXILIAR",
+          "description": "Verifica   se   o   campo   indicador   da   forma   da escrituração contábil – IND_ESC (campo 02) do registro I010 – é igual a “R” ou “B” e se o campo código da conta analítica do livro diário com escrituração resumida – COD_CTA_RES (Campo 02) – possui uma correspondência idêntica ao campo código da conta analítica/grupo de contas – COD_CTA (campo 06) – do registro I050. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_CONTA_AUXILIAR_RESUMIDA",
+          "description": "Verifica se o IND_ESC (campo 02) do registro I010 se o campo indicador da forma da escrituração contábil – IND_ESC (campo 02) do registro I010 – é igual a “A” ou “Z” e se o campo código da conta analítica do livro diário com escrituração resumida – COD_CTA_RES (Campo 02) – possui uma correspondência idêntica ao campo código da conta analítica/grupo de contas – COD_CTA (campo 06) – do registro I050, para o campo indicador do tipo de conta – IND_CTA (campo 04) – do registro I050 igual a “S” (sintética). Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        }
+      ],
+      "relatedRecordCodes": ["I010", "I050"],
+      "example": "(com escrituração auxiliar):",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "I020": {
+      "block": "I",
+      "name": "Campos Adicionais",
+      "manualPage": 109,
+      "purpose": "Quando, para manter a integridade e a correção da informação, for necessária a apresentação de dados não previstos nos arquivos padronizados, eles deverão ser incluídos no arquivo correspondente, mediante acréscimo de campos ao final de cada registro. Esta regra se aplica aos registros de I050 a I355.",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “I020”. C 004 - \"I020\" Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "REG_COD",
+          "description": "Código do registro que recepciona o campo adicional. C 004 - [do “I050” ao “I355”] Sim [REGRA_REG_COD_NUM _AD_DUPLICADO]",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "NUM_AD",
+          "description": "Número sequencial do campo adicional. N - - - Sim -",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "CAMPO",
+          "description": "Nome do campo adicional. C - - - Sim - 05 DESCRIÇÃO Descrição do campo adicional. C - - - Não -",
+          "required": false
+        },
+        {
+          "number": 6,
+          "code": "TIPO",
+          "description": "Indicação do tipo de dado (N: numérico; C: caractere). N: numérico - campos adicionais que conterão informações de valores em espécie (moeda), com duas decimais. C: caractere - campos adicionais que conterão outras informações que não sejam valores em espécie (moeda),",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_CAMPOS_ADICIONAIS",
+          "description": "Os  campos  adicionais  acrescentados  aos  registros  não  serão  validados. Entretanto deverá ser permitida a existência do campo adicional."
+        },
+        {
+          "code": "REGRA_REG_COD_NUM",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_REG_COD_NUM_AD_DUPLICADO",
+          "description": "Verifica  se  o  registro  não  é  duplicado  considerando  a chave código do registro que recepciona o campo adicional + número sequencial do campo adicional (REG_COD + NUM_AD). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CAMPOS_ADICIONAIS_OBRIGATORIOS",
+          "description": "Verifica   se   os   campos   adicionais   enumerados abaixo foram definidos no registro I020, considerando a obrigatoriedade dos registros de acordo com a forma da escrituração (I010.IND_ESC)."
+        }
+      ],
+      "relatedRecordCodes": [
+        "I155",
+        "I157",
+        "I200",
+        "I250",
+        "I310",
+        "I355",
+        "0000"
+      ],
+      "example": "Códigos, CNPJ, CPF, etc.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "I030": {
+      "block": "I",
+      "name": "Termo de Abertura do Livro",
+      "manualPage": 113,
+      "purpose": "Este registro identifica os dados do termo de abertura do livro correspondente ao arquivo.",
+      "hierarchy": "3",
+      "occurrence": "1:1",
+      "keyFields": "",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “I030”. C 004 - “I030” Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "DNRC_ABERT",
+          "description": "Texto fixo contendo “TERMO DE ABERTURA”. C 017 - “TERMO DE ABERTURA” Sim -",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "NUM_ORD",
+          "description": "Número de ordem do instrumento de escrituração. N - - - Sim [REGRA_MAIOR_QUE_ ZERO]",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "NAT_LIVR",
+          "description": "Natureza do livro; finalidade a que se destina o instrumento. C 80 - - Sim [REGRA_VALIDA_IDENT_ MF_LIVRO_RAS] [REGRA_VALIDA_CONTEU DO_NAT_LIVR]",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "QTD_LIN",
+          "description": "Quantidade total de linhas do arquivo digital. N Sim [REGRA_IGUAL_QTD _LIN_REG9999]",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "NOME",
+          "description": "Nome empresarial. C - - - Sim [REGRA_IGUAL_NOME_ REG0000]",
+          "required": true
+        },
+        {
+          "number": 7,
+          "code": "NIRE",
+          "description": "Número de Identificação do Registro de Empresas da Junta Comercial. N 011 - - Não [REGRA_VALIDA_NIRE] [REGRA_NIRE_UF] [REGRA_CAMPO_ OBRIGATORIO_NIRE]",
+          "required": false
+        },
+        {
+          "number": 8,
+          "code": "CNPJ",
+          "description": "Número de inscrição no CNPJ. C 014 - - Sim [REGRA_IGUAL_CNPJ_ REG0000]",
+          "required": true
+        },
+        {
+          "number": 9,
+          "code": "DT_ARQ",
+          "description": "Data do arquivamento dos atos constitutivos. N 008 - - Não [REGRA_DATA_INI_ MAIOR_ADV]",
+          "required": false
+        },
+        {
+          "number": 10,
+          "code": "DT_ARQ_CONV",
+          "description": "Data de arquivamento do ato de conversão de sociedade simples em sociedade empresária. N 008 - - Não [REGRA_DATA_INI_ MAIOR] [REGRA_PREENCHE_ DATA_I030]",
+          "required": false
+        },
+        {
+          "number": 11,
+          "code": "DESC_MUN",
+          "description": "Município. C - - - Não -",
+          "required": false
+        },
+        {
+          "number": 12,
+          "code": "DT_EX_SOCIAL",
+          "description": "Data de encerramento do exercício social. N 008 - - Sim [REGRA_OBRIGATORIA_ DT_EX_SOCIAL]  ",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OCORRENCIA_UNITARIA_ARQ",
+          "description": "Verifica  se  o  registro  ocorreu  apenas  uma  vez  por  arquivo, considerando a chave “I030” (REG). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_MAIOR_QUE_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDA_IDENT_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDA_CONTEU",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_IGUAL_QTD",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_IGUAL_NOME_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDA_NIRE",
+          "description": "Verifica se a regra de formação do código do campo número de identificação do registro de empresas da Junta Comercial – NIRE (Campo 07) – é válida. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_NIRE_UF",
+          "description": "Verifica  se  os  dois  primeiros  dígitos  do  campo  número  de  identificação  do  registro  de empresas da Junta Comercial – NIRE (Campo 07) – correspondem à Unidade da Federação informada no campo Unidade da Federação – UF – do registro 0000. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CAMPO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_IGUAL_CNPJ_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_DATA_INI_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_PREENCHE_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_OBRIGATORIA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_MAIOR_QUE_ZERO",
+          "description": "Verifica  se  o  valor  do  campo  número  de  ordem  do  instrumento  de escrituração – NUM_ORD (Campo 02) – é maior que zero. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_IDENT_MF_LIVRO_RAS",
+          "description": "Verifica, quando o campo identificador de moeda funcional – IDENT_MF (Campo 19) do registro 0000 for igual a “S”, se o campo NAT_LIVR (Campo 04) é igual a “RAZAO_AUXILIAR_DAS_SUBCONTAS_MF”; e verifica, quando o campo identificador de moeda funcional – IDENT_MF (Campo 19) do registro 0000 for igual a “N”, se o campo NAT_LIVR (Campo 04) é igual a “RAZAO_AUXILIAR_DAS_SUBCONTAS”. Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        },
+        {
+          "code": "REGRA_VALIDA_CONTEUDO_NAT_LIVR",
+          "description": "Verifica se o campo natureza do livro – NAT_LIVR (Campo 04) – é igual ao campo NAT_LIVRO (Campo 04) do registro J900. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_IGUAL_QTD_LIN_REG9999",
+          "description": "Verifica se o valor do campo quantidade total de linhas do arquivo digital – QTD_LIN (Campo 05) – é igual ao valor do campo quantidade total de linhas do arquivo digital – QTD_LIN – do registro 9999. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_IGUAL_NOME_REG0000",
+          "description": "Verifica se o conteúdo do campo nome empresarial – NOME (Campo 06) – é igual ao conteúdo do campo nome empresarial da pessoa jurídica – NOME (Campo 05) – do registro 0000. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CAMPO_OBRIGATORIO_NIRE",
+          "description": "- Verifica, caso o campo indicador de existência de NIRE – IND_NIRE (Campo 13) – do registro 0000 seja igual a “0” (empresa não registro na Junta Comercial), se o campo número de identificação do registro de empresas da Junta Comercial – NIRE (Campo 07) – não foi preenchido. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_IGUAL_CNPJ_REG0000",
+          "description": "Verifica  se  o  conteúdo  do  CNPJ  (Campo  08)  é  igual  ao  conteúdo  do campo CNPJ (Campo 06) do registro 0000. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_DATA_INI_MAIOR_ADV",
+          "description": "Verifica  se  o  campo  data  do  arquivamento  dos  atos  constitutivos – DT_ARQ (Campo 09) – foi preenchido com a data igual ou anterior à data do campo data final das informações contidas no arquivo – DT_FIN (Campo 04) – do registro 0000. Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        },
+        {
+          "code": "REGRA_DATA_INI_MAIOR",
+          "description": "Verifica se o campo data de arquivamento do ato de conversão de sociedade simples em sociedade empresária – DT_ARQ_CONV (Campo 10) – foi preenchido com a data igual ou anterior à data do campo data final das informações contidas no arquivo – DT_FIN (Campo 04) – do registro 0000. Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        },
+        {
+          "code": "REGRA_PREENCHE_DATA_I030",
+          "description": "Verifica,  caso  o  campo  data  de  arquivamento  dos  atos  constitutivos – “DT_ARQ” (Campo 09) – não esteja preenchido, se o campo DT_ARQ_CONV (Campo 10) data de arquivamento do ato de conversão de sociedade simples em sociedade empresária – DT_ARQ_CONV (Campo 10) – foi preenchido. Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        },
+        {
+          "code": "REGRA_OBRIGATORIA_DT_EX_SOCIAL",
+          "description": "Verifica se o campo data de encerramento do exercício social – DT_EX_SOCIAL (Campo 12) – foi preenchido. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["0000", "J900", "9999"],
+      "example": "|I030|TERMO DE ABERTURA|1|Balancete|500|EMPRESA TESTE|31123456789|11111111000191|01012015||BELO HORIZONTE|31122023| Campo 01 – Tipo de Registro: I030 Campo 02 – Texto Fixo Contendo: TERMO DE ABERTURA Campo 03 – Número de Ordem do Instrumento de Escrituração: 1 Campo 04 – Natureza do Livro (finalidade a que se destina o instrumento): Balancete Campo 05 – Quantidade Total de Linhas do Arquivo Digital: 500 Campo 06 – Nome Empresarial: EMPRESA TESTE",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "I050": {
+      "block": "I",
+      "name": "Plano de Contas",
+      "manualPage": 235,
+      "purpose": "A ECD é a contabilidade comercial das pessoas jurídicas e, portanto, é baseada no plano de contas que a pessoa jurídica utiliza para o registro habitual dos fatos contábeis. Assim, os códigos das contas analíticas do plano da pessoa jurídica são os que devem ser informados nos seguintes registros:",
+      "hierarchy": "3",
+      "occurrence": "1:N",
+      "keyFields": "[COD_CTA]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “I050”. C 004 - \"I050\" Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "DT_ALT",
+          "description": "Data da inclusão/alteração. N 008 - - Sim [REGRA_ANO_ALT_MAIOR_ ANO_FIN]",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_NAT",
+          "description": "Código da natureza da conta/grupo de contas, conforme tabela publicada pelo Sped. C 002 - Sim [REGRA_TABELA_ NATUREZA]",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "IND_CTA",
+          "description": "Indicador do tipo de conta: S - Sintética (grupo de contas) A - Analítica (conta) C 001 - [“S”,”A”] Sim -",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "NIVEL",
+          "description": "Nível da conta analítica/grupo de contas. N - - - Sim [REGRA_MAIOR_QUE _UM] [REGRA_VALIDA_NIVEL _CONTAS]",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "COD_CTA",
+          "description": "Código da conta analítica/grupo de contas. C - - - Sim [REGRA_COD_CTA_ IGUAL_COD_CTA_SUP]  Valores Válidos",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "COD_CTA_SUP",
+          "description": "Código da conta sintética /grupo de contas de nível imediatamente superior. C - - - Não [REGRA_COD_CTA _SUP_OBRIGATORIO] [REGRA_CTA_DE_NIVEL_ SUPERIOR_INVALIDA] [REGRA_CONTA_SUPERIOR_ NAO_SE_APLICA]",
+          "required": false
+        },
+        {
+          "number": 8,
+          "code": "CTA",
+          "description": "Nome da conta analítica/grupo de contas. C - - - Sim -",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_COD_CTA_DUPLICADO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_AGL_CCUS_VAZIO_PREENCHIDO",
+          "description": "Verifica se existe, entre os registros filhos I052 do mesmo pai (registro I050), um registro I052 com COD_CCUS (Campo 02) vazio e outro registro I052 com COD_CCUS (Campo 02) preenchido, ambos com o mesmo código de aglutinação – COD_AGL (Campo 03) do registro I052. Caso essa situação ocorra, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_I051_OBRIGATORIO",
+          "description": "Verifica  se  o  campo  0000.COD_PLAN_REF  foi  informado  e  não  foi realizado o mapeamento das contas contábeis no plano referencial informado. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_ANO_ALT_MAIOR_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_TABELA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_MAIOR_QUE",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDA_NIVEL",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_COD_CTA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_COD_CTA",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CTA_DE_NIVEL_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CONTA_SUPERIOR_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_ANO_ALT_MAIOR_ANO_FIN",
+          "description": "Verifica se o ano da data de inclusão/alteração – DT_ALT (Campo 02) – é maior que o ano da data final das informações contidas no arquivo – DT_FIN (Campo 04) do registro 0000. Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        },
+        {
+          "code": "REGRA_TABELA_NATUREZA",
+          "description": "Verifica   se   o   código   informado  no   campo   código   da   natureza   da conta/grupo de contas – COD_NAT (Campo 03) – existe na Tabela de Naturezas das Contas/Grupo de Contas. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_MAIOR_QUE_UM",
+          "description": "Verifica  se  o  valor  informado  no  campo  nível  da  conta/grupo  de  contas – NIVEL (Campo 05) – é maior ou igual a 1. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_NIVEL_CONTAS",
+          "description": "Verifica, caso o campo indicador da forma de escrituração contábil – IND_ESC (Campo 02) – do registro I010 seja igual a “G”, “R” ou “B”, o campo indicador do tipo de conta – IND_CTA (Campo 04) – seja igual a “A” (Analítica), e o campo código da natureza da conta/grupo de contas – COD_NAT (Campo 03) – seja igual a “01” (ativo), “02” (passivo) ou “03” (patrimônio líquido), se o campo nível da conta analítica/grupo de contas – NIVEL (Campo 05) – é maior ou igual a “4”. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_COD_CTA_IGUAL_COD_CTA_SUP",
+          "description": "Verifica  de  o  código  da  conta  analítica/grupo  de  contas – COD_CTA (Campo 06) – é diferente do código da conta sintética /grupo de contas de nível imediatamente superior – COD_CTA_SUP (Campo 07). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_COD_CTA_SUP_OBRIGATORIO",
+          "description": "Verifica se o campo nível da conta analítica/grupo de contas – NIVEL (Campo 05) – é maior que 1. Se afirmativo executa a REGRA_CAMPO_OBRIGATORIO. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CAMPO_OBRIGATORIO",
+          "description": "Verifica se o campo foi preenchido com algum valor diferente de vazio e do caractere “espaço”. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CTA_DE_NIVEL_SUPERIOR_INVALIDA",
+          "description": "Verifica se o campo nível da conta analítica/grupo de contas – NIVEL (Campo 05) – é maior que 1. Caso seja maior que 1, verifica as seguintes regras:"
+        },
+        {
+          "code": "REGRA_CODIGO_CONTA_NIVEL_SUPERIOR_INVALIDO",
+          "description": "Verifica  se  o  campo  código  da  conta sintética/grupo de contas de nível imediatamente superior – COD_CTA_SUP (Campo 07) – existe no plano de contas (registro I050)."
+        },
+        {
+          "code": "REGRA_CONTA_NIVEL_SUPERIOR_NAO_SINTETICA",
+          "description": "Verifica,  quando  o  campo  código  da  conta sintética/grupo de contas de nível imediatamente superior – COD_CTA_SUP (Campo 07) – está preenchido, se o campo indicador do tipo de conta – IND_CTA (Campo 04) – é igual a \"S\" (Sintética)."
+        },
+        {
+          "code": "REGRA_NIVEL_DE_CONTA_NIVEL_SUPERIOR_INVALIDO",
+          "description": "Verifica  se  o  campo  nível  da  conta analítica/grupo de contas – NIVEL (Campo 05) – referente ao campo código da conta analítica/grupo de contas – COD_CTA (Campo 06) – é maior que o nível da conta analítica/grupo de contas – NIVEL (Campo 05) – referente ao campo código da conta analítica/grupo de contas de nível imediatamente superior – COD_CTA_SUP (Campo 07)."
+        },
+        {
+          "code": "REGRA_NATUREZA_CONTA",
+          "description": "Verifica se o campo código da natureza da conta da conta/grupo de contas – COD_NAT (Campo 03) – referente ao campo código da conta analítica/grupo de contas – COD_CTA (Campo 06) – é igual ao campo código da natureza da conta da conta/grupo de contas – COD_NAT (Campo 03) – referente ao campo código da conta analítica/grupo de contas de nível imediatamente superior – COD_CTA_SUP (Campo 07)."
+        },
+        {
+          "code": "REGRA_CONTA_SUPERIOR_NAO_SE_APLICA",
+          "description": "Verifica,  caso  o campo  nível  da conta  analítica/grupo de contas – NIVEL (Campo 05) – seja igual “1”, se o campo código da conta analítica/grupo de contas de nível imediatamente superior – COD_CTA_SUP (Campo 07) – não foi informado. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["I052", "I010"],
+      "example": "Nível Grupo/Conta 1 Ativo 2 Ativo Circulante 3 Disponível 4 Caixa",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "I051": {
+      "block": "I",
+      "name": "Plano de Contas Referencial",
+      "manualPage": 122,
+      "purpose": "O plano de contas referencial tem por finalidade estabelecer um mapeamento (DE-PARA) entre as contas analíticas de ativo, passivo, patrimônio líquido, receitas e despesas do plano de contas da pessoa jurídica e um plano de contas padronizado.",
+      "hierarchy": "4",
+      "occurrence": "0:N",
+      "keyFields": "[COD_CCUS]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “I051”. C 004 - “I051” Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_CCUS",
+          "description": "Código do centro de custo. C - - - Sim (*) [REGRA_CCUS_NO_ CENTRO_CUSTOS_N3]",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_CTA_REF",
+          "description": "Código da conta de acordo com o plano de contas referencial, conforme tabela publicada pelos órgãos indicados no campo COD_PLAN_REF do registro 0000. C - - - Sim [REGRA_VALIDADE_ COD_CTA_PAD] [REGRA_NAO_EXISTE_ COD_CTA_PAD]",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_REGISTRO_PARA_CONTA_ANALITICA",
+          "description": "O  registro  I051  somente  poderá  existir  quando  o campo indicador do tipo de conta – IND_CTA (Campo 04) – do registro I050 for igual a “A”, ou seja, quando a conta informada no registro I050 for analítica. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_NATUREZA_CONTA_DIFERENTE",
+          "description": "Verifica,  quando a  natureza  da  conta  (I050.COD_NAT) “pai” informada no registro I050 (I050.COD_CTA) é igual “01” (Ativo), “02” (Passivo) ou “03” (Patrimônio Líquido), se a natureza da conta “filha” mapeada no registro I051 (I051.COD_CTA_REF) é igual a “01”, “02” ou “03”; e verifica, quando a natureza da conta (I050.COD_NAT) “pai” informada no registro I050 (I050.COD_CTA) é igual “04”(conta de resultado)), se a natureza da conta “filha” mapeada no registro I051 (I051.COD_CTA_REF) é igual a “04)”, quando foi informado plano de contas referencial no registro 0000"
+        },
+        {
+          "code": "REGRA_CCUS_NO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDADE_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_NAO_EXISTE_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CCUS_NO_CENTRO_CUSTOS_N3",
+          "description": "Verifica  se  o  código  do  centro  de  custo – COD_CCUS (Campo 02) – existe no registro I100 (Centro de Custos). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDADE_COD_CTA_PAD",
+          "description": "Verifica  se  o  período  de  validade  da  conta  no  plano  de  contas referencial está dentro do período da escrituração (Campos data inicial das informações contidas no arquivo – DT_INI – e data final das informações contidas no arquivo – DT_FIN – do registro 0000). Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        },
+        {
+          "code": "REGRA_NAO_EXISTE_COD_CTA_PAD",
+          "description": "Verifica  se  o  campo  código  da  conta  de  acordo  com  plano  de contas referencial – COD_CTA_REF (Campo 04) – existe no plano de contas referencial. Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        }
+      ],
+      "relatedRecordCodes": ["0000", "I050", "I100", "C051"],
+      "example": "Plano de Contas da Empresa (J050) Mapeamento para o Plano de Contas Referencial (J051) Veículos 1.02.03.01.08 – Veículos Veículos – Subconta Auxiliar 1.02.03.01.08 – Veículos Subconta AVP (Ajuste a Valor Presente) 1.02.03.01.75 - Subconta - Ajuste Valor Presente – Imobilizado",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "I052": {
+      "block": "I",
+      "name": "Indicação dos Códigos de Aglutinação",
+      "manualPage": 124,
+      "purpose": "As informações deste registro serão utilizadas para a elaboração das demonstrações contábeis nos registros do bloco J. Deve ser utilizado o código de aglutinação (COD_AGL) válido na data de encerramento e de maior detalhamento utilizado nas demonstrações contábeis.",
+      "hierarchy": "4",
+      "occurrence": "0:N",
+      "keyFields": "[COD_CCUS]+[COD_AGL]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “I052”. C 004 - “I052” Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_CCUS",
+          "description": "Código do centro de custo. C - - - Não [REGRA_CCUS_NO_ CENTRO_CUSTOS_N3]",
+          "required": false
+        },
+        {
+          "number": 3,
+          "code": "COD_AGL",
+          "description": "Código de aglutinação utilizado nas demonstrações contábeis do bloco J (Somente para as contas analíticas). C - - - Sim -",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_REGISTRO_PARA_CONTA_ANALITICA",
+          "description": "O  registro  I052  somente  poderá  existir  quando  o campo indicador do tipo de conta – IND_CTA (Campo 04) – do registro I050 for igual a “A”, ou seja, quando a conta informada no registro I050 for analítica. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_COD_CCUS_COD_AGL_DUPLICIDADE",
+          "description": "Verifica se o registro não é duplicado considerando a chave código do centro de custo + código de aglutinação utilizado nas demonstrações contábeis (COD_CCUS + COD_AGL). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_EXISTE_I052_CTA_SINTETICA",
+          "description": "Verifica  se  existe  um  registro  I052  filho  de  um  registro  I050 com indicador do tipo de conta – IND_CTA (Campo 04) igual a “S” (Sintética). Se a situação ocorrer, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_AGLUTINACAO_EM_SINTETICA",
+          "description": "Verifica  se  existe  código  de  aglutinação – COD_AGL (Campo 03) – em alguma linha sintética dos registros J100 ou J150 (indicador do código de aglutinação – IND_COD_AGL – Campo 03 dos registros J100 e J150 – igual a “T” – Totalizador), cujo pai – registro J005 – satisfaça as seguintes condições: DT_INI (Campo 02) do registro J005 maior ou igual que DT_INI (Campo 03) do registro 0000; e DT_FIN (Campo 03) do registro J005 menor ou igual que DT_FIN (Campo 04) do registro 0000. Se a situação ocorrer, o PGE do Sped Contábil gera um erro (não pode haver código aglutinação que foi"
+        },
+        {
+          "code": "REGRA_CCUS_NO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CCUS_NO_CENTRO_CUSTOS_N3",
+          "description": "Verifica  se  o  código  do  centro  de  custos – COD_CCUS (Campo 02) – existe no registro I100 (Centro de Custos). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["I050", "I100", "J005", "0000"],
+      "example": "Regras de validação do registro [REGRA_REGISTRO_PARA_CONTA_ANALITICA] [REGRA_COD_CCUS_COD_AGL_DUPLICIDADE] [REGRA_EXISTE_I052_CTA_SINTETICA] [REGRA_AGLUTINACAO_EM_SINTETICA] Nível Hierárquico – 4 Ocorrência – 0:N Campo(s) chave: [COD_CCUS]+[COD_AGL]",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "I053": {
+      "block": "I",
+      "name": "Subcontas Correlatas",
+      "manualPage": 126,
+      "purpose": "Registro utilizado, para demonstrar os grupos (Código de identificação do grupo de conta-subconta – “COD_IDT” – Campo 02) compostos de uma conta “pai” e uma ou mais subcontas correlatas. É possível utilizar o mesmo código de identificação do grupo para mais de um conjunto de conta “pai” e subconta(s).",
+      "hierarchy": null,
+      "occurrence": null,
+      "keyFields": "[COD_CNT_CORR]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “I053”. C 004 - “I053” Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_IDT",
+          "description": "Código de identificação do grupo de conta- subconta(s) C 006 - - Sim [REGRA_ COD_IDT_ UNICO_POR_CONTA]",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_CNT_CORR",
+          "description": "Código da subconta correlata (deve estar no plano de contas e só pode estar relacionada a um único grupo) C - - - Sim [REGRA_SUBCONTA_ NO_PLANO_CONTAS]",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "NAT_SUB_CNT",
+          "description": "Natureza da subconta correlata (conforme tabela de natureza da subconta publicada no Sped ) C 002 - - Sm [REGRA_NAT_090_UNICA_ POR_CONTA]",
+          "required": null
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_REGISTRO_PARA_CONTA_ANALITICA",
+          "description": "O registro somente poderá existir quando o valor do campo indicador do tipo de conta – IND_CTA (Campo 04) – do registro I050 for igual a “A” (Analítica). Se a regra não for cumprida, o sistema gera um erro."
+        },
+        {
+          "code": "REGRA_COD_IDT_COD_CTA_DUPLICIDADE",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_SUB_CONTA_PAI",
+          "description": "Verifica  se  a  subconta  informada  no  campo  código  da  subconta  correlata – COD_CNT_CORR (Campo 03), quando aparece no registro I050 (campo código da conta analítica/grupo de contas – COD_CTA – campo 06 do registro I050), não possui filhos I053. Se a regra não for cumprida, o sistema gera um erro."
+        },
+        {
+          "code": "REGRA_SUBCONTA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_NAT_090_UNICA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_COD_CTA_DUPLICIDADE",
+          "description": "Verifica    se    o    campo    código    da    subconta    correlata – COD_CNT_CORR (Campo 03) – pertence a uma única conta no plano de contas (campo código da conta analítica/grupo de contas – COD_CTA – campo 06 do registro I050). Se a regra não for cumprida, o sistema gera um erro."
+        },
+        {
+          "code": "REGRA_COD_IDT_UNICO_POR_CONTA",
+          "description": "Verifica  se  todos  os  I053  filhos  de  uma  conta  do  plano  de contas (I050.COD_CTA) (campo código da conta analítica/grupo de contas – COD_CTA – campo 06 do registro I050) possuem o mesmo código de identificação do grupo de conta-subconta(s) – COD_IDT (Campo 02). O erro ocorre se os filhos de uma conta do plano de contas (I050) possuem códigos de identificação do grupo de conta- subconta(s) – COD_IDT (Campo 02) – diferentes entre si. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_SUBCONTA_NO_PLANO_CONTAS",
+          "description": "Verifica  se  a  subconta  informada  no campo  código  da subconta correlata – COD_CNT_CORR (Campo 03) existe no plano de contas (I050.COD_CTA). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_NAT_090_UNICA_POR_CONTA",
+          "description": "Verifica  se  existe, no máximo, duas subcontas de  natureza  90 ou 91 ou 92 ou 93 (I053.NAT_SUB_CNT) para cada conta (campo código da conta analítica/grupo de contas – COD_CTA – campo 06 do registro I050). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["I050"],
+      "example": "Presente (AVP) (também deve estar informada no I050). Grupo 1 – Conta pai (informada no registro I050) = Depreciação Acumulada/ Subconta = Ajuste a Valor Presente de Depreciação (também deve estar informada no I050).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "I075": {
+      "block": "I",
+      "name": "Tabela de Histórico Padronizado",
+      "manualPage": 129,
+      "purpose": "O objetivo deste registro é facilitar e otimizar o preenchimento do arquivo da escrituração. A pessoa jurídica define históricos padronizados, que devem ser únicos para todo o período a que se refere a escrituração e utiliza somente os códigos pré-definidos neste registro por ocasião do preenchimento do registro relativo ao detalhamento dos lançamentos contábeis (registro I250).",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "[COD_HIST]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “I075”. C 004 - \"I075\" Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_HIST",
+          "description": "Código do histórico padronizado. C - - - Sim [REGRA_REGISTRO_ DUPLICADO]",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESCR_HIST",
+          "description": "Descrição do histórico padronizado. C - - - Sim -",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_REGISTRO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_REGISTRO_DUPLICADO",
+          "description": "Verifica  se  o  registro  não  é  duplicado,  considerando  o  campo  chave código do histórico padronizado – COD_HIST (Campo 02). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["I250"],
+      "example": "|I075|12345|PAGAMENTO A FORNECEDORES| Campo 01 – Tipo de Registro: I075 Campo 02 – Código do Histórico Padronizado: 12345 Campo 03 – Descrição do Histórico Padronizado: PAGAMENTO A FORNECEDORES",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "I100": {
+      "block": "I",
+      "name": "Centro de Custos",
+      "manualPage": 130,
+      "purpose": "Registro obrigatório para todos os que utilizem centros de custo na sua contabilidade (mesmo que não tenham sido necessários nos registros I051 e I052).",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "[COD_CCUS]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “I100”. C 004 - \"I100\" Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "DT_ALT",
+          "description": "Data da inclusão/alteração. N 008 - - Sim [REGRA_DT_ALT_DATA_ MAIOR]",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_CCUS",
+          "description": "Código do centro de custos. C - - - Sim -",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "CCUS",
+          "description": "Nome do centro de custos. C - - - Sim -",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_COD_CCUS_DUPLICADO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_DT_ALT_DATA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_COD_CCUS_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_DT_ALT_DATA_MAIOR",
+          "description": "Verifica  se  a  data  da  inclusão/alteração – DT_ALT  (Campo  02) – é menor ou igual que a data final das informações contidas no arquivo – DT_FIN (Campo 04) – do registro 0000. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["0000"],
+      "example": "|I100|01012005|CC2328-001|DIVISÃO A| Campo 01 – Tipo de Registro: I100 Campo 02 – Data da Inclusão/Alteração: 01012005 (01/01/2005) Campo 03 – Código do Centro de Custos: CC2328-001 Campo 04 – Nome do Centro de Custos: DIVISÃO A",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "I150": {
+      "block": "I",
+      "name": "Saldos Periódicos – Identificação do Período",
+      "manualPage": 131,
+      "purpose": "Este registro identifica o período relativo aos saldos contábeis. A periodicidade do saldo é, no máximo, mensal, mas poderá conter fração de mês no caso de situação especial (cisão, fusão, incorporação ou extinção).",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "[DT_INI]+[DT_FIN]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “I150”. C 004 - \"I150\" Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "DT_INI",
+          "description": "Data de início do período. N 008 - - Sim [REGRA_DATA_INTERVALO_ DO_ARQUIVO] [REGRA_DT_INI_MAIOR_ DT_FIN] [REGRA_DT_INI_INICIO_MES]",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DT_FIN",
+          "description": "Data de fim do período. N 008 - - Sim [REGRA_DATA_INTERVALO_ DO_ARQUIVO] [REGRA_DT_FIN_FIM_MES]",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_CONTINUIDADE_SALDOS_PERIODICOS",
+          "description": "Verifica, se existir pelo menos um registro I150, se há registro I155 para todos os meses informados no intervalo do arquivo informado no registro 0000. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_DATA_MES",
+          "description": "Verifica  se  a  data  de  início  do  período – DT_INI  (Campo  02) – e  a  data  de  fim  do período – DT_FIN (Campo 03) – estão contidas no mesmo mês. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_DUPLICIDADE_PERIODO_SALDO_PERIODICO",
+          "description": "Verificar se chave data de início do período + data de fim do período (DT_INI + DT_FIN) aparece mais de uma vez no registro ou se existe mais de um registro para o mesmo mês. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_MES_I157",
+          "description": "Verifica, caso exista registro I157, se o mês do campo data de início do período – DT_INI (Campo 02) – é igual ao mês do campo data inicial das informações contidas no arquivo – DT_INI (Campo 03) do registro 0000. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_DATA_INTERVALO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_DT_INI_MAIOR_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_DT_INI_INICIO_MES",
+          "description": "Verifica,  caso a  data  de  início  do  período – DT_INI  (Campo  02) – seja diferente da data inicial das informações contidas no arquivo – DT_INI (Campo 03) do registro 0000, se a data inicial – DT_INI (Campo 02) – corresponde ao primeiro dia do mês. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_DT_FIN_FIM_MES",
+          "description": "Verifica, caso a data de fim do período – DT_FIN (Campo 03) – seja diferente da data final das informações contidas no arquivo – DT_FIN (Campo 04) do registro 0000, se a data fim – DT_FIM (Campo 03) – corresponde ao último dia do mês. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_DATA_INTERVALO_DO_ARQUIVO",
+          "description": "Verifica se a data de início do período – DT_INI (Campo 02) – é maior ou igual que a data inicial das informações contidas no arquivo – DT_INI (Campo 03) – do registro 0000 e é menor ou igual que a data final das informações contidas no arquivo – DT_FIN (Campo 04) – do registro 0000. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_DT_INI_MAIOR_DT_FIN",
+          "description": "Verifica se a data de início do período – DT_INI (Campo 02) – é menor ou igual à data de fim do período – “DT_FIN” (Campo 03). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["I155", "0000", "I157"],
+      "example": "|I150|01012023|31012023| Campo 01 – Tipo de Registro: I150 Campo 02 – Data de Início do Período: 01012023 (01/01/2023) Campo 03 – Data de Fim do Período: 31012023 (31/01/2023)",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "I155": {
+      "block": "I",
+      "name": "Detalhe dos Saldos Periódicos",
+      "manualPage": 133,
+      "purpose": "O registro I155, que é filho do registro I150, informa os saldos das contas contábeis, trazendo o total dos débitos e créditos mensais para as contas patrimoniais e de resultado. Os saldos devem ser informados por mês, ou seja, deve haver um registro I150 por mês.",
+      "hierarchy": "4",
+      "occurrence": "0:N",
+      "keyFields": "[COD_CTA]+[COD_CCUS]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “I155”. C 004 - \"I155\" Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_CTA",
+          "description": "Código da conta analítica. C - - - Sim [REGRA_CONTA_PARA_ LANCAMENTO]",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_CCUS",
+          "description": "Código do centro de custos. C - - - Não [REGRA_CCUS_NO_ CENTRO_CUSTOS]",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VL_SLD_INI",
+          "description": "Valor do saldo inicial do período. N 019 02 - Sim -",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "IND_DC_INI",
+          "description": "Indicador da situação do saldo inicial: D - Devedor; C - Credor. C 001 - [“D”,”C”] Não [REGRA_IND_DC_ INI_OBRIGATORIO]",
+          "required": false
+        },
+        {
+          "number": 6,
+          "code": "VL_DEB",
+          "description": "Valor total dos débitos do período. N 019 02 - Sim -",
+          "required": true
+        },
+        {
+          "number": 7,
+          "code": "VL_CRED",
+          "description": "Valor total dos créditos do período. N 019 02 - Sim -  ",
+          "required": true
+        },
+        {
+          "number": 8,
+          "code": "VL_SLD_FIN",
+          "description": "Valor do saldo final do período. N 019 02 - Sim -",
+          "required": true
+        },
+        {
+          "number": 9,
+          "code": "IND_DC_FIN",
+          "description": "Indicador da situação do saldo final: D - Devedor; C - Credor. C 001 - [“D”,”C”] Não [REGRA_IND_DC_ FIN_OBRIGATORIO]",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_VALIDACAO_SOMA_SALDO_INICIAL",
+          "description": "Nas  escriturações  G  (Livro  Diário  Completo,  sem escrituração auxiliar) e R (Livro Diário com Escrituração Resumida, com escrituração auxiliar), verifica se a soma dos valores informados no campo valor do saldo inicial do período – VL_SLD_INI (Campo 04) – é igual a zero para cada período informado no registro dos saldos periódicos (registro I150), considerados os indicadores de débito e crédito. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDACAO_SOMA_SALDO_FINAL",
+          "description": "Nas   escriturações   G   (Livro   Diário   Completo,   sem escrituração auxiliar) e R (Livro Diário com Escrituração Resumida, com escrituração auxiliar), verifica se a soma dos valores informados no campo valor do saldo final do período – VL_SLD_FIN (Campo 08) – é igual a zero para cada período informado no registro dos saldos periódicos (registro I150), considerados os indicadores de débito e crédito. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDACAO_DEB_DIF_CRED",
+          "description": "Nas  escriturações  G  (Livro  Diário  Completo,  sem  escrituração auxiliar) e R (Livro Diário com Escrituração Resumida, com escrituração auxiliar), verifica se a soma dos valores informados no campo valor total de débitos do período – VL_DEB (Campo 06) – é igual à soma dos valores informados no campo valor total de créditos do período – VL_CRED (Campo 07) – para cada período informado no registro de período do saldo periódico (registro I150). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDACAO_SALDO_FINAL",
+          "description": "Verifica  se  o  valor  do  saldo  final  do  período – VL_SLD_FIN (Campo 04) – é igual ao valor do saldo inicial do período – VL_SLD_INI (Campo 04) – somado ao valor total dos débitos do período – VL_DEB (Campo 06) – e ao valor total dos créditos do período – VL_CRED (Campo 07) –, considerando o indicador de saldo devedor (D) ou credor (C) do saldo inicial (IND_DC_INI – Campo 05) e do saldo final (IND_DC_FIN – Campo 09). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDACAO_VALOR_DEB",
+          "description": "Verifica  se  a  soma  dos débitos (por período informado no registro I150 e conta) de lançamentos é igual ao valor total dos débitos do período – VL_DEB (Campo 06), no caso de escriturações do tipo G (Livro Diário Completo, sem escrituração auxiliar), R (Livro Diário com Escrituração Resumida, com escrituração auxiliar) ou A (Livro Diário Auxiliar ao Diário com Escrituração Resumida). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDACAO_VALOR_CRED",
+          "description": "Verifica se a soma dos créditos (por período informado no registro I150 e conta) de lançamentos é igual ao valor total dos créditos do período – VL_CRED (Campo 07), no caso de escriturações do tipo G (Livro Diário Completo, sem escrituração auxiliar), R (Livro Diário com Escrituração Resumida, com escrituração auxiliar) ou A (Livro Diário Auxiliar ao Diário com Escrituração Resumida). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDACAO_SALDO_INI_DIF_FIN",
+          "description": "Verifica se, a partir do 2 o mês do período (registro I150), o valor do saldo inicial do período – VL_SLD_INI (Campo 04) – é igual ao valor do saldo final do período – VL_SLD_FIN (Campo 08) – do mês imediatamente anterior. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_DUPLICIDADE_CONTA_SALDO_PERIODICO",
+          "description": "Verificar se, para  o mesmo período (Registro I150), o registro não é duplicado considerando a chave a chave código da conta analítica + código do centro de custos (COD_CTA + COD_CCUS). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CAMPOS_SALDOS_PERIODICOS_DIFERENTE_ZERO",
+          "description": "Verifica, quando  não  há  registro I157 “filho” do registro I155, se, pelo menos, um dos campos valor do saldo inicial do período – VL_SLD_INI (Campo 04) –, valor do total dos débitos do período – VL_DEB (Campo 06) –, valor do total dos créditos do período – VL_CRED (Campo 07) – e valor do saldo final do período – VL_SLD_FIN (Campo 08) – tem valor diferente de zero. Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        },
+        {
+          "code": "REGRA_VALIDACAO_VALOR_CRED_BALANCETE",
+          "description": "Verifica se a soma dos créditos (período, conta e centro de custo) no balancete diário (registro I300/I310) é igual ao valor total dos créditos do período – VL_CRED (Campo 07), para as escriturações do tipo B. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDACAO_VALOR_DEB_BALANCETE",
+          "description": "Verifica  se  a  soma  dos  débitos  (período,  conta  e centro de custo) no balancete diário (registro I300/I310) é igual ao valor total dos débitos do período – VL_DEB (Campo 06), para as escriturações do tipo B. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_SLD_INI_SOMA_SLD_INI_I157",
+          "description": "Verifica  se  o  valor  do  saldo  inicial  do  período – VL_SLD_INI (Campo 04) – é igual à soma dos valores dos saldos iniciais do período – VL_SLD_INI (Campo 04) – do registro I157. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_CAMPOS_MF_I155",
+          "description": "Aciona   as   regras   de   validação   dos   campos   adicionais   com 0000.IDENT_MF = “S” (Sim):"
+        },
+        {
+          "code": "REGRA_SALDO_INI_INVALIDO",
+          "description": "Verifica, caso tenha ocorrido recuperação da ECD anterior e não tenha ocorrido mudança de plano de contas no período, se o somatório do campo valor do saldo inicial do período – I155.VL_SLD_INI (Campo 04) – de todos os registros I155 é igual ao valor do saldo final do período do registro C155 – C155.VL_SLD_FIN_REC (Campo 08) – considerando o centro de custos, caso exista, e o indicador da situação do saldo final. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CONTA_I155_INEXISTENTE_C155",
+          "description": "Verifica, caso tenha ocorrido recuperação da ECD anterior e não tenha ocorrido mudança de plano de contas no período, se o código da conta informado no campo I155.COD_CTA (Campo 02) e centro de custos informado no campo I155.COD_CCUS (Campo 03), se houver, existem no registro C155. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_EXISTE_I155_COM_I157_NO_C155",
+          "description": "Verifica,  caso  exista  registro  I157  “filho”  do registro I155, se existe um registro C155 para o mesmo código de conta e centro de custos do registro I157 (I157.COD_CTA/COD_CCUS) com saldo diferente de zero ou se o registro I157 “filho” possui outra conta e centro de custos (I157.COD_CTA/COD_CCUS) com saldo igual a zero. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_NATUREZA_CONTA_I155",
+          "description": "Verifica, considerando o código de conta (I155.COD_CTA), quando a natureza da conta informada do registro I050 (I050.COD_NAT) é igual “01” (Ativo), “02” (Passivo) ou “03” (Patrimônio Líquido), se é igual “01” (Ativo), “02” (Passivo) ou “03” (Patrimônio Líquido) da conta recuperada no registro C050 (C050.COD_NAT) para o mesmo código de conta recuperado no registro C155 (C155.COD_CTA); e verifica, considerando o código de conta (I155.COD_CTA), quando a natureza da conta informada do registro I050 (I050.COD_NAT) é igual"
+        },
+        {
+          "code": "REGRA_VALIDA_SLD_INI_MESMO_EXERC",
+          "description": "Verifica  se  a  conta/centro  de  custos  possui  saldo  final diferente de zero, foi recuperada de escrituração anterior (consta no registro C155) e não existe no primeiro mês da escrituração atual (no registro I155). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CONTA_PARA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CCUS_NO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_IND_DC_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_OBRIG_NAO_MF_I155",
+          "description": "Verifica  se  existe,  pelo  menos,  um  registro  I155  com  um  dos campos valor do saldo inicial do período – VL_SLD_INI (Campo 04) –, valor total de débitos do período – VL_DEB (Campo 06) –, valor total de créditos do período – VL_CRED (Campo 07) – e valor do saldo final do período – VL_SLD_FIN (Campo 08) diferente de zero. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_IND_DC_INI_MF_OBRIGATORIO",
+          "description": "Verifica se o indicador de situação do saldo inicial em moeda funcional – IND_DC_INI_MF (Campo 11) – está preenchido, quando o valor do saldo inicial em moeda funcional, convertido para reais – VL_SLD_INI_MF (Campo 10) é diferente de zero. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_IND_DC_FIN_MF_OBRIGATORIO",
+          "description": "Verifica  se  o  indicador  de  situação  do  saldo  final em moeda funcional – IND_DC_INI_MF (Campo 15) – está preenchido, quando o valor do saldo final em moeda funcional, convertido para reais – VL_SLD_FIN_MF (Campo 14) – é diferente de zero. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDACAO_SOMA_SALDO_INICIAL_MF",
+          "description": "Nas   escriturações   G   (Livro   Diário Completo, sem escrituração auxiliar) e R (Livro Diário com Escrituração Resumida, com escrituração auxiliar), verifica se a soma dos valores informados no campo valor do saldo inicial em moeda funcional, convertido para reais – VL_SLD_INI_MF (Campo 10) – é igual a zero para cada período informado no registro de período do saldo periódico (registro I150), considerados os indicadores de débito e crédito. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDACAO_SOMA_SALDO_FINAL_MF",
+          "description": "Nas    escriturações    G    (Livro    Diário Completo, sem escrituração auxiliar) e R (Livro Diário com Escrituração Resumida, com escrituração auxiliar), verifica se a soma dos valores informados no campo valor do saldo final em moeda funcional, convertido para reais – VL_SLD_FIN_MF (Campo 14) – é igual a zero para cada período informado no registro de período do saldo periódico (registro I150), considerados os indicadores de débito e crédito. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDACAO_DEB_DIF_CRED_MF",
+          "description": "Nas escriturações G (Livro Diário Completo, sem escrituração auxiliar) e R (Livro Diário com Escrituração Resumida, com escrituração auxiliar), verifica se a soma dos valores informados no campo valor total dos débitos do período, em moeda funcional, convertido para reais – VL_DEB_MF (Campo 12) – é igual à soma dos valores informados no campo valor total dos créditos do período, em moeda funcional, convertido para reais – VL_CRED_MF (Campo 13) – para cada período informado no registro de período do saldo periódico (registro I150). Se"
+        },
+        {
+          "code": "REGRA_VALIDACAO_SALDO_FINAL_MF",
+          "description": "Verifica  se  o  valor  do  saldo  final  do  período  em moeda funcional, convertido para reais – VL_SLD_FIN_MF (Campo 14) – é igual ao valor do saldo inicial do período em moeda funcional, convertido para reais – VL_SLD_INI_MF (Campo 10) – somado ao valor total dos débitos do período em moeda funcional, convertido para reais – VL_DEB_MF (Campo 12) – e ao valor total dos créditos do período em moeda funcional, convertido para reais – VL_CRED_MF (Campo 13) –, considerando o indicador de saldo devedor (D) ou credor"
+        },
+        {
+          "code": "REGRA_VALIDACAO_VALOR_DEB_MF",
+          "description": "Verifica se a soma dos débitos (por período informado no registro I150 e conta) de lançamentos é igual ao valor total dos débitos do período em moeda funcional, convertido para reais – VL_DEB_MF (Campo 12) –, no caso de escriturações do tipo G (Livro Diário Completo, sem escrituração auxiliar), R (Livro Diário com Escrituração Resumida, com escrituração auxiliar) ou A (Livro Diário Auxiliar ao Diário com Escrituração Resumida). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDACAO_VALOR_CRED_MF",
+          "description": "Verifica   se   a   soma   dos   créditos   (por   período informado no registro I150 e conta) de lançamentos é igual ao valor total dos créditos do período em moeda funcional, convertido para reais – VL_CRED_MF (Campo 13) –, no caso de escriturações do tipo G (Livro Diário Completo, sem escrituração auxiliar), R (Livro Diário com Escrituração Resumida, com escrituração auxiliar) ou A (Livro Diário Auxiliar ao Diário com Escrituração Resumida). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDACAO_SALDO_INI_DIF_FIN_MF",
+          "description": "Verifica  se,  a  partir  do  2 o mês do período (registro I150), o valor do saldo inicial do período em moeda funcional, convertido para reais – VL_SLD_INI_MF (Campo 10) – é igual ao valor do saldo final do período em moeda funcional, convertido para reais – VL_SLD_FIN_MF (Campo 14) – do mês imediatamente anterior. Se a regra"
+        },
+        {
+          "code": "REGRA_CAMPOS_SALDOS_PERIODICOS_DIFERENTE_ZERO_MF",
+          "description": "Verifica    se,    pelo menos, um dos campos valor do saldo inicial em moeda funcional, convertido para reais – VL_SLD_INI_MF (Campo 10) –, valor do total de débitos em moeda funcional, convertido para reais – VL_DEB_MF (Campo 12) –, valor do total de créditos em moeda funcional, convertido para reais – VL_CRED_MF (Campo 13) – e valor do saldo final em moeda funcional, convertido para reais – VL_SLD_FIN_MF (Campo 14) – tem valor diferente de zero. Se a regra não for cumprida, o PGE do"
+        },
+        {
+          "code": "REGRA_SALDOS_PERIODICOS_DIFERENTE_ZERO",
+          "description": "Verifica se, pelo menos, um dos campos valor do saldo inicial do período – VL_SLD_INI (Campo 04) –, valor total dos débitos do período – VL_DEB (Campo 06) –, valor total dos créditos do período – VL_CRED (Campo 07) –, valor do saldo final do período – VL_SLD_FIN (Campo 08) –, valor do saldo inicial em moeda funcional, convertido para reais – VL_SLD_INI_MF (Campo 10) –, valor do total de débitos em moeda funcional, convertido para reais – VL_DEB_MF (Campo 12) –, valor do total de créditos em moeda funcional, convertido"
+        },
+        {
+          "code": "REGRA_VALIDACAO_VALOR_CRED_BALANCETE_MF",
+          "description": "Verifica  se  o  total  dos créditos  do dia em moeda funcional, convertido para reais – VAL_CRED_MF (Campo 07) – do registro I310 (período, conta e centro de custo) no balancete diário (registro I300/I310) é igual ao valor total dos créditos do período em moeda funcional, convertido para reais – VL_CRED_MF (Campo 13) – no período (para as escriturações do tipo B). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDACAO_VALOR_DEB_BALANCETE_MF",
+          "description": "Verifica se o total dos débitos do dia em moeda funcional, convertido para reais – VAL_DEB_MF (Campo 06) – do registro I310 (período, conta e centro de custo) no balancete diário (registro I300/I310) é igual ao valor total dos débitos do período em moeda funcional, convertido para reais – VL_DEB_MF (Campo 12) – no período (para as escriturações do tipo B). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_SLD_INI_SOMA_SLD_INI_I157_MF",
+          "description": "Verifica se o valore do saldo inicial do período, convertido em moeda funcional – VL_SLD_INI_MF (Campo 10) – é igual à soma dos valores do saldo inicial do período, em moeda funcional, convertidos para reais – VL_SLD_INI_MF (Campo 06) do registro I157. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_CAMPO_ADICIONAL_NUMERICO_MF",
+          "description": "Os  campos  adicionais  de  valores inseridos no registro I155 deverão ser preenchidos sem os separadores de milhar, sinais ou quaisquer outros caracteres (tais como “.” “-“ “%”), podendo a vírgula ser utilizada como separador decimal (Vírgula: caractere 44 da Tabela ASCII). Deverão ter tamanho máximo 19, com 2 casas decimais."
+        },
+        {
+          "code": "REGRA_CONTA_PARA_LANCAMENTO",
+          "description": "Verifica se a “REGRA_CONTA_ANALITICA” e a “REGRA_CONTA_NO_PLANO_CONTAS” foram atendidas. Se as regras não forem cumpridas, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CONTA_ANALITICA",
+          "description": "Localiza  o código da conta  analítica – COD_CTA  (Campo 02) – no plano de contas (registro I050) e verifica se o indicador do tipo de conta – IND_CTA (Campo 04) – do registro I050 é igual a ”A” (conta analítica)."
+        },
+        {
+          "code": "REGRA_CONTA_NO_PLANO_CONTAS",
+          "description": "Verifica  se  o  código  da  conta  analítica – COD_CTA (Campo 02) – existe no plano de contas (registro I050)."
+        }
+      ],
+      "relatedRecordCodes": [
+        "I150",
+        "0000",
+        "I020",
+        "I300",
+        "I157",
+        "I310",
+        "C155",
+        "I050",
+        "C050",
+        "I100"
+      ],
+      "example": "|I155|2328.2.0001||0,00|D|7500,00|5000,00|2500,00|D| Campo 01 – Tipo de Registro: I155 Campo 02 – Código da Conta Analítica: 2328.2.0001 Campo 03 – Código do Centro de Custos: não há Campo 04 – Valor do Saldo Inicial do Período: 0,00 (mesmo se for zero, deve ser informado) Campo 05 – Indicador da Situação do Saldo Inicial: D (quando o saldo for zero, deve ser informado “D” ou “C”). Campo 06 – Valor do Total de Débitos do Período: 7500,00 (corresponde a 7.500,00)",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "I157": {
+      "block": "I",
+      "name": "Transferência de Saldos de Plano de Contas Anterior",
+      "manualPage": 140,
+      "purpose": "Este registro deve ser utilizado para informar as transferências de saldos das contas analíticas do plano de contas anterior para as contas analíticas do plano de contas novo, quando não forem realizados lançamentos contábeis transferindo o saldo da conta analítica antiga para a conta analítica nova nos registros I200 e I250.",
+      "hierarchy": "5",
+      "occurrence": "0:N",
+      "keyFields": "[COD_CTA] + [COD_CCUS]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “I157”. C 004 - \"I157\" Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_CTA",
+          "description": "Código da conta analítica do plano de contas anterior. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_CCUS",
+          "description": "Código do centro de custos do plano de contas anterior. C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VL_SLD_INI",
+          "description": "Valor do saldo inicial do período. N 019 02 - Sim -",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "IND_DC_INI",
+          "description": "Indicador da situação do saldo inicial: D - Devedor; C - Credor. C 001 - [“D”,”C”] Não [REGRA_IND_DC_ INI_OBRIGATORIO]",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_VALIDA_CAMPOS_MF_I157",
+          "description": "Aciona  as  regras  de validação  dos  campos  adicionais  quando  o campo identificação de moeda funcional – IDENT_MF (Campo 19) – do registro 0000 estiver preenchido com “S” (Sim):"
+        },
+        {
+          "code": "REGRA_CONTA_I157_INEXISTENTE_C155",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_EXISTE_I157_PERIODO_ANTERIOR",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_NATUREZA_CONTA_PAI_I157",
+          "description": "Verifica,   quando   o   conta   informada   no   registro   I155 (I155.COD_CTA) possui natureza (I050.COD_NAT) igual a “01” (ativo), “02” (passivo) ou “03” (patrimônio líquido), se existe um registro C155 com a mesma conta informada no registro I157 (C155_COD_CTA = I157.COD_CTA) e com naturezas iguais a “01”, “02” ou “03” (C050.COD_NAT); ou verifica, quando o conta informada no registro I155 (I155.COD_CTA) possui natureza (I050.COD_NAT) igual a “04” (contas de resultado), se existe um registro C155 com a mesma conta informada no registro I157 (C155_COD_CTA ="
+        },
+        {
+          "code": "REGRA_IND_DC_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_IND_DC_INI_MF_OBRIGATORIO",
+          "description": "Verifica se o indicador de situação do saldo inicial em moeda funcional – IND_DC_INI_MF (Campo 07) – está preenchido. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_CAMPO_ADICIONAL_NUMERICO_MF",
+          "description": "Os  campos  adicionais  de  valores inseridos no registro I157 deverão ser preenchidos sem os separadores de milhar, sinais ou quaisquer outros caracteres (tais como “.” “-“ “%”), podendo a vírgula ser utilizada como separador decimal (Vírgula: caractere 44 da Tabela ASCII). Deverão ter tamanho máximo 19, com 2 casas decimais."
+        },
+        {
+          "code": "REGRA_CONTA_I157_INEXISTENTE",
+          "description": "Verifica, caso tenha ocorrido recuperação da ECD anterior e tenha ocorrido mudança de plano de contas no período, se o código da conta informado no campo I157.COD_CTA (Campo 02) e centro de custos informado no campo I157.COD_CCUS (Campo 03), se houver, existem no registro C155. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_EXISTE_I157_PERIODO_POSTERIOR",
+          "description": "Verifica, caso o registro I157 tenha sido preenchido, se a data inicial do período informada no registro I150 – I150.DT_INI (Campo 02) – é igual à data inicial da ECD informada no registro 0000 – 0000.DT_INI (Campo 03). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["0000", "I020", "C155", "I150", "I155"],
+      "example": "|I157|2328.1.0001||1000,00|D| Campo 01 – Tipo de Registro: I157 Campo 02 – Código da Conta Analítica do Plano de Contas Anterior: 2328.1.0001 Campo 03 – Código do Centro de Custos do Plano de Contas Anterior: não há Campo 04 – Valor do Saldo Inicial do Período: 1000,00 (corresponde a 1.000,00) Campo 05 – Indicador da Situação do Saldo Inicial: D",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "I200": {
+      "block": "I",
+      "name": "Lançamento Contábil",
+      "manualPage": 142,
+      "purpose": "Este registro define o cabeçalho do lançamento contábil. São utilizados três tipos de lançamento:",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "[NUM_LCTO]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “I200”. C 004 - “I200” Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "NUM_LCTO",
+          "description": "Número ou Código de identificação único do lançamento contábil. C - - - Sim [REGRA_REGISTRO_ DUPLICADO]",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DT_LCTO",
+          "description": "Data do lançamento. N 008 - - Sim [REGRA_DATA_INTERVALO_ DO_ARQUIVO] [REGRA_DATA_ANTIGA]",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "VL_LCTO",
+          "description": "Valor do lançamento. N 019 02 - Sim [REGRA_VALIDACAO_VL_ LCTO_DEB] [REGRA_VALIDACAO_VL_ LCTO_CRED] [REGRA_VALIDACAO_VL_ LCTO_ESC_AUXILIAR]",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "IND_LCTO",
+          "description": "Indicador do tipo de lançamento: N - Lançamento normal (todos os lançamentos, exceto os de encerramento das contas de resultado); E - Lançamento de encerramento de contas de resultado. X – Lançamento extemporâneo. C 001 - [“N”, “E”] Sim -  ",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "DT_LCTO_EXT",
+          "description": "Data de ocorrência dos fatos objeto do lançamento extemporâneo. Observação: Caso não seja possível precisar a data a que se refiram os fatos do lançamento extemporâneo, informar a data de encerramento do exercício em que ocorreram esses fatos. N 008 - - Não [REGRA_DT_LCTO_EXT_ OBRIGATORIA] [REGRA_DT_LCTO_EXT_ INDEVIDA] [REGRA_DT_ANTIGA] [REGRA_DT_LCTO_EXT_INV]",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_VALIDACAO_SALDO_CONTA",
+          "description": "Verifica se a soma de todos os lançamentos do tipo encerramento de conta de resultado (IND_LCTO = “E” – Campo 05 do registro I200) para cada data (DT_RES: Campo 02 do Registro I350) e conta (considerando se é crédito ou débito) é igual ao valor do saldo final antes do lançamento de encerramento (VL_CTA – Campo 04 do registro I355) para escriturações do tipo “G (Livro Diário Completo, sem escrituração auxiliar) ou R (Livro Diário com Escrituração Resumida, com escrituração auxiliar), com o indicador de débito ou crédito invertido (tendo em vista que o lançamento no registro I200 é de encerramento)."
+        },
+        {
+          "code": "REGRA_LCTO_4_FORMULA",
+          "description": "Verifica, caso o indicador do tipo de lançamento – IND_LCTO (Campo 05) – seja igual a “N” (Normal), se o número de registros I250 com indicador de natureza da partida – IND_DC (Campo 05) – do registro I250 igual a “C” (Crédito) é menor que 2 (dois) e se o número de registros I250 com indicador de natureza da partida – IND_DC (Campo 05) – do registro I250 igual a “D” (Débito) é menor que 2 (dois). Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        },
+        {
+          "code": "REGRA_REGISTRO_OBRIGATORIO_I350",
+          "description": "Verifica, caso a  data  do encerramento do exercício tenha sido informada no registro I350, se existe lançamento de encerramento no registro I200 (I200.IND_LCTO = “E”), para as escriturações do tipo “G” ou “R”. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_REGISTRO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_DATA_INTERVALO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_DATA_ANTIGA",
+          "description": "Verifica se a data informada no campo data do lançamento – DT_LCTO (Campo 03) – é superior a 01/01/1980. Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        },
+        {
+          "code": "REGRA_VALIDACAO_VL_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_DT_LCTO_EXT_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_DT_ANTIGA",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_DT_LCTO_EXT_INV",
+          "description": "Verifica  se  a  data  do  lançamento  extemporâneo  informada  no  campo I200.DT_LCTO_EXT (Campo 06) é anterior à data de início da escrituração informada no campo 0000.DT_INI (Campo 03). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_CAMPOS_MF_I200",
+          "description": "Aciona  as  regras  de  validação  dos  campos  adicionais  quando  o campo identificação de moeda funcional – IDENT_MF (Campo 19) – do registro 0000 estiver preenchido com “S” (Sim):"
+        },
+        {
+          "code": "REGRA_OBRIG_NAO_MF_I200",
+          "description": "Verifica se o valor do lançamento – VL_LCTO (Campo 04) – é diferente de zero. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_OBRIG_MF_I200",
+          "description": "Verifica se o valor do lançamento em moeda funcional, convertido para reais – VL_LCTO_MF (Campo 06) – é diferente de zero. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDACAO_SALDO_CONTA_MF",
+          "description": "Verifica se a soma de todos os lançamentos do tipo encerramento de conta de resultado (IND_LCTO = E – Campo 05 do registro I200) para cada data (DT_RES: Campo 02 do Registro I350) e conta (considerando se é crédito ou débito) é igual ao valor do saldo final antes do lançamento de encerramento (VL_CTA_MF – Campo 06 do registro I355) para escriturações do tipo “G (Livro Diário Completo, sem escrituração auxiliar) ou R (Livro Diário com Escrituração Resumida, com escrituração auxiliar), com o indicador de débito ou crédito invertido"
+        },
+        {
+          "code": "REGRA_VALIDACAO_VL_LCTO_CRED_MF",
+          "description": "Se o indicador da forma de escrituração contábil – IND_ESC (Campo 02) – do registro I010 for diferente de “A” (Livro Diário Auxiliar ao Diário com Escrituração Resumida), verifica se a soma dos créditos do registro I250 (Partidas do Lançamento) é igual ao valor do lançamento em moeda funcional, convertido para reais – VL_LCTO_MF (Campo 06). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDACAO_VL_LCTO_DEB",
+          "description": "Se  o  indicador  da  forma  de  escrituração  contábil – IND_ESC (Campo 02) – do registro I010 for diferente de “A” (Livro Diário Auxiliar ao Diário com Escrituração Resumida), verifica se a soma dos débitos do registro I250 (Partidas do Lançamento) é igual ao valor do lançamento em moeda funcional, convertido para reais – VL_LCTO_MF (Campo 06). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDACAO_VL_LCTO_ESC_MF",
+          "description": "Se o indicador da forma de escrituração contábil – IND_ESC (Campo 02) – do registro I010 for igual a “A” (Livro Diário Auxiliar ao Diário com Escrituração Resumida), verifica se a soma dos débitos ou dos créditos do registro I250 (Partidas do Lançamento) é igual ao valor do lançamento em moeda funcional, convertido para reais – VL_LCTO_MF (Campo 06). Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        },
+        {
+          "code": "REGRA_VALIDA_CAMPO_ADICIONAL_NUMERICO_MF",
+          "description": "Os campos  adicionais  auxiliares de valores inseridos no registro I200 deverão ser preenchidos sem os separadores de milhar, sinais ou quaisquer outros caracteres (tais como “.” “-“ “%”), podendo a vírgula ser utilizada como separador decimal (Vírgula: caractere 44 da Tabela ASCII). Deverão ter tamanho máximo 19, com 2 casas decimais."
+        },
+        {
+          "code": "REGRA_REGISTRO_DUPLICADO",
+          "description": "Verifica  se  o  registro  não  é  duplicado,  considerando  o  número  ou código de identificação único do lançamento contábil – NUM_LCTO (Campo 02) –, que é a chave do registro. Se as regras não forem cumpridas, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_DATA_INTERVALO_DO_ARQUIVO",
+          "description": "Verifica se a data do lançamento – DT_LCTO (Campo 03) – é maior ou igual que a data inicial das informações contidas no arquivo – DT_INI (Campo 03) – do registro 0000 e é menor ou igual que a data final das informações contidas no arquivo – DT_FIN (Campo 04) – do registro 0000. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDACAO_VL_LCTO_CRED",
+          "description": "Se o indicador da  forma  de  escrituração contábil – IND_ESC (Campo 02) – do registro I010 for diferente de “A” (Livro Diário Auxiliar ao Diário com Escrituração Resumida), verifica se a soma dos créditos do registro I250 (Partidas do Lançamento) é igual ao valor do lançamento – VL_LCTO (Campo 04). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDACAO_VL_LCTO_ESC_AUXILIAR",
+          "description": "Se o indicador da forma de escrituração contábil – IND_ESC (Campo 02) – do registro I010 for igual a “A” (Livro Diário Auxiliar ao Diário com Escrituração Resumida), verifica se a soma dos débitos ou dos créditos do registro I250 (Partidas do Lançamento) é igual ao valor do lançamento – VL_LCTO (Campo 04). Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        },
+        {
+          "code": "REGRA_DT_LCTO_EXT_OBRIGATORIA",
+          "description": "Verifica, quando o campo indicador do tipo de lançamento – IND_LCTO (Campo 05) – for igual a “X” (Lançamento extemporâneo), se o campo data do lançamento de origem relacionado ao lançamento extemporâneo – DT_LCTO_EXT (Campo 06) – está preenchido. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_DT_LCTO_EXT_INDEVIDA",
+          "description": "Verifica,  quando  o  campo  indicador  do  tipo  de  lançamento – IND_LCTO (Campo 05) – for diferente de “X” (Lançamento extemporâneo), se o campo data lançamento de origem relacionado ao lançamento extemporâneo – DT_LCTO_EXT (Campo 06) – não está preenchido. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["0000", "I020", "I350", "I355", "I250", "I010"],
+      "example": "|I200|1000|02052023|5000,00|N|| Campo 01 – Tipo de Registro: I200 Campo 02 – Número ou Código de Identificação Única do Lançamento Contábil: 1000 Campo 03 – Data do Lançamento: 02052023 (02/05/2023) Campo 04 – Valor do Lançamento: 5000,00 (corresponde a 5.000,00) Campo 05 – Indicador do Tipo de Lançamento: N (lançamento normal – todos os lançamentos, exceto os lançamentos de encerramento das contas de resultado). Campo 06 – Data do Lançamento Extemporâneo: não há.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "I250": {
+      "block": "I",
+      "name": "Partidas do Lançamento",
+      "manualPage": 147,
+      "purpose": "Este registro identifica todas as contrapartidas do valor do lançamento informado no registro I200 (cabeçalho do lançamento), ou seja, o somatório de todas as contrapartidas a crédito e o somatório de todas as contrapartidas a débito devem ser iguais ao valor do lançamento informado no registro I200.",
+      "hierarchy": "4",
+      "occurrence": "0:N",
+      "keyFields": "",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “I250”. C 004 - “I250” Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_CTA",
+          "description": "Código da conta analítica debitada/creditada. C - - - Sim [REGRA_CONTA_PARA_ LANCAMENTO] [REGRA_LANC_EXT_ CONTA_RESULTADO]",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_CCUS",
+          "description": "Código do centro de custos. C - - - Não [REGRA_CCUS_NO_ CENTRO_CUSTOS]",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VL_DC",
+          "description": "Valor da partida. N 019 02 - Sim -",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "IND_DC",
+          "description": "Indicador da natureza da partida: D - Débito; C - Crédito. C 001 - [“D”,”C”] Sim -",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "NUM_ARQ",
+          "description": "Número, Código ou caminho de localização dos documentos arquivados. C - - - Não -  Valores Válidos Campo",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "COD_HIST_PAD",
+          "description": "Código do histórico padronizado, conforme tabela I075. C - - - Não [REGRA_COD_HIS_PAD_ NO_HISTORICO_PADRAO]",
+          "required": false
+        },
+        {
+          "number": 8,
+          "code": "HIST",
+          "description": "Histórico completo da partida ou histórico complementar. Observação: Caso o lançamento seja do tipo “X” – lançamento extemporâneo - em qualquer das formas de retificação, o histórico do lançamento extemporâneo deve especificar o motivo da correção, a data e o número do lançamento de origem (item 32 do ITG 2000 (R1)). C 65535 - - Não -",
+          "required": false
+        },
+        {
+          "number": 9,
+          "code": "COD_PART",
+          "description": "Código de identificação do participante na partida conforme tabela 0150 (preencher somente quando identificado o tipo de participação no registro 0180). C - - - Não [REGRA_CODIGO_ PARTICIPANTE]",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_HISTORICO_OBRIGATORIO",
+          "description": "Verifica   se   o   histórico   completo   da   partida   ou   histórico complementar – HIST (Campo 08) ou o código do histórico padronizado – COD_HIST_PAD (Campo 07) – estão preenchidos (um dos dois campos deve estar preenchido). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDACAO_VALOR_DEB",
+          "description": "Verifica  se  a  soma  dos débitos (por período informado no registro I150 e conta) de lançamentos é igual ao valor da partida – VL_DC (Campo 04) –, com o indicador da natureza da partida – IND_DC (Campo 05) – igual a “D” (Débito), no período, no caso de escriturações do tipo G (Livro Diário Completo, sem escrituração auxiliar) ou R (Livro Diário com Escrituração Resumida, com escrituração auxiliar). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDACAO_VALOR_CRED",
+          "description": "Verifica se a soma dos créditos (por período informado no Registro I150 e conta) de lançamentos é igual ao valor da partida – VL_DC (Campo 04) –, com o indicador da natureza da partida – IND_DC (Campo 05) – igual a “C” (Crédito), no período, no caso de escriturações do tipo G (Livro Diário Completo, sem escrituração auxiliar) ou R (Livro Diário com Escrituração Resumida, com escrituração auxiliar). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CONTA_PARA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_LANC_EXT_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CCUS_NO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_COD_HIS_PAD_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CODIGO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDA_CAMPOS_MF_I250",
+          "description": "Aciona  as  regras  de  validação  dos  campos  adicionais  quando  o campo identificação de moeda funcional – IDENT_MF (Campo 19) – do registro 0000 estiver preenchido com “S” (Sim):"
+        },
+        {
+          "code": "REGRA_VALIDA_CAMPO_ADICIONAL_NUMERICO_MF",
+          "description": "Os  campos  adicionais  de  valores inseridos no registro I250 deverão ser preenchidos sem os separadores de milhar, sinais ou quaisquer outros caracteres (tais como “.” “-“ “%”), podendo a vírgula ser utilizada como separador decimal (Vírgula: caractere 44 da Tabela ASCII). Deverão ter tamanho máximo 19, com 2 casas decimais."
+        },
+        {
+          "code": "REGRA_CONTA_PARA_LANCAMENTO",
+          "description": "Verifica se a   “REGRA_CONTA_ANALITICA” e a “REGRA_CONTA_NO_PLANO_CONTAS” foram atendidas. Se as regras não forem cumpridas, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CONTA_ANALITICA",
+          "description": "Localiza o código da conta analítica – COD_CTA (Campo 02) – no plano de contas (registro I050) e verifica se o indicador do tipo de conta – IND_CTA (Campo 04) – do registro I050 é igual a “A” (conta analítica)."
+        },
+        {
+          "code": "REGRA_CONTA_NO_PLANO_CONTAS",
+          "description": "Verifica se o código da conta analítica – COD_CTA (Campo 02) – existe no plano de contas (registro I050)."
+        },
+        {
+          "code": "REGRA_LANC_EXT_CONTA_RESULTADO",
+          "description": "Verifica, quando o campo indicador do tipo de lançamento – IND_LCTO (Campo 05) – do registro I200 for igual a “X” (Lançamento extemporâneo), se o código da conta informado no registro I250 – COD_CTA (Campo 02) – é igual ao código da conta informado no registro I050 – COD_CTA (Campo 06) – e sua natureza – COD_NAT (Campo 03) do registro I050 – é diferente de “4” (Conta de resultado). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_COD_HIS_PAD_NO_HISTORICO_PADRAO",
+          "description": "Verifica  se  o  código  do  histórico  padronizado – COD_HIST_PAD (Campo 07) – existe na Tabela de Histórico Padronizado (registro I075). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CODIGO_PARTICIPANTE",
+          "description": "Verifica  se  o  código  de  identificação  do  participante  na  partida – COD_PART (Campo 09) – existe na tabela de cadastro de participante (Código de identificação do participante – COD_PART (Campo 02) – do registro 0150), considerando-se a data do início do relacionamento – DT_INI_REL (Campo 03) – do registro 0180 e data do término do relacionamento – DT_FIN_REL (Campo 04) – do registro 0180. Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        }
+      ],
+      "relatedRecordCodes": [
+        "I200",
+        "0180",
+        "I075",
+        "0000",
+        "I020",
+        "I150",
+        "I050",
+        "I100",
+        "0150"
+      ],
+      "example": "|I200|1000|02032023|5000,00|N|",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "I300": {
+      "block": "I",
+      "name": "Balancetes Diários – Identificação da Data",
+      "manualPage": 152,
+      "purpose": "O registro I300 traz os balancetes diários. Este registro será utilizado apenas quando o tipo de escrituração é “B” (Livro de Balancetes Diários e Balanços).",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "[DT_BCTE]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “I300”. C 4 - \"I300\" Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "DT_BCTE",
+          "description": "Data do balancete. N 8 - - Sim [REGRA_DATA_INTERVALO_ DO_ARQUIVO]",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DATA_BALANCETE_DUPLICADO",
+          "description": "Verifica se o registro não é duplicado considerando a chave data do balancete – “DT_BCTE” (Campo 02). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_DATA_INTERVALO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_DATA_INTERVALO_DO_ARQUIVO",
+          "description": "Verifica se a data do balancete – DT_BCTE (Campo 02) – é maior ou igual que a data inicial das informações contidas no arquivo – DT_INI (Campo 03) – do registro 0000 e é menor ou igual que a data final das informações contidas no arquivo – DT_FIN (Campo 04) – do registro 0000. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["0000"],
+      "example": "|I300|15052023| Campo 01 – Tipo de Registro: I300 Campo 02 – Data do Balancete: 15052023 (15/05/2023)",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "I310": {
+      "block": "I",
+      "name": "Detalhes do Balancete Diário",
+      "manualPage": 153,
+      "purpose": "O registro I310 traz os detalhes do balancete diário, isto é, os totais de débitos e créditos para cada conta contábil/centro de custos em determinada data. Este registro será utilizado apenas quando o tipo de escrituração é “B” (Livro de Balancetes Diários e Balanços).",
+      "hierarchy": "4",
+      "occurrence": "0:N",
+      "keyFields": "[COD_CTA]+[COD_CCUS]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “I310”. C 4 - \"I310\" Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_CTA",
+          "description": "Código da conta analítica debitada/creditada. C - - - Sim [REGRA_CONTA_PARA_ LANCAMENTO]",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_CCUS",
+          "description": "Código do centro de custos. C - - - Não [REGRA_CCUS_NO_ CENTRO_CUSTOS]",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VAL_DEBD",
+          "description": "Total dos débitos do dia. N 019 02 - Sim -",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "VAL_CREDD",
+          "description": "Total dos créditos do dia. N 019 02 - Sim -",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DETALHE_BALANCETE_DUPLICADO",
+          "description": "Verifica se, para cada data do balancete – DT_BCTE (Campo 02) – do registro I300, o registro I310 não é duplicado considerando a chave código da conta analítica + código do centro de custos (COD_CTA + COD_CCUS). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDACAO_DC_BALANCETE",
+          "description": "Verifica se a soma do total dos débitos do dia – VAL_DEBD (Campo 04) – de todas as contas contábeis/centro de custo é igual a soma do total dos créditos do dia – VAL_CREDD (Campo 05) – de todas as contas contábeis/centro de custos na mesma data do balancete – DT_BCTE (Campo 02) – do registro I300. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CONTA_PARA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CCUS_NO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_VALIDA_CAMPOS_MF_I310",
+          "description": "Aciona  as  regras  de  validação  dos  campos  adicionais  quando  o campo identificação de moeda funcional – IDENT_MF (Campo 19) – do registro 0000 estiver preenchido com “S” (Sim):"
+        },
+        {
+          "code": "REGRA_VALIDACAO_DC_BALANCETE_MF",
+          "description": "Verifica se o total dos débitos do dia em moeda funcional, convertido para reais – VAL_DEBD_MF (Campo 06) – de todas as contas contábeis/centro de custo é igual ao total dos créditos do dia em moeda funcional, convertido para reais – VAL_CREDD_MF (Campo 07) – de todas as contas contábeis/centro de custos na mesma data do balancete – DT_BCTE (Campo 02) – do registro I300. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_CAMPO_ADICIONAL_NUMERICO_MF",
+          "description": "Os  campos  adicionais  de  valores inseridos no registro I310 deverão ser preenchidos sem os separadores de milhar, sinais ou quaisquer outros caracteres (tais como “.” “-“ “%”), podendo a vírgula ser utilizada como separador decimal (Vírgula: caractere 44 da Tabela ASCII). Deverão ter tamanho máximo 19, com 2 casas decimais."
+        },
+        {
+          "code": "REGRA_CONTA_PARA_LANCAMENTO",
+          "description": "Verifica se a “REGRA_CONTA_ANALITICA” e a “REGRA_CONTA_NO_PLANO_CONTAS” foram atendidas. Se as regras não forem cumpridas, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CONTA_ANALITICA",
+          "description": "Localiza  o código da conta  analítica – COD_CTA  (Campo 02) – no plano de contas (registro I050) e verifica se o indicador do tipo de conta – IND_CTA (Campo 04) – do registro I050 é igual a “A” (conta analítica)."
+        },
+        {
+          "code": "REGRA_CONTA_NO_PLANO_CONTAS",
+          "description": "Verifica  se  o  código  da  conta  analítica – COD_CTA (Campo 02) – existe no plano de contas (registro I050)."
+        }
+      ],
+      "relatedRecordCodes": ["0000", "I020", "I300", "I050", "I100"],
+      "example": "|I310|1.1||50000,00|10000,00| Campo 01 – Tipo de Registro: I300 Campo 02 – Código da Conta Analítica Debitada/Creditada: 1.1 Campo 03 – Código do Centro de Custos: não há. Campo 04 – Total dos Débitos do Dia: 50000,00 (corresponde a 50.000,00) Campo 05 – Total dos Créditos do Dia: 10000,00 (corresponde a 10.000,00)",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "I350": {
+      "block": "I",
+      "name": "Saldo das Contas de Resultado Antes do Encerramento – Identificação da Data",
+      "manualPage": 155,
+      "purpose": "Este registro identifica o período relativo aos saldos contábeis das contas de resultado antes do encerramento. A periodicidade do saldo é, no máximo, mensal, mas poderá conter fração de mês nos casos de abertura, fusão, cisão, incorporação ou extinção.",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "[DT_RES]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “I350”. C 004 - \"I350\" Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "DT_RES",
+          "description": "Data da apuração do resultado. N 008 - - Sim [REGRA_DATA_ INTERVALO_DO_ARQUIVO]",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DT_RES_DUPLICIDADE",
+          "description": "Verifica  se  o  registro  não  é  duplicado  considerando  a  chave data  da apuração do resultado – DT_RES (Campo 02). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_ENCERRAMENTO_EXERCICIO",
+          "description": "Verifica, quando a data do encerramento do exercício social – DT_EX_SOCIAL (Campo 12) do registro I030 – for maior ou igual que a data inicial das informações contidas no arquivo – DT_INI (Campo 03) do registro 0000 - e menor ou igual que a data final das informações contidas no arquivo – DT_FIN (Campo 04) do registro 0000 - e quando o indicador da forma da escrituração contábil – IND_ESC (Campo 02) do registro I010 - foi igual a “G”, “R” ou “B”, se existe pelo menos um registro I350 – Saldo das Contas de Resultado Antes do Encerramento – Identificação da Data – com a data da apuração do"
+        },
+        {
+          "code": "REGRA_DATA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_DATA_INTERVALO_DO_ARQUIVO",
+          "description": "Verifica  se  a  data  da  apuração  do  resultado – DT_RES (Campo 02) – é maior ou igual à data inicial das informações contidas no arquivo – DT_INI (Campo 03) – do registro 0000 e é menor ou igual à data final das informações contidas no arquivo – DT_FIN (Campo 04) – do registro 0000. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["I355", "I030", "0000", "I010"],
+      "example": "|I350|31032023| Campo 01 – Tipo de Registro: I350 Campo 02 – Data da Apuração do Resultado: 31032023 (31/03/2023)",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "I355": {
+      "block": "I",
+      "name": "Detalhes dos Saldos das Contas de Resultado Antes do Encerramento",
+      "manualPage": 157,
+      "purpose": "O registro I355 traz os detalhes das contas de resultado antes do encerramento, isto é, o valor do saldo final de cada conta antes dos lançamentos de encerramento.",
+      "hierarchy": "4",
+      "occurrence": "0:N",
+      "keyFields": "[COD_CTA]+[COD_CCUS]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “I355”. C 004 - \"I355\" Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_CTA",
+          "description": "Código da conta analítica de resultado. C - - - Sim [REGRA_CONTA_ RESULTADO] [REGRA_CONTA_PARA_ LANCAMENTO]",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_CCUS",
+          "description": "Código do centro de custos. C - - - Não [REGRA_CCUS_NO_ CENTRO_CUSTOS]",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "VL_CTA",
+          "description": "Valor do saldo final antes do lançamento de encerramento. N 019 02 - Sim -",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "IND_DC",
+          "description": "Indicador da situação do saldo final: D - Devedor; C - Credor. C 001 - [“D”,”C”] Sim -",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_COD_CTA_DT_RES_DUPLICIDADE",
+          "description": "Verificar  se,  para  uma  mesma  data  de  apuração  do resultado – DT_RES (Campo 02) – do registro I350, o registro I355 não é duplicado considerando a chave código da conta analítica de resultado + código do centro de custos (COD_CTA + COD_CCUS). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDACAO_CONTA_RESULTADO",
+          "description": "Verifica se, na data de encerramento, a soma do saldo final de cada conta de resultado – VL_SLD_FIN (Campo 08) – do registro I155 é igual a 0. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDACAO_SALDO_CONTA",
+          "description": "Verifica se a soma de todos os lançamentos do tipo encerramento de conta de resultado – IND_LCTO (Campo 05) – do registro I200, para cada data – DT_RES (Campo 02) – do registro I350 e conta (considerando se é crédito ou débito), é igual ao valor do saldo final antes do lançamento de encerramento – VL_CTA (Campo 04) – do registro I355 para escriturações do tipo G ou R (com o indicador de débito ou crédito invertido). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CONTA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CONTA_PARA_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CCUS_NO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_REGISTRO_OBRIGATORIO_I350",
+          "description": "Verifica se existe lançamento de encerramento do tipo “E” (nas escriturações G e R) no campo indicador do tipo de lançamento – IND_LCTO (Campo 05) – do registro I200. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_CAMPOS_MF_I355",
+          "description": "Aciona  as  regras  de  validação  dos  campos  adicionais  quando  o campo identificação de moeda funcional – IDENT_MF (Campo 19) – do registro 0000 estiver preenchido com “S” (Sim):"
+        },
+        {
+          "code": "REGRA_VALIDACAO_CONTA_RESULTADO_MF",
+          "description": "Verifica  se,  na  data  de  encerramento,  a soma do saldo final de cada conta de resultado em moeda funcional, convertido para reais – VL_SLD_FIN_MF (Campo 14) – do registro I155 é igual a 0. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDACAO_SALDO_CONTA_MF",
+          "description": "Verifica se a soma de todos os lançamentos do tipo encerramento de conta de resultado – IND_LCTO (Campo 05) – do registro I200, para cada data – DT_RES (Campo 02) – do registro I350 e conta (considerando se é crédito ou débito), é igual ao valor do saldo final antes do lançamento de encerramento – VL_CTA_MF (Campo 06) – do registro I355 para escriturações do tipo G ou R (com o indicador de débito ou crédito invertido). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_CAMPO_ADICIONAL_NUMERICO_MF",
+          "description": "Os  campos  adicionais  de  valores inseridos no registro I355 deverão ser preenchidos sem os separadores de milhar, sinais ou quaisquer outros caracteres (tais como “.” “-“ “%”), podendo a vírgula ser utilizada como separador decimal (Vírgula: caractere 44 da Tabela ASCII). Deverão ter tamanho máximo 19, com 2 casas decimais."
+        },
+        {
+          "code": "REGRA_CONTA_RESULTADO",
+          "description": "Verifica se o código da conta analítica de resultado – COD_NAT (Campo 03) – do registro I050 é de conta de resultado (código da natureza da conta/grupo de contas – COD_NAT – igual a “04” – Contas de Resultado). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CONTA_PARA_LANCAMENTO",
+          "description": "Verifica     se a   “REGRA_CONTA_ANALITICA” e     a “REGRA_CONTA_NO_PLANO_CONTAS” foram atendidas. Se as regras não forem cumpridas, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_CONTA_ANALITICA",
+          "description": "Localiza  o código da conta  analítica – COD_CTA  (Campo 02) – no plano de contas (registro I050) e verifica se o indicador do tipo de conta – IND_CTA (Campo 04) – do registro I050 é igual a “A” (conta analítica)."
+        },
+        {
+          "code": "REGRA_CONTA_NO_PLANO_CONTAS",
+          "description": "Verifica  se  o  código  da  conta  analítica – COD_CTA (Campo 02) – existe no plano de contas (registro I050)."
+        }
+      ],
+      "relatedRecordCodes": [
+        "I350",
+        "0000",
+        "I020",
+        "I155",
+        "I200",
+        "I050",
+        "I100"
+      ],
+      "example": "|I355|4.1||200000,00|C| Campo 01 – Tipo de Registro: I355 Campo 02 – Código da Conta Analítica de Resultado: 4.1 Campo 03 – Código do Centro de Custos: não há Campo 04 – Valor do Saldo Final antes do Lançamento de Encerramento: 200000,00 (corresponde a 200.000,00) Campo 05 – Indicador da Situação do Saldo Final: D",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "I500": {
+      "block": "I",
+      "name": "Parâmetros de Impressão e Visualização do Razão Auxiliar com Leiaute Parametrizável",
+      "manualPage": 160,
+      "purpose": "Neste registro deve ser especificado o tamanho da fonte a ser utilizado na impressão do livro “Z”, que é um livro auxiliar com formatação especificada pelo próprio usuário. Os registros que são utilizados exclusivamente para escriturações do tipo “Z” são: I500, I510, I550 e I555.",
+      "hierarchy": "3",
+      "occurrence": "0:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “I500”. C 004 - \"I500\" Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "TAM_FONTE",
+          "description": "Tamanho da fonte. N 002 - - Sim [REGRA_TAM_FONTE]",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_TAM_FONTE",
+          "description": "O valor informado no campo deverá ser maior que 3 e menor que 13. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|I500|10| Campo 01 – Tipo de Registro: I500 Campo 02 – Tamanho da Fonte: 10",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "I510": {
+      "block": "I",
+      "name": "Definição de Campos do Livro Razão Auxiliar com Leiaute Parametrizável",
+      "manualPage": 161,
+      "purpose": "Neste registro devem ser informados os campos que serão utilizados no livro “Z” (Livro Razão Auxiliar com Leiaute Parametrizável), tais como: nome do campo, descrição do campo, tipo (numérico ou caractere), tamanho do campo, quantidade de casas decimais e largura da coluna na impressão.",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “I510”. C 004 - \"I510\" Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "NM_CAMPO",
+          "description": "Nome do campo, sem espaços em branco ou caractere especial. C 016 - - Sim -",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "DESC_CAMPO",
+          "description": "Descrição do campo (utilizada na visualização do Livro Auxiliar) C 050 - - Sim -",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "TIPO_CAMPO",
+          "description": "Tipo do campo: “N” – Numérico; “C” – Caractere. C 001 - [N, C] Sim -",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "TAM_CAMPO",
+          "description": "Tamanho do campo. N 003 - - Sim -",
+          "required": true
+        },
+        {
+          "number": 6,
+          "code": "DEC_CAMPO",
+          "description": "Quantidade de casas decimais para campos tipo “N”. N 002 - - Não -",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "COL_CAMPO",
+          "description": "Largura da coluna no relatório (em quantidade de caracteres). N 003 - - Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_COLUNAS_PAGINA",
+          "description": "O  somatório  dos  campos  largura  da  coluna  no  relatório – COL_CAMPO (Campo 07) – do registro I510 + número de registros I510 que aparecem no arquivo – 1 deverá ser igual ao número máximo de caracteres que cabem em uma linha do livro que será impresso/visualizado. Considerar que o livro será impresso/visualizado em papel A-4, com a orientação paisagem, margens de 1,5 cm e com fonte Courier."
+        },
+        {
+          "code": "REGRA_VALIDA_CONTEUDO_I510_LIVRO_RAS",
+          "description": "Verifica  se  a  natureza  do  livro  do  registro  I030 – NAT_LIVR (Campo 04) – o identifica como um livro “RAZAO_AUXILIAR_DAS_SUBCONTAS” ou “RAZAO_AUXILIAR_DAS_SUBCONTAS_MF” e aplica a validação da estrutura desse livro."
+        }
+      ],
+      "relatedRecordCodes": ["I550", "I500", "I030"],
+      "example": "|I510|COD_PROD|CÓDIGO_DO_PRODUTO|C|13||15| Campo 01 – Tipo de Registro: I510 Campo 02 – Nome do Campo (sem espaços em branco ou caractere especial): COD_PROD Campo 03 – Descrição do Campo: CÓDIGO_DO_PRODUTO Campo 04 – Tipo do Campo: C (Caractere) Campo 05 – Tamanho do Campo: 13 (13 caracteres) Campo 06 – Quantidade de Casas Decimais para Campo do Tipo “N”: não há. Campo 07 – Largura da Coluna no Relatório: 15 (15 caracteres)",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "I550": {
+      "block": "I",
+      "name": "Detalhes do Livro Razão Auxiliar com Leiaute Parametrizável",
+      "manualPage": 163,
+      "purpose": "Informa o conteúdo dos campos especificados no Registro I510.",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “I550”. C 004 - \"I550\" Sim - * RZ_CONT Conteúdo dos campos mencionados no Registro I510. - - - - Não [REGRA_TIPO_CAMPO_ RAZAO_AUXILIAR]",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_NUM_CAMPOS_RELAT",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_TODOS_CAMPOS_VAZIOS",
+          "description": "Verifica se pelo menos um dos campos declarados no registro I510 para os registros I550 e I555 foi preenchido. Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        },
+        {
+          "code": "REGRA_TIPO_CAMPO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_NUM_CAMPOS_RELATORIO",
+          "description": "Verifica  se  número  de  campos  informados  no  registro  I550 (desconsiderando o campo REG) é igual ao número de registros I510 informados no arquivo. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_TIPO_CAMPO_RAZAO_AUXILIAR",
+          "description": "Verifica se o tipo do campo – TIPO_CAMPO (Campo 04) do registro I510 e a quantidade de casas decimais para os campos numéricos – DEC_CAMPO (Campo 06) – do registro I510 correspondem ao valor informado no registro I550. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_CONTEUDO_I550_LIVRO_RAS",
+          "description": "Verifica se a natureza do livro – NAT_LIVR (Campo 04) – do registro I030 o identifica como um livro “RAZAO_AUXILIAR_DAS_SUBCONTAS” ou “RAZAO_AUXILIAR_DAS_SUBCONTAS_MF” e aplica as regras abaixo:"
+        },
+        {
+          "code": "REGRA_VALIDA_RAS_SUBCONTA_I550_I015",
+          "description": "Verifica  se  o  código  da  subconta  vinculada  ao item – COD_SUB_CNT (Campo 03) – do registro I550 consta no registro I015, no campo código da conta analítica do livro diário com escrituração resumida – COD_CTA_RES (Campo 02). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_VALIDA_RAS_CNPJ_I550_I015",
+          "description": "Verifica  se  o CNPJ da  empresa investida  detentora da subconta AVJ, cujo reflexo é evidenciado pela declarante – informado no registro I550 – CNPJ_INVTD (Campo 05) – é válido. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_RAS_CNPJ_DIFERENTE_DECLARANTE",
+          "description": "Verifica  se  o  CNPJ  da  empresa  investida detentora da subconta AVJ, cujo reflexo é evidenciado pela declarante – CNPJ_INVTD (Campo 05) – é diferente do CNPJ (Campo 06) informado no registro 0000. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_RAS_DATA_VALIDA_I550",
+          "description": "Verificar se o formato das datas informadas nos campos data do reconhecimento contábil do item – DATA_RECT_INI (Campo 10) – e data do lançamento contábil consolidado na subconta – DATA_LCTO (Campo 23) – é válido. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_RAS_LIMITE_DATA",
+          "description": "Verifica,  quando  ano  da  escrituração  igual a  2015  ou  2016,  se  o limite inferior é 01/01/2014; ou, quando o ano da escrituração posterior a 2016, o limite inferior é a data inicial das informações contidas no arquivo – DT_INI (Campo 03) – do registro 0000. Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        },
+        {
+          "code": "REGRA_RAS_VALIDA_SALDO_FINAL_SUBCONTA",
+          "description": "Verifica se o saldo final representativo do item na subconta após o lançamento demonstrado no registro – SLD_SCNT_FIN (Campo 21) é igual ao saldo inicial representativo do item na subconta antes do lançamento demonstrado no registro – SLD_SCNT_INI (Campo 17) somado aos valores registrados a débito na subconta – DEB_SCNT (Campo 19) – e a crédito na subconta – CRED_SCNT (Campo 20) –, considerando os indicadores de saldos (devedor ou credor) do saldo inicial e do saldo final da subconta. Se a regra não for cumprida, o"
+        },
+        {
+          "code": "REGRA_RAS_COD_VALIDOS_ADOC_INIC",
+          "description": "Verifica, quando I550.IND_ADOC_INI for igual a “1” (Sim), se I550_NAT_SUB_CNT é igual a “90” ou “91” ou “92” ou “93” ou “94” ou “95”. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_RAS_CAMPOS_OBRIGATORIOS",
+          "description": "Verifica se os campos do registro I550 definidos no registro I510 foram todos preenchidos, exceto os campos código do centro de custos vinculado ao item – COD_CCUS (Campo 04), CNPJ da empresa investida detentora da subconta de AVJ, cujo reflexo é evidenciado pela declarante – CNPJ_INVTD (Campo 05) e parcela da realização do item registrado no patrimônio da investida/emitente ao qual a subconta esteja vinculada – REAL_ITEM (Campo 13), que são de preenchimento facultativo. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_RAS_VALIDA_IND_DC",
+          "description": "Verifica se os campos indicador do saldo inicial da conta contábil – IND_SLD_ITEM_INI (Campo 12), indicador do saldo final da conta contábil – IND_SLD_ITEM_FIN (Campo 16), indicador da realização do item – IND_REAL_ITEM (Campo 14), indicador do saldo inicial da subconta – IND_SLD_SCNT_INI (Campo 18) – e indicador do saldo final da subconta – IND_SLD_SCNT_FIN (Campo 22) – estão preenchidos com o “D” ou “C”. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_RAS_VALIDA_IND_ADOC_INI",
+          "description": "Verifica  se  o  indicador  de  registro  relativo  à  adoção inicial – IND_ADOC_INI (Campo 27) – é igual a “1” (Sim) ou “2” (Não). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["I510", "I030", "I015", "0000"],
+      "example": "|I510|COD_PROD|CODIGO_DO_PRODUTO|C|13||15| |I510|DSC_PROD|DESCRIÇÃO_DO_PRODUTO|C|18||20| |I510|QTD_PROD|QUANTIDADE|N|13|2|15| |I510|VR_UNIT|VALOR_UNITARIO|N|13|3|15| |I510|VR_TOT|VALOR_TOTAL|N|13|2|15|",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "I555": {
+      "block": "I",
+      "name": "Totais no Livro Razão Auxiliar com Leiaute Parametrizável",
+      "manualPage": 166,
+      "purpose": "O registro I555 informa as chaves utilizadas para totalizações dos campos informados no registro I510 e os totais. Este registro deve conter os mesmos campos do registro I550. Entretanto, devem estar preenchidos apenas os que serviram de chave para o cálculo dos totais e os campos que foram totalizados. Os demais campos não devem ter conteúdo (“||”).",
+      "hierarchy": "4",
+      "occurrence": "0:N",
+      "keyFields": "",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “I555”. C 004 - \"I555\" Sim - * RZ_CONT_TOT Conteúdo dos campos mencionados no Registro I510. - - - - Não [REGRA_TIPO_CAMPO_ RAZAO_AUXILIAR]",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_NUM_CAMPOS_RELAT",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_TODOS_CAMPOS_VAZIOS",
+          "description": "Verifica se, pelo menos, um dos campos declarados no registro I510 para os registros I550 e I555 foi preenchido. Se a regra não for cumprida, o PGE do Sped Contábil gera um aviso."
+        },
+        {
+          "code": "REGRA_TIPO_CAMPO_",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_NUM_CAMPOS_RELATORIO",
+          "description": "Verifica  se  número  de  campos  informados  no  registro  I550 (desconsiderando o campo REG) é igual ao número de registros I510 informados no arquivo. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        },
+        {
+          "code": "REGRA_TIPO_CAMPO_RAZAO_AUXILIAR",
+          "description": "Verifica   se   o   tipo   do   campo   informado   no   campo “TIPO_CAMPO” (Campo 04) do registro I510 e a quantidade de casas decimais para campos informada no campo “DEC_CAMPO” (Campo 06) do registro I510 correspondem ao valor informado no registro I550. Se a regra não for cumprida, o PGE do Sped Contábil gera um erro."
+        }
+      ],
+      "relatedRecordCodes": ["I510", "I550"],
+      "example": "|I510|COD_PROD|CODIGO_DO_PRODUTO|C|13||15| |I510|DSC_PROD|DESCRIÇÃO_DO_PRODUTO|C|18||20| |I510|QTD_PROD|QUANTIDADE|N|13|2|15| |I510|VR_UNIT|VALOR_UNITARIO|N|13|3|15| |I510|VR_TOT|VALOR_TOTAL|N|13|2|15| |I550|2001|PRODUTO1|10,10|100|1010| |I550|2002|PRODUTO2|20,20|100|2020|",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    },
+    "I990": {
+      "block": "I",
+      "name": "Encerramento do Bloco I",
+      "manualPage": 169,
+      "purpose": "O registro I990 encerra o bloco I e indica o total de linhas do bloco I. O registro I990 também deve ser considerado no total de linhas do bloco I.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo “I990”. C 004 - \"I990\" Sim -",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "QTD_LIN_I",
+          "description": "Quantidade total de linhas do Bloco I. N - - - Sim [REGRA_QTD_LIN_BLOCOI]",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OCORRENCIA_UNITARIA_ARQ",
+          "description": "Verifica  se  o  registro  ocorreu  apenas  uma  vez  por  arquivo, considerando a chave “I990” (REG). Se a regra não for cumprida, o PGE do Sped Contábil gera um erro. IV – Regras de Validação dos Campos:"
+        },
+        {
+          "code": "REGRA_QTD_LIN_BLOCOI",
+          "description": "Verifica se o número de linhas do bloco 0 é igual ao valor informado no campo quantidade total de linhas do bloco I – “QTD_LIN_I” (Campo 02)."
+        }
+      ],
+      "relatedRecordCodes": ["0000"],
+      "example": "|I990|1000| Campo 01 – Tipo de Registro: I990 Campo 02 – Quantidade Total de Linhas do Bloco I: 1000 (O bloco I tem um total de 1000 linhas)",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecd/manuais-e-documentos-tecnicos/manual_de_orientacao_da_ecd_leiaute_9_janeiro_2026.pdf/@@display-file/file"
+    }
+  }
+}

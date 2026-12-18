@@ -1,0 +1,30 @@
+{
+  "code": "0",
+  "title": "Bloco 0",
+  "summary": "Estrutura introdutória da ECF",
+  "contentVersion": "0.1.0",
+  "review": {
+    "status": "in_review",
+    "scope": {
+      "layout": "12",
+      "calendarYear": "2025",
+      "specialSituationsYear": "2026"
+    },
+    "author": null,
+    "reviewer": null,
+    "reviewedAt": null,
+    "changeSummary": "Esqueleto introdutorio; registros e regras ainda nao cadastrados.",
+    "sources": [
+      {
+        "title": "Manual da ECF - Leiaute 12",
+        "url": "https://sped.rfb.gov.br/pasta/show/1644",
+        "reference": "Registros do Bloco 0",
+        "sourceVersion": "ADE Cofis 2/2026",
+        "checkedAt": null
+      }
+    ]
+  },
+  "isFictional": true,
+  "confirmedRecords": [],
+  "notice": "Conteudo tecnico bloqueado: os registros do Bloco 0 aguardam revisao do Manual da ECF - Leiaute 12."
+}

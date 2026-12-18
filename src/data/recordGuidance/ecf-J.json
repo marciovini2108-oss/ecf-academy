@@ -1,0 +1,443 @@
+{
+  "records": {
+    "J001": {
+      "block": "J",
+      "name": "Abertura do Bloco J",
+      "manualPage": 130,
+      "purpose": "O Manual do Leiaute 12 identifica este registro como “Abertura do Bloco J” no Bloco J; a ocorrência, os campos e as validações abaixo reproduzem a seção oficial do registro.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (J001). C 4 - [J001] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "IND_DAD",
+          "description": "Indicador de movimento: 0 – Bloco com dados informados. 1 – Bloco sem dados informados. N 1 - [0;1] Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OCORRENCIA_UNITARIA_ARQ",
+          "description": "Verifica se registro ocorreu apenas uma vez por arquivo, considerando a chave “J001” (REG). Se a regra não for cumprida, a ECF gera um erro."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|J001|0| |J001|: Identificação do tipo do registro. |0|: Indica que o bloco possui dados informados.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "J050": {
+      "block": "J",
+      "name": "Plano de Contas do Contribuinte",
+      "manualPage": 131,
+      "purpose": "Registro onde deve ser informado o plano de contas da empresa.",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "DT_ALT + COD_CTA",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (J050). C 4 - [J050] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "DT_ALT",
+          "description": "Data de Atualização (inclusão/ alteração). N 8 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_NAT",
+          "description": "Código da Natureza da Conta Analítica ou Sintética: 01 – Contas do Ativo 02 – Contas do Passivo 03 – Contas do Patrimônio Líquido 04 – Contas de Resultado 05 – Contas de Compensação 09 – Outras C 2 - [01; 02; 03; 04; 05; 09] Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "IND_CTA",
+          "description": "Indicador do Tipo de Conta: S - Sintética (grupo de contas) A - Analítica (conta) C 1 - [S; A] Sim 5 NÍVEL Nível da Conta Analítica/Sintética: Número crescente a partir da conta de menor detalhamento. Deve ser acrescido de “1” a cada mudança de nível.",
+          "required": false
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_REGISTRO_OBRIGATORIO_J051",
+          "description": "Verifica se existe, pelo menos, um registro J051 caso o J050.IND_CTA seja igual a “A” (analítica) e J050.COD_NAT igual a “01” (Contas do Ativo), “02” (Contas do Passivo), “03” (Contas do Patrimônio Líquido) ou “04” (Contas de Resultado). Se a regra não for cumprida, a ECF gera um erro."
+        },
+        {
+          "code": "REGRA_DT_ALT_DATA_MAIOR",
+          "description": "Verifica se J050.DT_ALT é menor ou igual a 0000.DT_FIN. Erro 3 COD_NAT"
+        },
+        {
+          "code": "REGRA_NATUREZA_J050_C050",
+          "description": "Verifica  se  a  conta  informada  no  registro  J050 (J050.COD_CTA)  existe  no  registro  C050  (C050.COD_CTA)  e  se  possui  a mesma natureza (J050.COD_NAT = C050.COD_NAT). Erro 5 NIVEL REGRA_MAIOR_QUE_UM: Verifica se o valor informado para J050.NIVEL é maior ou igual a 1."
+        },
+        {
+          "code": "REGRA_MAIOR_QUE_UM",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_ANALITICA_NIVEL4",
+          "description": "Verifica se J050.NIVEL é maior ou igual a quatro (4) para uma conta analítica patrimonial. Erro"
+        },
+        {
+          "code": "REGRA_COD_CTA_SUP_OBRIGATORIO",
+          "description": "Verifica se J050.NIVEL é maior que 1.  Caso afirmativo, executa a REGRA_CAMPO_OBRIGATORIO (Verifica se o campo foi preenchido com algum valor diferente de vazio e do caractere “espaço”)."
+        },
+        {
+          "code": "REGRA_CAMPO_OBRIGATORIO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CTA_DE_NIVEL_SUPERIOR_INVALIDA",
+          "description": "Verifica se J050.NVEL é maior que 1. Caso afirmativo, verifica as seguintes regras: 1. REGRA_CONTA_NO_PLANO_CONTAS: Verifica se J050.COD_CTA_SUP existe no plano de contas (Registro J050). 2. REGRA_CONTA_NIVEL_SUPERIOR_NAO_SINTETICA: Localiza o registro em que o J050.COD_CTA tenha o mesmo valor do J050.COD_CTA_SUP. Neste registro, o J050.IND_CTA deve ser igual a \"S\" (Sintética). 3. REGRA_NIVEL_DE_CONTA_NIVEL_SUPERIOR_INVALIDO: Localiza o registro em que o J050.COD_CTA tenha o mesmo valor do J050.COD_CTA_SUP. Neste registro, o J050.NIVEL deve ser menor que o nível atual."
+        },
+        {
+          "code": "REGRA_CONTA_NO_PLANO_CONTAS",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CONTA_NIVEL_SUPERIOR_NAO_SINTETICA",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_NIVEL_DE_CONTA_NIVEL_SUPERIOR_INVALIDO",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_NATUREZA_CONTA",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_CONTA_SUPERIOR_NAO_SE_APLICA",
+          "description": "Verifica, caso J050.NIVEL seja igual “1”, se J050.COD_CTA_SUP não foi informado."
+        }
+      ],
+      "relatedRecordCodes": ["J051", "C050"],
+      "example": "Nível 1 = Ativo Nível 2 = Ativo Circulante Nível 3 = Disponível Nível 4 = Caixa Geral Nível 5 = Caixa N - - - Sim 6 COD_CTA Código da Conta Analítica/Sintética. C - - - Sim 7 COD_CTA_SUP Código da Conta Sintética de Nível Imediatamente Superior. C - - - Não",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "J051": {
+      "block": "J",
+      "name": "Plano de Contas Referencial",
+      "manualPage": 134,
+      "purpose": "Registro destinado a informar o plano de contas referencial da instituição gestora, referenciando com as respectivas contas do plano de contas da pessoa jurídica. Somente devem ser referenciadas as contas analíticas com natureza de conta (J050.COD_NAT) igual a “01” (contas de ativo), “02” (contas de passivo), “03” (patrimônio líquido) e “04” (contas de resultado).",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "COD_CTA_REF + COD_CCUS",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (J051). C 4 - [J051] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_CCUS",
+          "description": "Código do Centro de Custos. C - - - Não",
+          "required": false
+        },
+        {
+          "number": 3,
+          "code": "COD_CTA_REF",
+          "description": "Código da Conta no Plano de Contas Referencial Definido em 0010.COD_QUALIF_PJ, conforme tabela publicada no Sped. C - - - Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_CCUS_UNICO",
+          "description": "Verifica, quando for utilizado o centro de custos vazio, se os demais filhos (J051) também constam no centro de custos vazio. O erro ocorre quando, entre os filhos J051 de um mesmo J050, existem centros de custos diferentes (mais de um) e pelo menos um deles é vazio."
+        },
+        {
+          "code": "REGRA_CCUS_NO_CENTRO_CUSTOS",
+          "description": "Verifica se o código do centro de custos J051.COD_CCUS existe no registro J100 (Centro de Custos)."
+        },
+        {
+          "code": "REGRA_NAO_EXISTE_COD_CTA_REF",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_COD_CTA_REF_SINTETICA",
+          "description": "Verifica se conta informada é sintética no plano de contas referencial."
+        },
+        {
+          "code": "REGRA_NATUREZA_REF",
+          "description": "Verifica se a natureza da conta referencial utilizada é igual a natureza da conta contábil do registro J050. Erro"
+        }
+      ],
+      "relatedRecordCodes": ["J100", "J050"],
+      "example": "Plano de Contas da Empresa (J050) Mapeamento para o Plano de Contas Referencial (J051) 1020010001 - Veículos 1.02.03.01.08 – Veículos 1020011001 - Veículos – Subconta Auxiliar 1.02.03.01.08 – Veículos 1020019001 - Subconta AVP (Ajuste a Valor Presente) 1.02.03.01.75 - Subconta - Ajuste Valor Presente – Imobilizado",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "J053": {
+      "block": "J",
+      "name": "Subcontas Correlatas",
+      "manualPage": 136,
+      "purpose": "Registro utilizado para demonstrar os grupos (J053.COD_IDT) compostos de uma conta “pai” e uma ou mais subcontas correlatas. É possível utilizar o mesmo código de identificação do grupo para mais de um conjunto de conta “pai” e subconta(s).",
+      "hierarchy": "3",
+      "occurrence": "0:N",
+      "keyFields": "COD_CNT_CORR",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (J053). C 4 - [J053] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "COD_IDT",
+          "description": "Código de Identificação do Grupo Formado por Conta-Subconta(s). (Criado pela pessoa jurídica). C 6 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_CNT_CORR",
+          "description": "Código da Subconta Correlata. (Deve estar no plano de contas e só pode estar relacionada a um único grupo) C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "NAT_SUB_CNT",
+          "description": "Natureza da Subconta Correlata. (Conforme tabela de natureza da subconta ) C 2 - - Sim  Tabela – Natureza da Subconta: NUM DESCRIÇÃO FUNDAMENTO LEGAL CONTA PRINCIPAL",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "SUBCONTA",
+          "description": "TBU - CONTROLADA DIRETA NO EXTERIOR Art. 76, Lei n o 12.973/14 PARTICIPAÇÃO CONTROLADA NO EXTERIOR",
+          "required": null
+        },
+        {
+          "number": 3,
+          "code": "SUBCONTA",
+          "description": "TBU - CONTROLADA INDIRETA NO EXTERIOR Art. 76, Lei n o 12.973/14 PARTICIPAÇÃO CONTROLADA NO EXTERIOR",
+          "required": null
+        },
+        {
+          "number": 10,
+          "code": "SUBCONTA",
+          "description": "GOODWILL Art. 20, Inciso III, Decreto-Lei n o 1.598/77 PARTICIPAÇÃO SOCIETARIA",
+          "required": null
+        },
+        {
+          "number": 11,
+          "code": "SUBCONTA",
+          "description": "MAIS VALIA Art. 20, Inciso II, Decreto-Lei n o 1.598/77 PARTICIPAÇÃO SOCIETARIA",
+          "required": null
+        },
+        {
+          "number": 12,
+          "code": "SUBCONTA",
+          "description": "MENOS VALIA Art. 20, Inciso II, Decreto-Lei n o 1.598/77 PARTICIPAÇÃO SOCIETARIA",
+          "required": null
+        },
+        {
+          "number": 60,
+          "code": "SUBCONTA",
+          "description": "AVJ REFLEXO Arts. 24A e 24B, Decreto-Lei n o 1.598/77 PARTICIPAÇÃO SOCIETARIA",
+          "required": null
+        },
+        {
+          "number": 65,
+          "code": "SUBCONTA",
+          "description": "AVJ SUBSCRIÇÃO DE CAPITAL Arts. 17 e 18, Lei n o 12.973/14 PARTICIPAÇÃO SOCIETARIA",
+          "required": null
+        },
+        {
+          "number": 70,
+          "code": "SUBCONTA",
+          "description": "AVJ - VINCULADA ATIVO/PASSIVO Arts 13 e 14, Lei n o 12.973/14 ATIVO OU PASSIVO",
+          "required": null
+        },
+        {
+          "number": 71,
+          "code": "SUBCONTA",
+          "description": "AVJ - DEPRECIAÇÃO ACUMULADA Arts 13, §1 o , e 14, Lei n o 12.973/14 DEPRECIAÇÃO ACUMULADA",
+          "required": null
+        },
+        {
+          "number": 72,
+          "code": "SUBCONTA",
+          "description": "AVJ - AMORTIZAÇÃO ACUMULADA Arts 13, §1 o , e 14, Lei n o 12.973/14 AMORTIZAÇÃO ACUMULADA",
+          "required": null
+        },
+        {
+          "number": 73,
+          "code": "SUBCONTA",
+          "description": "AVJ - EXAUSTÃO ACUMULADA Arts 13, §1 o , e 14, Lei n o 12.973/14 EXAUSTÃO ACUMULADA",
+          "required": null
+        },
+        {
+          "number": 75,
+          "code": "SUBCONTA",
+          "description": "AVP - VINCULADA AO ATIVO Art. 5 o , § 1 o , Lei n o 12.973/14 ATIVO",
+          "required": null
+        },
+        {
+          "number": 76,
+          "code": "SUBCONTA",
+          "description": "AVP - DEPRECIAÇÃO ACUMULADA Art. 5 o , Inc. III, Lei n o 12.973/14 DEPRECIAÇÃO ACUMULADA",
+          "required": null
+        },
+        {
+          "number": 77,
+          "code": "SUBCONTA",
+          "description": "AVP - AMORTIZAÇÃO ACUMULADA Art. 5 o , Inc. III, Lei n o 12.973/14 AMORTIZAÇÃO ACUMULADA",
+          "required": null
+        },
+        {
+          "number": 78,
+          "code": "SUBCONTA",
+          "description": "AVP - EXAUSTÃO ACUMULADA Art. 5 o , Inc. III, Lei n o 12.973/14 EXAUSTÃO ACUMULADA",
+          "required": null
+        },
+        {
+          "number": 80,
+          "code": "SUBCONTA",
+          "description": "MAIS VALIA ANTERIOR – ESTÁGIOS Art. 37, §3 o , Inc. I, Lei n o 12.973/14, ou Art. 39, §1 o , Inc. I, Lei n o 12.973/14 PARTICIPAÇÃO SOCIETARIA NO PAÍS",
+          "required": true
+        },
+        {
+          "number": 81,
+          "code": "SUBCONTA",
+          "description": "MENOS VALIA ANTERIOR – ESTÁGIOS Art. 37, §3 o , Inc. I, Lei n o 12.973/14, ou Art. 39, §1 o ., Inc. I, Lei n o 12.973/14 PARTICIPAÇÃO SOCIETARIA NO PAÍS",
+          "required": true
+        },
+        {
+          "number": 82,
+          "code": "SUBCONTA",
+          "description": "GOODWILL ANTERIOR – ESTÁGIOS Art. 37, §3 o , Inc. I, Lei n o 12.973/14, ou Art. 39, §1 o , Inc. I, Lei n o 12.973/14 PARTICIPAÇÃO SOCIETARIA NO PAÍS",
+          "required": true
+        },
+        {
+          "number": 84,
+          "code": "SUBCONTA",
+          "description": "VARIAÇÃO MAIS VALIA ANTERIOR – ESTÁGIOS Art. 37, §3 o , Inc. II, Lei n o 12.973/14 ou Art. 39, §1 o , Inc. II, Lei n o 12.973/14 PARTICIPAÇÃO SOCIETARIA NO PAÍS 85 SUBCONTA VARIAÇÃO MENOS VALIA ANTERIOR – ESTÁGIOS Art. 37, §3 o , Inc. II, Lei n o 12.973/14 ou Art. 39, §1 o , Inc. II, Lei n o 12.973/14 PARTICIPAÇÃO SOCIETARIA NO PAÍS",
+          "required": true
+        },
+        {
+          "number": 86,
+          "code": "SUBCONTA",
+          "description": "VARIAÇÃO GOODWILL ANTERIOR – ESTÁGIOS Art. 37, §3 o , Inc. II, Lei n o 12.973/14 ou Art. 39, §1 o , Inc. II, Lei n o 12.973/14 PARTICIPAÇÃO SOCIETARIA NO PAÍS 90 SUBCONTA ADOÇÃO INICIAL – VINCULADA OU AUXILIAR ATIVO/PASSIVO Arts. 66 e 67, Lei n o 12.973/14 Arts. 295, 296, 298 e 299 da Instrução Normativa RFB nº 1.700, de 14 de março de 2017 ATIVO OU PASSIVO 91 SUBCONTA ADOÇÃO INICIAL – VINCULADA OU AUXILIAR - DEPRECIAÇÃO ACUMULADA Arts. 66 e 67, Lei n o 12.973/14 Arts. 295, 296, 298 e 299 da Ins",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_REGISTRO_PARA_CONTA_ANALITICA",
+          "description": "O registro J053 somente poderá existir quando o valor do campo J050.IND_CTA for igual a “A” (Analítica). Se a regra não for cumprida, a ECF gera um erro (O erro ocorre se existe o registro J053 e J050.IND_CTA é diferente de “A”)."
+        },
+        {
+          "code": "REGRA_COD_CTA_DUPLICIDADE",
+          "description": "Verifica se J053.COD_CNT_CORR pertence a uma única conta no plano de contas (J050.COD_CTA). Se a regra não for cumprida, a ECF gera um erro."
+        },
+        {
+          "code": "REGRA_SUB_CONTA_PAI",
+          "description": "Verifica se a subconta não possui filhos J053. Se a regra não for cumprida, o sistema gera um erro (O erro ocorre se a conta J050.COD_CTA possui registros filhos J053 e essa conta já foi subconta em outro grupo)."
+        },
+        {
+          "code": "REGRA_COD_IDT_UNICO_POR_CONTA",
+          "description": "Verifica  se  todos  os  J053  filhos  de  uma  conta  do  plano  de  contas  (J050.COD_CTA)  possuem  o  mesmo J053.COD_IDT. O erro ocorre se os filhos de uma conta do plano de contas (J050) possuem J053.COD_IDT diferentes entre si. Erro 3 COD_CNT_CORR"
+        },
+        {
+          "code": "REGRA_SUBCONTA_NO_PLANO_CONTAS",
+          "description": "Verifica  se  a  subconta  informada  no  registro  J053  (J053.COD_CNT_CORR)  existe  no  plano  de  contas (J050.COD_CTA). Erro 4 NAT_SUB_CNT"
+        },
+        {
+          "code": "REGRA_NAT_090_UNICA_POR_CONTA",
+          "description": "Verifica se existe no máximo duas subcontas de natureza 90 ou 91 ou 92 ou 93 ou 95 (J053.NAT_SUB_CNT) para cada conta (J050.COD_CTA). Erro"
+        }
+      ],
+      "relatedRecordCodes": ["J050"],
+      "example": "Grupo 2 – Conta pai (informada no registro J050) = Depreciação Acumulada/ Subconta = Ajuste a Valor Presente de Depreciação (também deve estar informada no J050).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "J100": {
+      "block": "J",
+      "name": "Centro de Custos",
+      "manualPage": 139,
+      "purpose": "Registro destinado à informação dos centros de custos utilizados pela pessoa jurídica.",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "DT_ALT + COD_CCUS",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto Fixo Contendo a Identificação do Registro (J100). C 4 - [J100] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "DT_ALT",
+          "description": "Data da Inclusão/Alteração. N 8 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "COD_CCUS",
+          "description": "Código do Centro de Custos. C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 4,
+          "code": "CCUS",
+          "description": "Nome do Centro de Custos. C - - - Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_DT_ALT_DATA_MAIOR",
+          "description": "Verifica se J100.DT_ALT é menor ou igual a 0000.DT_FIN."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|J100|01012025|1234|CENTRO DE CUSTOS 1234| |J100|: Identificação do tipo do registro. |01012025|: Data da alteração (01/01/2025). |1234|: Código do centro de custos. |CENTRO DE CUSTOS 1234|: Nome do centro de custos.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "J990": {
+      "block": "J",
+      "name": "Encerramento do Bloco J",
+      "manualPage": 140,
+      "purpose": "O Manual do Leiaute 12 identifica este registro como “Encerramento do Bloco J” no Bloco J; a ocorrência, os campos e as validações abaixo reproduzem a seção oficial do registro.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (J990). C 4 - [J990] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "QTD_LIN",
+          "description": "Quantidade total de registros do Bloco J. N - - - Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": [],
+      "example": "|J990|2000| |J990|: Identificação do tipo do registro. |2000|: A quantidade total de registros do Bloco J é 2.000 (dois mil registros).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    }
+  }
+}

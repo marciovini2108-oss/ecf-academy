@@ -1,0 +1,148 @@
+{
+  "records": {
+    "Q001": {
+      "block": "Q",
+      "name": "Abertura do Bloco Q",
+      "manualPage": 349,
+      "purpose": "O Manual do Leiaute 12 identifica este registro como “Abertura do Bloco Q” no Bloco Q; a ocorrência, os campos e as validações abaixo reproduzem a seção oficial do registro.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (Q001). C 4 - [Q001] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "IND_DAD",
+          "description": "Indicador de movimento: 0 – Bloco com dados informados. 1 – Bloco sem dados informados. N 1 - [0;1] Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_OCORRENCIA_UNITARIA_ARQ",
+          "description": "Verifica se registro ocorreu apenas uma vez por arquivo, considerando a chave “Q001” (REG). Se a regra não for cumprida, a ECF gera um erro."
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "|Q001|0| |Q001|: Identificação do tipo do registro. |0|: Indica que o bloco possui dados informados.",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "Q100": {
+      "block": "Q",
+      "name": "Demonstrativo do Livro Caixa",
+      "manualPage": 350,
+      "purpose": "Este registro passou a existir a partir do leiaute 2 da ECF, sendo de preenchimento facultativo para o ano-calendário 2015, e passando a ser exigido a partir do ano-calendário 2016 para as empresas tributadas pelo Lucro Presumido, quando 0010.TIP_ESC_PRE for igual a “L” (Livro Caixa).",
+      "hierarchy": "2",
+      "occurrence": "0:N",
+      "keyFields": "",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (Q100). C 4 - [Q100] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "DATA",
+          "description": "Data da entrada ou da saída dos recursos. N 8 - - Sim",
+          "required": true
+        },
+        {
+          "number": 3,
+          "code": "NUM_DOC",
+          "description": "Número do documento. C - - - Não",
+          "required": false
+        },
+        {
+          "number": 4,
+          "code": "HIST",
+          "description": "Histórico C - - - Sim",
+          "required": true
+        },
+        {
+          "number": 5,
+          "code": "VL_ENTRADA",
+          "description": "Valor de entrada dos recursos. N 19 2 - Não",
+          "required": false
+        },
+        {
+          "number": 6,
+          "code": "VL_SAIDA",
+          "description": "Valor de saída dos recursos. N 19 2 - Não",
+          "required": false
+        },
+        {
+          "number": 7,
+          "code": "SLD_FIN",
+          "description": "Saldo Final. NS 19 2 - Sim  ",
+          "required": true
+        }
+      ],
+      "validationRules": [
+        {
+          "code": "REGRA_ENTRADA_SAIDA",
+          "description": "Somente um dos campos Q100.VL_ENTRADA ou Q100.VL_SAIDA deve estar preenchido. Se a regra não for cumprida, o sistema gera um erro."
+        },
+        {
+          "code": "REGRA_PRIMEIRA_OCORRENCIA",
+          "description": "Regra identificada no leiaute oficial; consulte o Manual na página indicada."
+        },
+        {
+          "code": "REGRA_SALDO_LC",
+          "description": "O primeiro saldo final (Q100.SLD_FIN) é igual ao valor da entrada (Q100.VL_ENTRADA) menos o valor de saída (Q100.VL_SAIDA), mais o saldo final da linha anterior (a primeira linha não soma a linha final anterior). Se a regra não for cumprida, o sistema gera um erro."
+        },
+        {
+          "code": "REGRA_SALDO_LC_FOLGA",
+          "description": "O valor absoluto do resultado saldo final da última linha menos o somatório das entradas mais o somatório das saídas deve ser menor ou igual 1,00. Se a regra não for cumprida, o sistema gera um erro."
+        },
+        {
+          "code": "REGRA_MENOR_IGUAL_DT_FIN",
+          "description": "Verifica se Q100.DATA é menor ou igual a 0000.DT_FIN."
+        },
+        {
+          "code": "REGRA_MAIOR_IGUAL_DT_INI",
+          "description": "Verifica se Q100.DATA é maior ou igual a 0000.DT_INI. Erro"
+        }
+      ],
+      "relatedRecordCodes": [],
+      "example": "DATA;NUM_DOC;HIST;VL_ENTRADA;VL_SAIDA;SLD_FIN 01012024;1;SALDO ANTERIOR;1000,00;0;1000,00 02012024;2;RECEBIMENTO DE VENDA;10000,00;0;11000,00 02012024;3;PAGAMENTO DE FORNECEDORES;0;5000,00;6000,00",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    },
+    "Q990": {
+      "block": "Q",
+      "name": "Encerramento do Bloco Q",
+      "manualPage": 352,
+      "purpose": "O Manual do Leiaute 12 identifica este registro como “Encerramento do Bloco Q” no Bloco Q; a ocorrência, os campos e as validações abaixo reproduzem a seção oficial do registro.",
+      "hierarchy": "1",
+      "occurrence": "1:1",
+      "keyFields": "[REG]",
+      "fields": [
+        {
+          "number": 1,
+          "code": "REG",
+          "description": "Texto fixo contendo a identificação do registro (Q990). C 4 - [Q990] Sim",
+          "required": true
+        },
+        {
+          "number": 2,
+          "code": "QTD_LIN",
+          "description": "Quantidade total de registros do Bloco Q. N - - - Sim",
+          "required": true
+        }
+      ],
+      "validationRules": [],
+      "relatedRecordCodes": [],
+      "example": "|Q990|1000| |Q990|: Identificação do tipo do registro. |1000|: A quantidade total de registros do Bloco Q é 1.000 (mil registros).",
+      "observation": null,
+      "sourceUrl": "https://www.gov.br/sped/pt-br/assuntos/escrituracoes-digitais/ecf/manuais-e-documentos-tecnicos/manual_ecf_leiaute_12_20_05_2026_ac_2025_sit_esp_2026.pdf/@@display-file/file"
+    }
+  }
+}
